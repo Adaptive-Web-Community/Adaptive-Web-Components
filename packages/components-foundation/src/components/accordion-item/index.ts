@@ -1,5 +1,6 @@
 export { AccordionItemStatics, toggleAccordionItem } from "./accordion-item.js";
 export type { AccordionItemElement, HeadingLevel } from "./accordion-item.js";
+export { accordionItemComposition } from "./accordion-item.composition.js";
 export { AccordionItemController } from "./accordion-item.controller.js";
 export { accordionItemAestheticStyles, accordionItemStyleRules, accordionItemTemplateStyles } from "./accordion-item.styles.js";
 export { accordionItemDocumentation } from "./accordion-item.documentation.js";

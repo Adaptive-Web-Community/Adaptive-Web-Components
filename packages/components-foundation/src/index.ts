@@ -7,6 +7,7 @@ export { AriaForwardingController } from "./utilities/aria-forwarding.controller
 export { findById, findByIds } from "./utilities/id-reference.js";
 export type { InvokerElement } from "./utilities/invoker.js";
 export { DesignSystem } from "./design-system/design-system.js";
+export type { ComponentComposition } from "./design-system/composition.js";
 export type { DesignSystemOptions } from "./design-system/design-system.js";
 export * from "./styles/index.js";
 export { InvokerController } from "./utilities/invoker.controller.js";
