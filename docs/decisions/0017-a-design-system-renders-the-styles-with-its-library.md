@@ -2,7 +2,7 @@
 
 - Status: Accepted
 - Date: 2026-10-29
-- Package: components-foundation, components-fast
+- Package: components-foundation, components-fast, components-lit
 
 ## Context
 
@@ -25,7 +25,8 @@ for the pairs that the rules give ([0013](0013-a-value-on-a-fill-is-made-in-the-
 - **`ds.renderStyles(structure, selectors, styleRules)` renders a component's rules** with `renderStyleRules` and the library of the design
   system, as CSS. The rules address part ids, and the CSS selectors map them. A framework's
   `ds.assembleStyles(styles, structure, selectors, options)` gives its framework the component's own styles and that CSS (FAST
-  `ElementStyles`). They are methods of the design system, which each `compose<Name>(ds, options)` already has, and were a static function.
+  `ElementStyles`, Lit `CSSResultGroup`). They are methods of the design system, which each `compose<Name>(ds, options)` already has, and
+  were a static function.
 - **`ds.adoptTokenStyles(target)` writes the tokens** as custom properties of the document (`:root`) or of a shadow root (`:host`), with the
   values on a fill of the components composed with the design system, in an adopted style sheet. It writes them again when the library
   changes (`subscribe`), when it is replaced, and when a component composed later brings pairs. It takes the place of FAST's
