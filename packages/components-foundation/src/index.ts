@@ -1,5 +1,7 @@
 export * from "./components/index.js";
 export * from "./base/index.js";
+export * from "./assets.js";
+export { onDefined } from "./utilities/defined.js";
 export type { DefaultAria } from "./utilities/aria.js";
 export { AriaForwardingController } from "./utilities/aria-forwarding.controller.js";
 export { findById, findByIds } from "./utilities/id-reference.js";
