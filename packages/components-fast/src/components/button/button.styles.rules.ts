@@ -1,14 +1,1 @@
-import { buttonDocumentation } from "@adaptive-web/components-foundation";
-import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
-import { tokens } from "../../styles/tokens.js";
-
-/**
- * Visual styles composed by style rules.
- * 
- * @public
- */
-export const styleRules: StyleRulesFor<typeof buttonDocumentation> = [
-    {
-        treatments: [tokens.treatments.actionControl],
-    },
-];
+export { buttonStyleRules as styleRules } from "@adaptive-web/components-foundation";
