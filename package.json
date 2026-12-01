@@ -46,5 +46,18 @@
         "typescript": "^5.9.3",
         "typescript-eslint": "^8.74.0"
     },
-    "version": ""
+    "version": "",
+    "overrides": {
+        "@microsoft/api-extractor": {
+            "minimatch": "^11.0.1"
+        },
+        "mocha": {
+            "glob": "^14.0.6 || ^15.0.0",
+            "minimatch": "^11.0.1"
+        },
+        "test-exclude": {
+            "glob": "^14.0.6 || ^15.0.0",
+            "minimatch": "^11.0.1"
+        }
+    }
 }
