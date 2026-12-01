@@ -1,7 +1,7 @@
-import { attr, css, customElement, FASTElement, html, observable, ref, when } from "@microsoft/fast-element";
-import { Styles } from "@adaptive-web/adaptive-ui";
-import { cornerRadiusControl, neutralFillStealth, neutralStrokeStrong } from "@adaptive-web/adaptive-ui/reference";
-import { TokenGlyph, TokenGlyphValueType } from "../token-glyph/index.js";
+import { attr, css, customElement, FASTElement, html, observable, when } from "@microsoft/fast-element";
+import { InteractiveState } from "@adaptive-web/adaptive-ui";
+import { properties, stateVar } from "../../tokens/library.js";
+import { TokenGlyphValueType } from "../token-glyph/index.js";
 
 // TODO, make a button
 const template = html<StyleTokenItem>`
@@ -14,14 +14,15 @@ const template = html<StyleTokenItem>`
             ${(x) => x.title}
         </span>
         ${when(
-            (x) => x.glyphType || x.styles,
+            (x) => x.glyphType || x.treatment,
             html`
                 <designer-token-glyph
-                    ${ref("glyph")}
                     circular
                     :value=${(x) => x.value}
-                    :styles=${(x) => x.styles}
-                    valueType=${(x) => x.glyphType}
+                    :treatment=${(x) => x.treatment}
+                    :valueType=${(x) => (x.treatment ? null : (x.glyphType ?? TokenGlyphValueType.background))}
+                    ?icon=${(x) => !!x.treatment && x.glyphType === TokenGlyphValueType.foreground}
+                    ?interactive=${(x) => !!x.treatment}
                 >
                 </designer-token-glyph>
             `,
@@ -44,8 +45,8 @@ const styles = css`
         display: flex;
         justify-content: space-between;
         flex-grow: 1;
-        border-radius: ${cornerRadiusControl};
-        color: ${neutralStrokeStrong.rest};
+        border-radius: ${properties.shape.cornerRadius.default.var};
+        color: ${properties.color.neutral.stroke.strong.var};
         padding: 8px 4px;
     }
 
@@ -62,7 +63,7 @@ const styles = css`
     }
 
     .content[role="button"]:hover {
-        background: ${neutralFillStealth.hover};
+        background: ${stateVar(properties.color.neutral.fill.stealth, InteractiveState.hover)};
         cursor: pointer;
     }
 `;
@@ -82,31 +83,14 @@ export class StyleTokenItem extends FASTElement {
     @attr
     public glyphType?: TokenGlyphValueType;
 
-    public glyph?: TokenGlyph;
-
     @attr({ attribute: "content-button", mode: "boolean" })
     public contentButton: boolean = false;
 
+    /**
+     * The name of a treatment that the swatch shows, instead of the value of a token.
+     */
     @observable
-    public styles?: Styles;
-    protected stylesChanged() {
-        this.setupGlyph();
-    }
-
-    public connectedCallback(): void {
-        super.connectedCallback();
-        this.setupGlyph();
-    }
-
-    private setupGlyph() {
-        if (this.glyph && this.styles) {
-            if (this.glyphType === TokenGlyphValueType.foreground) {
-                this.glyph.icon = true;
-            }
-            this.glyph.valueType = null;
-            this.glyph.interactive = true;
-        }
-    }
+    public treatment?: string;
 
     public handleContentClick(event: Event): void {
         this.$emit("itemClick", event);

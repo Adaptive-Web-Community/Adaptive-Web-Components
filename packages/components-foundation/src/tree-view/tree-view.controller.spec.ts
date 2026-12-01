@@ -1,6 +1,6 @@
 import chai from "chai";
 import { TestInternals } from "../__test__/internals.js";
-import { placeTreeItems, toggleTreeItem, treeItemAria, type TreeItemElement } from "../tree-item/tree-item.js";
+import { placeTreeItems, toggleTreeItem, treeItemAria, treeItemsChangeEvent, type TreeItemElement } from "../tree-item/tree-item.js";
 import { TreeViewController } from "./tree-view.controller.js";
 
 const { expect } = chai;
@@ -66,6 +66,22 @@ describe("TreeViewController", () => {
 
         expect(internals.role).to.equal("tree");
         expect(Object.values(items).every(item => item.nested)).to.be.true;
+    });
+
+    it("should find the items nested again when an item says its items changed", () => {
+        const host = document.body.appendChild(document.createElement("div"));
+        host.innerHTML = `<test-tree-item id="a">A</test-tree-item>`;
+        const a = host.querySelector("test-tree-item") as TestTreeItem;
+        const controller = new TreeViewController(host, new TestInternals(), { isItem });
+        controller.connect();
+        controller.setItems([a]);
+        expect(a.nested).to.be.false;
+
+        // Its items are added, and the item tells the tree after the tree has looked at the DOM.
+        a.appendChild(new TestTreeItem());
+        a.dispatchEvent(new Event(treeItemsChangeEvent, { bubbles: true }));
+
+        expect(a.nested).to.be.true;
     });
 
     it("should have the selected item in the tab order, or the first", () => {

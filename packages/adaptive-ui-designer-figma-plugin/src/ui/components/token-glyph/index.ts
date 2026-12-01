@@ -1,9 +1,9 @@
 import { attr, css, customElement, ElementStyles, FASTElement, html, observable } from "@microsoft/fast-element";
-import { cornerRadiusControl, neutralStrokeStrong } from "@adaptive-web/adaptive-ui/reference";
-import { ElementStylesRenderer, Interactivity, StyleModuleTarget, Styles } from "@adaptive-web/adaptive-ui";
-import { staticallyCompose } from "@microsoft/fast-foundation";
-import { formatHex8, parse } from "culori/fn";
+import { staticallyCompose } from "@adaptive-web/components-fast";
+import { formatHex8, modeRgb, parse, useMode } from "culori/fn";
 import BlobIcon from "../../assets/blob.svg";
+import { properties } from "../../tokens/library.js";
+import { treatmentPreviewStyles } from "../../tokens/preview.js";
 
 const template = html<TokenGlyph>`
     <template
@@ -39,7 +39,7 @@ const styles = css`
         box-sizing: border-box;
         width: 32px;
         height: 32px;
-        border-radius: calc(${cornerRadiusControl} * 2);
+        border-radius: calc(${properties.shape.cornerRadius.default.var} * 2);
         /* Resets for 'style' type, here for specificity */
         color: transparent;
         border: solid 6px transparent;
@@ -138,11 +138,8 @@ export enum TokenGlyphValueType {
     border = "border",
 }
 
-const params: StyleModuleTarget = {
-    ...Interactivity.always,
-    context: ":host(:not([foo]))", // More specificity than the `.swatch` selector above
-    part: ".swatch",
-};
+// Parsing a color to a hex needs the mode registered, which `culori/fn` doesn't do.
+useMode(modeRgb);
 
 const PLACEHOLDER_COLOR = "#ff00ff";
 
@@ -153,36 +150,38 @@ const PLACEHOLDER_COLOR = "#ff00ff";
 })
 export class TokenGlyph extends FASTElement {
     @attr
-    public valueType: TokenGlyphValueType = TokenGlyphValueType.background;
+    public valueType: TokenGlyphValueType | null = TokenGlyphValueType.background;
 
     @attr
     public value: string | null = null;
     protected valueChanged(prev: string | null, next: string | null) {
-        const color = parse(next);
-        this.valueColor = formatHex8(color) || PLACEHOLDER_COLOR;
+        const color = next === null ? undefined : parse(next);
+        this.valueColor = (color && formatHex8(color)) || PLACEHOLDER_COLOR;
     }
 
     @observable
     public valueColor: string = PLACEHOLDER_COLOR;
 
+    /**
+     * The name of a treatment that the swatch shows, instead of a value: the swatch is styled by the rules that the treatment renders to,
+     * the same as the styles of a component, so it follows the states of the tokens.
+     */
     @observable
-    public styles?: Styles;
-    protected stylesChanged(prev?: Styles, next?: Styles) {
-        if (prev) {
-            this.$fastController.removeStyles(this._addedStyles);
+    public treatment?: string;
+    protected treatmentChanged(prev?: string, next?: string) {
+        if (this.treatmentStyles) {
+            this.$fastController.removeStyles(this.treatmentStyles);
+            this.treatmentStyles = undefined;
         }
         if (next) {
-            // There are too many combinations of needs for the preview glyph.
-            // This is a workaround for the font-only styles so they display for now.
-            if (next.effectiveProperties.has("fontFamily") && !next.effectiveProperties.has("foregroundFill")) {
-                const props = next.properties;
-                props.set("foregroundFill", neutralStrokeStrong.rest);
-                next.properties = props;
-            }
-            this._addedStyles = new ElementStylesRenderer(next).render(params);
-            this.$fastController.addStyles(this._addedStyles);
+            // The bundle has one copy of `fast-element`, which the types of the two copies don't know.
+            this.treatmentStyles = treatmentPreviewStyles(next) as unknown as ElementStyles;
+            this.$fastController.addStyles(this.treatmentStyles);
         }
     }
+
+    // Kept to remove them when the treatment changes.
+    private treatmentStyles?: ElementStyles;
 
     @attr({ mode: "boolean" })
     public circular: boolean = false;
@@ -193,6 +192,4 @@ export class TokenGlyph extends FASTElement {
     @attr({ mode: "boolean" })
     public interactive: boolean = false;
 
-    // Keep track of the styles we added so we can remove them without recreating.
-    private _addedStyles?: ElementStyles;
 }

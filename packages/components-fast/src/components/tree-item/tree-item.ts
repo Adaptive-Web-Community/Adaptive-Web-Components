@@ -1,5 +1,5 @@
 import { attr, FASTElement, observable } from "@microsoft/fast-element";
-import { placeTreeItems, toggleTreeItem, treeItemAria, type TreeItemElement } from "@adaptive-web/components-foundation";
+import { placeTreeItems, toggleTreeItem, treeItemAria, type TreeItemElement, treeItemsChangeEvent } from "@adaptive-web/components-foundation";
 import { onDefined } from "../../utilities/defined.js";
 
 /**
@@ -21,6 +21,7 @@ export class TreeItem extends FASTElement implements TreeItemElement {
     public items: TreeItem[] = [];
     protected itemsChanged(): void {
         placeTreeItems(this.items);
+        this.dispatchEvent(new Event(treeItemsChangeEvent, { bubbles: true }));
         this.updateAria();
     }
 
