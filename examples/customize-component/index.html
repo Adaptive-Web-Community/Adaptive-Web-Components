@@ -8,7 +8,7 @@
     <style>
         html {
             padding: 20px;
-            background-color: var(--fill-color);
+            background-color: var(--color-context);
             font-family: sans-serif;
         }
         body {
@@ -18,22 +18,20 @@
             padding: 20px;
         }
     </style>
-    <script type="module" src="/src/init-ds.ts"></script>
     <script type="module" src="/src/index.ts"></script>
 </head>
 
 <body>
     <p>These components have the 'selected' state style overridden:</p>
-    <adaptive-checkbox>Check me</adaptive-checkbox>
-    <adaptive-switch>Switch me</adaptive-switch>
-    <adaptive-radio-group value="Apples">
-        <label slot="label">Fruits</label>
-        <adaptive-radio value="Apples">Apples</adaptive-radio>
-        <adaptive-radio value="Bananas">Bananas</adaptive-radio>
-        <adaptive-radio value="Blueberries">Blueberries</adaptive-radio>
+    <adaptive-checkbox label="Check me"></adaptive-checkbox>
+    <adaptive-switch label="Switch me"></adaptive-switch>
+    <adaptive-radio-group label="Fruits">
+        <adaptive-radio value="Apples" label="Apples" checked></adaptive-radio>
+        <adaptive-radio value="Bananas" label="Bananas"></adaptive-radio>
+        <adaptive-radio value="Blueberries" label="Blueberries"></adaptive-radio>
     </adaptive-radio-group>
     <p>This checkbox has completely custom styles:</p>
-    <my-checkbox>Custom checkbox</my-checkbox>
+    <my-checkbox label="Custom checkbox"></my-checkbox>
 </body>
 
 </html>

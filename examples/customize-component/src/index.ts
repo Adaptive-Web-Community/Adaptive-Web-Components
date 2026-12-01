@@ -1,33 +1,39 @@
-import {
-    createForegroundSet,
-    Styles
-} from "@adaptive-web/adaptive-ui";
-import {
-    accentFillReadableControlStyles,
-    accentStrokeReadable,
-    accentStrokeReadableRecipe,
-    neutralFillSubtle
-} from "@adaptive-web/adaptive-ui/reference";
+import { changeTreatment, onFill, type StyleRules } from "@adaptive-web/adaptive-ui";
+import { createReferenceLibrary, type ReferenceLibraryTokens } from "@adaptive-web/adaptive-ui/reference";
 import {
     AdaptiveDesignSystem,
     CheckboxAnatomy,
     CheckboxStatics,
     composeCheckbox,
     DesignSystem,
-} from '@adaptive-web/components-fast';
-import { checkboxDefinition } from "@adaptive-web/components-fast/checkbox";
+} from "@adaptive-web/components-fast";
 import { radioDefinition } from "@adaptive-web/components-fast/radio";
 import { radioGroupDefinition } from "@adaptive-web/components-fast/radio-group";
 import { switchDefinition } from "@adaptive-web/components-fast/switch";
-import { DesignToken } from "@microsoft/fast-foundation";
+import { type Library, refs } from "design-token-library";
 import checkIcon from "./assets/check.svg";
 import indeterminateIcon from "./assets/indeterminate.svg";
 
+// The tokens are in a library. The components are styled with the library of the design system, and this one is the reference system.
+const referenceLibrary: Library.Library<ReferenceLibraryTokens> = createReferenceLibrary();
+const tokens = refs<ReferenceLibraryTokens>();
+
+// A treatment is a token too, and is changed by extending the library. The selected state of the selectable controls gets the discernible
+// neutral fill too, so the components that use it, and the treatments composed of it, follow.
+const library: Library.Library<ReferenceLibraryTokens> = referenceLibrary.extend({
+    treatments: {
+        selectableControlSelected: changeTreatment(referenceLibrary, tokens.treatments.selectableControlSelected, {
+            treatments: [{ insert: tokens.color.neutral.treatments.fillDiscernibleControl }],
+        }),
+    },
+});
+
 // --- Example part 1 ---
 
-// Compose and define the components. Note that currently some treatments are adjusted in `init-ds` first.
-AdaptiveDesignSystem.defineComponents({
-    checkboxDefinition,
+// Define the components of the default design system, styled with the library that changes the selected state.
+AdaptiveDesignSystem.configure({ library });
+AdaptiveDesignSystem.adoptTokenStyles();
+await AdaptiveDesignSystem.defineComponents({
     radioDefinition,
     radioGroupDefinition,
     switchDefinition,
@@ -35,14 +41,42 @@ AdaptiveDesignSystem.defineComponents({
 
 // --- Example part 2 ---
 
-// Define a custom treatment.
-const accentOutlineReadableControlStyles: Styles = Styles.fromProperties({
-    backgroundFill: neutralFillSubtle,
-    borderFill: accentStrokeReadable,
-    foregroundFill: createForegroundSet(accentStrokeReadableRecipe, neutralFillSubtle),
-});
+// Define custom style rules. A rule refers to the tokens and the treatments of the library by their refs, and a value on a fill is made
+// in the context of the fill it is on.
+const styleRules: StyleRules = [
+    {
+        target: {
+            part: CheckboxAnatomy.parts.control,
+        },
+        // Custom properties of a treatment: an outline of the accent.
+        properties: {
+            backgroundFill: tokens.color.neutral.fill.subtle,
+            borderFill: tokens.color.accent.stroke.readable,
+            foregroundFill: onFill(tokens.color.accent.stroke.readable, { fill: tokens.color.neutral.fill.subtle }),
+        },
+    },
+    {
+        target: {
+            contextCondition: CheckboxAnatomy.conditions.checked,
+            part: CheckboxAnatomy.parts.control,
+        },
+        // A treatment of the library.
+        treatments: [tokens.color.accent.treatments.fillReadableControl],
+    },
+    {
+        target: {
+            part: CheckboxAnatomy.parts.label,
+        },
+        properties: {
+            fontFamily: "Times",
+            fontSize: "20px",
+        },
+    },
+];
 
-const myDS = new DesignSystem("my");
+// A design system with a prefix of its own, which renders the styles of its components with a library of its own.
+const myDS = new DesignSystem("my", customElements, undefined, library);
+myDS.adoptTokenStyles();
 
 const myCheckboxDefinition = composeCheckbox(
     myDS,
@@ -52,36 +86,10 @@ const myCheckboxDefinition = composeCheckbox(
             [CheckboxStatics.checked]: checkIcon,
             [CheckboxStatics.indeterminate]: indeterminateIcon,
         },
-        // Custom style rules.
-        styleRules: [
-            {
-                target: {
-                    part: CheckboxAnatomy.parts.control,
-                },
-                styles: accentOutlineReadableControlStyles,
-            },
-            {
-                target: {
-                    contextCondition: CheckboxAnatomy.conditions.checked,
-                    part: CheckboxAnatomy.parts.control,
-                },
-                styles: accentFillReadableControlStyles,
-            },
-            {
-                target: {
-                    part: CheckboxAnatomy.parts.label,
-                },
-                properties: {
-                    fontFamily: "Times",
-                    fontSize: "20px",
-                },
-            },
-        ],
+        styleRules,
     }
 );
 
-myDS.defineComponents({
+await myDS.defineComponents({
     myCheckboxDefinition,
 });
-
-DesignToken.registerDefaultStyleTarget();
