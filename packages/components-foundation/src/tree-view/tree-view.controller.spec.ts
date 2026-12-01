@@ -1,9 +1,7 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestInternals } from "../__test__/internals.js";
 import { placeTreeItems, toggleTreeItem, treeItemAria, treeItemsChangeEvent, type TreeItemElement } from "../tree-item/tree-item.js";
 import { TreeViewController } from "./tree-view.controller.js";
-
-const { expect } = chai;
 
 // A tree item as a binding has it: its attributes reflected, and its items its child tree items.
 class TestTreeItem extends HTMLElement implements TreeItemElement {

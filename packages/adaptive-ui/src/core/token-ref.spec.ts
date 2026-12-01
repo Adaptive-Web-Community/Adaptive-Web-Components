@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { isRef, pathOf } from "design-token-library";
 import { refAt } from "./token-ref.js";
-
-const { expect } = chai;
 
 describe("refAt", () => {
     it("should be a ref of the path", () => {

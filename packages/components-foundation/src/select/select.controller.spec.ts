@@ -1,12 +1,10 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import { createOptions, TestOption } from "../__test__/listbox-option.js";
 import { TestPopover } from "../__test__/popover.js";
 import type { SelectElement } from "./select.js";
 import { SelectController } from "./select.controller.js";
-
-const { expect } = chai;
 
 class TestSelect extends TestFormControl implements SelectElement {
     public label: string | null = null;

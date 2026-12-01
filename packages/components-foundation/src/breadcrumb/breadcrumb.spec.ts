@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { breadcrumbItemAria, type BreadcrumbItemElement } from "../breadcrumb-item/breadcrumb-item.js";
 import { breadcrumbAria, setBreadcrumbItems } from "./breadcrumb.js";
-
-const { expect } = chai;
 
 class TestBreadcrumbItem extends HTMLElement implements BreadcrumbItemElement {
     public hideLabel = false;

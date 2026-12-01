@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { ContractPropertyKind, type Documentation } from "../../index.js";
 import { typeScriptContractConvention, generateTypeScriptContractSource } from "./contract.js";
-
-const { expect } = chai;
 
 const buttonLikeDoc = {
     id: "button",

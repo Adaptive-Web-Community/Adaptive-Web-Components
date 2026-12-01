@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { Styles } from "./deprecated.js";
 import { Treatment } from "./treatment.js";
-
-const { expect } = chai;
 
 describe("deprecated styles", () => {
     it("should make a treatment of properties, with a name", () => {

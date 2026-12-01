@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { Orientation } from "../utilities/orientation.js";
 import { dividerAria, type DividerElement } from "./divider.js";
-
-const { expect } = chai;
 
 class TestDivider extends HTMLElement implements DividerElement {
     public orientation: Orientation = Orientation.horizontal;

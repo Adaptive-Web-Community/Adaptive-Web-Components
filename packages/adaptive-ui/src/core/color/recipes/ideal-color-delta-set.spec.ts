@@ -1,12 +1,10 @@
-import chai from "chai";
+import { expect } from "chai";
 import { parseColor } from "../color.js";
 import { createPaletteOkhsl } from "../palette-okhsl.js";
 import { closestSwatchIndex, PaletteDirection, swatchAt } from "../palette.js";
 import { black, white } from "../utilities/color-constants.js";
 import { contrast } from "../utilities/relative-luminance.js";
 import { idealColorDeltaSet } from "./ideal-color-delta-set.js";
-
-const { expect } = chai;
 
 const neutralBase = parseColor("#808080")!;
 const accentBase = parseColor("#80DEEA")!;

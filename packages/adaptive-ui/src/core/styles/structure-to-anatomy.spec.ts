@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { ContractPropertyKind, type Documentation, structureParts } from "../documentation/index.js";
 import { Focus, Interactivity } from "./anatomy.js";
 import type { BindingConditionSelectorsFor, PlatformBinding } from "./binding.js";
 import { documentationToComponentAnatomy, structureToComponentAnatomy } from "./structure-to-anatomy.js";
-
-const { expect } = chai;
 
 const buttonDoc = {
     id: "button",

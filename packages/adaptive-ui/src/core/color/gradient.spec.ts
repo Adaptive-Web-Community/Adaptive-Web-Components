@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { colorLuminance, rgbColor } from "./color.js";
 import {
     conicGradient,
@@ -12,8 +12,6 @@ import {
     toGradient,
 } from "./gradient.js";
 import { relativeLuminance } from "./utilities/relative-luminance.js";
-
-const { expect } = chai;
 
 const colorRed = rgbColor(1, 0, 0);
 const colorGreen = rgbColor(0, 1, 0);

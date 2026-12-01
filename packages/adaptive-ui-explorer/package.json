@@ -22,8 +22,8 @@
     "build": "tsc -p ./tsconfig.json && vite build",
     "build:preview": "npm run build -- --minify false && vite preview --open",
     "clean": "rimraf dist",
-    "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint . --ext .ts --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "start": "vite --force --open",
     "test": "npm run lint && npm run build"
   },

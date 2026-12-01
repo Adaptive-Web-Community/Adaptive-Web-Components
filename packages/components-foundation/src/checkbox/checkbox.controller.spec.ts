@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { CheckboxElement } from "./checkbox.js";
 import { CheckboxController } from "./checkbox.controller.js";
-
-const { expect } = chai;
 
 class TestCheckbox extends TestFormControl implements CheckboxElement {
     public label: string | null = null;

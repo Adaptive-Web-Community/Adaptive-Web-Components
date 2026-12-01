@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import {
     ContractPropertyKind,
     RuleSeverity,
@@ -6,8 +6,6 @@ import {
     type Documentation,
 } from "../../index.js";
 import { renderMarkdown } from "./markdown.js";
-
-const { expect } = chai;
 
 const sampleDocumentation = {
     id: "sample",

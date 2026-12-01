@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { RadioElement } from "../radio/radio.js";
@@ -6,8 +6,6 @@ import { RadioController } from "../radio/radio.controller.js";
 import { Orientation } from "../utilities/orientation.js";
 import type { RadioGroupElement } from "./radio-group.js";
 import { RadioGroupController } from "./radio-group.controller.js";
-
-const { expect } = chai;
 
 // A binding observes `checked` and tells the group; this stands in for it.
 let group: RadioGroupController | null = null;

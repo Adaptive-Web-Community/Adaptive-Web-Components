@@ -29,8 +29,8 @@
     "compile:ui": "tsc --noEmit -p src/ui",
     "compile:watch": "concurrently -n figma,ui \"npm run compile:figma -- --watch --preserveWatchOutput\" \"npm run compile:ui -- --watch --preserveWatchOutput\"",
     "clean": "rimraf dist",
-    "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint . --ext .ts --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "start": "concurrently -n compile,build,vite 'npm:compile:watch' 'npm:build:watch' 'vite'",
     "test": "npm run lint && npm run compile"
   },
@@ -48,7 +48,6 @@
     "@microsoft/fast-element": "^3.1.2"
   },
   "devDependencies": {
-    "@figma/eslint-plugin-figma-plugins": "^0.15.0",
     "@figma/plugin-typings": "^1.142.0",
     "@microsoft/fast-element": "^3.1.2",
     "@types/culori": "^4.0.1",

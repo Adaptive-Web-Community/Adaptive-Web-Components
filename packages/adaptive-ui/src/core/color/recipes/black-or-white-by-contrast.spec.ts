@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { parseColor } from "../color.js";
 import { black, white } from "../utilities/color-constants.js";
 import { contrast } from "../utilities/relative-luminance.js";
 import { blackOrWhiteByContrast } from "./black-or-white-by-contrast.js";
-
-const { expect } = chai;
 
 const middleGrey = parseColor("#808080")!;
 

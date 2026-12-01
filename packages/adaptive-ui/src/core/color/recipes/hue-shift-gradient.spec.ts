@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { modeOkhsl, useMode } from "culori/fn";
 import { Color, colorLuminance, toCulori } from "../color.js";
 import { LinearGradient } from "../gradient.js";
@@ -7,8 +7,6 @@ import { PaletteDirection } from "../palette.js";
 import { white } from "../utilities/color-constants.js";
 import { deltaColor } from "./delta-color.js";
 import { hueShiftGradient } from "./hue-shift-gradient.js";
-
-const { expect } = chai;
 
 const okhsl = useMode(modeOkhsl);
 

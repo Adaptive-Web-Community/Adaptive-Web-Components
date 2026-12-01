@@ -1,12 +1,10 @@
-import chai from "chai";
+import { expect } from "chai";
 import { parseColor } from "../color.js";
 import { PaletteDirection } from "../palette.js";
 import { black, white } from "./color-constants.js";
 import { directionByIsDark } from "./direction-by-is-dark.js";
 import { isDark } from "./is-dark.js";
 import { contrast } from "./relative-luminance.js";
-
-const { expect } = chai;
 
 describe("isDark", () => {
     it("should treat black as dark and white as light", () => {

@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { RadioElement } from "./radio.js";
 import { RadioController } from "./radio.controller.js";
-
-const { expect } = chai;
 
 class TestRadio extends TestFormControl implements RadioElement {
     public label: string | null = null;

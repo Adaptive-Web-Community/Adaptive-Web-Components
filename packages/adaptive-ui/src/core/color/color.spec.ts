@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import type { DesignToken } from "design-token-library";
 import {
     Color,
@@ -13,8 +13,6 @@ import {
 } from "./color.js";
 import { transparent, white } from "./utilities/color-constants.js";
 import { contrast } from "./utilities/relative-luminance.js";
-
-const { expect } = chai;
 
 const grey = rgbColor(0.5, 0.5, 0.5);
 const greyHex = "#808080";

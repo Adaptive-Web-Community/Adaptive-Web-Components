@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { labelFromId, labelOf } from "./doc-common.js";
-
-const { expect } = chai;
 
 describe("labelFromId", () => {
     it("should make words of a camelCase id", () => {

@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { avatarAria, type AvatarElement } from "./avatar.js";
-
-const { expect } = chai;
 
 class TestAvatar extends HTMLElement implements AvatarElement {
     public name: string | null = null;

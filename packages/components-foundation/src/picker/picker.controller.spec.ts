@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import { createOptions, TestOption } from "../__test__/listbox-option.js";
@@ -6,8 +6,6 @@ import { TestPopover } from "../__test__/popover.js";
 import type { ListboxOptionElement } from "../listbox-option/listbox-option.js";
 import type { PickerElement } from "./picker.js";
 import { PickerController } from "./picker.controller.js";
-
-const { expect } = chai;
 
 class TestPicker extends TestFormControl implements PickerElement {
     public label: string | null = null;

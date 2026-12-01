@@ -17,7 +17,7 @@ and `nicholasrice/design-token-library` on GitHub, which we contribute to).
 - Only `@adaptive-web/adaptive-ui` is built, tested, and published right now. Run `npm run build`, `npm test`, and `npm run lint` in `packages/adaptive-ui`.
 - Branches: each step is a branch off the one before it, `token-library/<step>`, the first off `main`, and a pull request targets the branch it
   builds on (a stack, see CONTRIBUTING.md). `docs/decisions/0003-migrate-behind-an-exclusion-frontier.md` explains how what isn't migrated is excluded in
-  `tsconfig.json` and `.eslintrc.json`.
+  `tsconfig.json` and `eslint.config.mjs`.
 - Commits are logical and contained, and the history is kept clean: a fix goes into the commit it belongs to, and cancelling commits are removed.
   After you change an earlier commit, run `scripts/check-each-commit.sh <base>` so the generated API report of each commit is right, then restack
   the branches on top.

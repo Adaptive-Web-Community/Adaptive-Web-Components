@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import * as core from "./index.js";
-
-const { expect } = chai;
 
 describe("core index", () => {
     it("should export the public api", () => {

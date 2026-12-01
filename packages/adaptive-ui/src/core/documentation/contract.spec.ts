@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { type Contract, ContractPropertyKind, isConditionProperty, resolveContract } from "./contract.js";
-
-const { expect } = chai;
 
 const textInput = {
     id: "textInput",

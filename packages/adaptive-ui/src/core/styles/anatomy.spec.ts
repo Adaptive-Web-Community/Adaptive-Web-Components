@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { Focus, Interactivity } from "./anatomy.js";
-
-const { expect } = chai;
 
 describe("Interactivity", () => {
     it("should define interactive and disabled conditions for an attribute", () => {

@@ -1,12 +1,10 @@
-import chai from "chai";
+import { expect } from "chai";
 import { Color, formatColor, rgbColor } from "../color.js";
 import { formatGradient, LinearGradient } from "../gradient.js";
 import { createPalette, PaletteDirection, swatchAt } from "../palette.js";
 import { luminanceColor } from "../utilities/luminance-color.js";
 import { deltaColor } from "./delta-color.js";
 import { twoPaletteGradient } from "./two-palette-gradient.js";
-
-const { expect } = chai;
 
 const greys: Color[] = Array.from({ length: 11 }, (_, i) => luminanceColor(1 - i / 10));
 const reds: Color[] = Array.from({ length: 11 }, (_, i) => rgbColor(1 - i / 10, 0, 0));

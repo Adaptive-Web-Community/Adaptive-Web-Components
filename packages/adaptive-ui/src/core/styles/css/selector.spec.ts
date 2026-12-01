@@ -1,9 +1,7 @@
-import chai from "chai";
+import { expect } from "chai";
 import { InteractiveState } from "../../interactive.js";
 import { makeSelector } from "./selector.js";
 import { Interactivity } from "../anatomy.js";
-
-const { expect } = chai;
 
 const { rest, hover, active, focus, disabled } = InteractiveState;
 

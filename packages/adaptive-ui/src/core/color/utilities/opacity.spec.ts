@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { colorLuminance, OverlayColor, rgbColor } from "../color.js";
 import { InteractiveColorSet } from "../interactive-set.js";
 import { black, transparent, white } from "./color-constants.js";
 import { asOverlay, calculateOverlayColor, colorAsOverlay, colorSetAsOverlay } from "./opacity.js";
-
-const { expect } = chai;
 
 const lightGrey = rgbColor(0.75, 0.75, 0.75);
 const grey = rgbColor(0.5, 0.5, 0.5);

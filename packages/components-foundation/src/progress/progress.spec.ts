@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { progressAria, type ProgressElement, progressPercent } from "./progress.js";
-
-const { expect } = chai;
 
 class TestProgress extends HTMLElement implements ProgressElement {
     public value: number | null = null;

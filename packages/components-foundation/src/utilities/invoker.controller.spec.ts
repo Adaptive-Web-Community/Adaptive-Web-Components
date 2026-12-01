@@ -1,9 +1,7 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestPopover } from "../__test__/popover.js";
 import type { InvokerElement } from "./invoker.js";
 import { InvokerController } from "./invoker.controller.js";
-
-const { expect } = chai;
 
 class TestInvoker extends HTMLElement implements InvokerElement {
     public commandForElement: Element | null = null;

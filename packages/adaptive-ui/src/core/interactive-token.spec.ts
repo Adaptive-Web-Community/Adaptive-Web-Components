@@ -1,5 +1,5 @@
 import { adaptiveTokenTypes } from "./token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, hex, Library, px, recipes, refs, toCSS, toProperties } from "design-token-library";
 import { Color, formatColor } from "./color/color.js";
 import { createPaletteOkhsl } from "./color/palette-okhsl.js";
@@ -8,8 +8,6 @@ import { deltaColorSet } from "./color/recipes/delta-color-set.js";
 import { InteractiveSet, InteractiveState } from "./interactive.js";
 import { adaptiveConverters } from "./token-css.js";
 import { AdaptiveDesignToken, InteractiveDeltaTokens, interactiveDeltas, InteractiveToken, PaletteToken } from "./token-types.js";
-
-const { expect } = chai;
 
 interface Tokens {
     context: DesignToken.Color;

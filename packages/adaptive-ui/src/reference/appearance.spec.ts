@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { px } from "design-token-library";
 import { createAppearanceLibrary } from "./appearance.js";
-
-const { expect } = chai;
 
 describe("appearance", () => {
     it("should have the values and the names the tokens had", () => {
