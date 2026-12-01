@@ -14,8 +14,8 @@
   "scripts": {
     "clean": "rimraf dist",
     "build": "rimraf dist && tsc",
-    "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint . --ext .ts --fix",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
     "test": "npm run lint && npm run build && npm run unit-tests",
     "unit-tests": "mocha",
     "doc": "api-extractor run --local",

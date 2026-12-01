@@ -13,7 +13,7 @@ reviewed or tested. The values the tokens evaluate to are recorded in `src/refer
 
 - Work in a stack of branches, one for each step, that builds on the last (`token-library/<step>`), each of which is reviewed as a unit. The
   first branch is based on `main`, and a pull request targets the branch that it builds on.
-- What isn't migrated stays in the tree, **excluded** from `tsconfig.json`, from `.eslintrc.json`, and from the exports, with a comment that says
+- What isn't migrated stays in the tree, **excluded** from `tsconfig.json`, from `eslint.config.mjs` (`.eslintrc.json` before ESLint 9), and from the exports, with a comment that says
   to remove it from there when it is migrated. So each step builds, lints, and tests what is migrated, and the diff of the later step is an edit
   of the file that is there.
 - The stored **parity snapshot** is the oracle, so the old code doesn't need to be kept next to the new. It is used again for each system as
