@@ -45,6 +45,16 @@ export function treeItemAria(item: TreeItemElement): DefaultAria {
 }
 
 /**
+ * The event of a tree item that tells its tree that its items changed, which bubbles.
+ *
+ * @remarks
+ * A tree learns of added items from the DOM, which is before an item knows its own items, so the item tells it when it does.
+ *
+ * @public
+ */
+export const treeItemsChangeEvent = "itemschange";
+
+/**
  * The items of a tree item changed: they are put in its `item` slot.
  *
  * @public

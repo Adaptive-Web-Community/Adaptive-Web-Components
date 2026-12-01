@@ -5787,6 +5787,9 @@ export const TreeItemParts: {
 };
 
 // @public
+export const treeItemsChangeEvent = "itemschange";
+
+// @public
 export const TreeItemSlots: {
     readonly default: "";
     readonly start: "start";

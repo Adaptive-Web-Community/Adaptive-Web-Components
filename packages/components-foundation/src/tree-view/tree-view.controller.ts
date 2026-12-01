@@ -1,4 +1,4 @@
-import { selectTreeItem, toggleTreeItem, type TreeItemElement } from "../tree-item/tree-item.js";
+import { selectTreeItem, toggleTreeItem, type TreeItemElement, treeItemsChangeEvent } from "../tree-item/tree-item.js";
 import { RovingFocusController } from "../utilities/roving-focus.controller.js";
 import type { TreeViewElement } from "./tree-view.js";
 
@@ -56,6 +56,7 @@ export class TreeViewController {
         this.rovingFocus.connect();
         this.host.addEventListener("keydown", this.handleKeydown);
         this.host.addEventListener("click", this.handleClick);
+        this.host.addEventListener(treeItemsChangeEvent, this.handleItemsChange);
         this.observer.observe(this.host, { subtree: true, childList: true, attributes: true, attributeFilter: ["expanded", "selected"] });
         this.update();
     }
@@ -67,6 +68,7 @@ export class TreeViewController {
         this.rovingFocus.disconnect();
         this.host.removeEventListener("keydown", this.handleKeydown);
         this.host.removeEventListener("click", this.handleClick);
+        this.host.removeEventListener(treeItemsChangeEvent, this.handleItemsChange);
         this.observer.disconnect();
     }
 
@@ -123,9 +125,10 @@ export class TreeViewController {
     }
 
     private update(): void {
-        const all = this.all();
-        const nested = all.some(item => item.items.length > 0);
-        for (const item of all) {
+        // Which items are nested is read from the DOM, as an item knows its own items only after the DOM changed.
+        const inTree = Array.from(this.host.querySelectorAll("*")).filter(this.options.isItem);
+        const nested = inTree.some(item => item.parentElement !== null && this.options.isItem(item.parentElement));
+        for (const item of inTree) {
             item.nested = nested;
         }
 
@@ -179,6 +182,9 @@ export class TreeViewController {
             focus.focus();
         }
     };
+
+    // An item has its items after the DOM changed that the observer sees, so which items are nested is found again.
+    private readonly handleItemsChange = (): void => this.update();
 
     // A click on an item selects it; one on its button expands or collapses it, which its template does.
     private readonly handleClick = (event: MouseEvent): void => {
