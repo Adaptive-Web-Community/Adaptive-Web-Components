@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -8,8 +8,6 @@ import { StyleProperty } from "../core/styles/properties.js";
 import { getIntendedFor } from "../core/token-metadata.js";
 import { adaptiveConverters } from "../core/token-css.js";
 import { createLayerLibrary, LayerBaseLuminance } from "./layer.js";
-
-const { expect } = chai;
 
 const snapshot = JSON.parse(
     fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../src/reference/parity.snapshot.json"), "utf8")

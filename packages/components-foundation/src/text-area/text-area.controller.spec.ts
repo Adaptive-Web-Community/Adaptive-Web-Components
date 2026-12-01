@@ -1,11 +1,9 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import { TextAreaResize } from "./text-area.generated.js";
 import type { TextAreaElement } from "./text-area.js";
 import { TextAreaController } from "./text-area.controller.js";
-
-const { expect } = chai;
 
 class TestTextArea extends TestFormControl implements TextAreaElement {
     public label: string | null = null;

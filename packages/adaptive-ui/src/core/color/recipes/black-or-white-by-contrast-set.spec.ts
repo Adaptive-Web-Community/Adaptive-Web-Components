@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { parseColor, withAlpha } from "../color.js";
 import { InteractivePaintSet } from "../interactive-set.js";
 import { black, white } from "../utilities/color-constants.js";
 import { blackOrWhiteByContrastSet } from "./black-or-white-by-contrast-set.js";
-
-const { expect } = chai;
 
 const lightBackground = parseColor("#f0f0f0")!;
 const darkBackground = parseColor("#202020")!;

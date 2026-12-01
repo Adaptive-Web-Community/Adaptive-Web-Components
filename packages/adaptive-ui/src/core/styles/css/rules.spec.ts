@@ -1,5 +1,5 @@
 import { adaptiveTokenTypes } from "../../token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, hex, Library, px, recipes, refs, toCSS } from "design-token-library";
 import { formatColor } from "../../color/color.js";
 import { InteractiveState } from "../../interactive.js";
@@ -11,8 +11,6 @@ import { onFill } from "../on-fill.js";
 import { CssRule, formatRules, libraryTokenProperties, onFillCSS, renderRules } from "./rules.js";
 import { Interactivity } from "../anatomy.js";
 import { SelectorParameters } from "./selector.js";
-
-const { expect } = chai;
 
 interface Tokens {
     fill: {

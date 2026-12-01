@@ -1,12 +1,10 @@
 import { adaptiveTokenTypes } from "./token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, hex, Library, px, refs, toCSS } from "design-token-library";
 import { linearGradient } from "./color/gradient.js";
 import { multiply } from "./expression.js";
 import { adaptiveConverters, formatValue, propertyResolver } from "./token-css.js";
 import { AdaptiveDesignToken, ExpressionToken, PaintToken } from "./token-types.js";
-
-const { expect } = chai;
 
 interface Tokens {
     size: DesignToken.Dimension;

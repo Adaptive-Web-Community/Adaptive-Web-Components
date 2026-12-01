@@ -1,5 +1,5 @@
 import { adaptiveTokenTypes } from "../token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, hex, Library, pathOf, recipes, refs } from "design-token-library";
 import { Color, formatColor } from "../color/color.js";
 import { linearGradient } from "../color/gradient.js";
@@ -16,8 +16,6 @@ import {
     valueOnFill,
 } from "./on-fill.js";
 import { StyleValues } from "./properties.js";
-
-const { expect } = chai;
 
 interface Tokens {
     context: DesignToken.Color;

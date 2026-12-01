@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { skeletonAria } from "./skeleton.js";
-
-const { expect } = chai;
 
 describe("skeletonAria", () => {
     it("should be hidden", () => {

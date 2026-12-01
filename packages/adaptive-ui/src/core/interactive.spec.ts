@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { InteractiveSet, mapStates } from "./interactive.js";
-
-const { expect } = chai;
 
 describe("mapStates", () => {
     const double = (value: number) => value * 2;

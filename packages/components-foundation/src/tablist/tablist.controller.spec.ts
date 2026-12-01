@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import type { TabPanelElement } from "../tab-panel/tab-panel.js";
 import { tabPanelAria } from "../tab-panel/tab-panel.js";
 import { selectTab, tabAria, type TabElement } from "../tab/tab.js";
@@ -6,8 +6,6 @@ import { Orientation } from "../utilities/orientation.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { TablistElement } from "./tablist.js";
 import { TablistController } from "./tablist.controller.js";
-
-const { expect } = chai;
 
 // A binding observes `selected` and tells the tablist; this stands in for it.
 let tabs: TablistController | null = null;

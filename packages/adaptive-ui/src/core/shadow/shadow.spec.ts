@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { rgbColor } from "../color/color.js";
 import { isShadow, shadow } from "./shadow.js";
-
-const { expect } = chai;
 
 const black = rgbColor(0, 0, 0);
 

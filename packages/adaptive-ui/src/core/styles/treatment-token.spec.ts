@@ -1,5 +1,5 @@
 import { adaptiveTokenTypes } from "../token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, hex, isRef, Library, pathOf, px, refs, toCSS } from "design-token-library";
 import { adaptiveConverters } from "../token-css.js";
 import { getFormerNames } from "../token-metadata.js";
@@ -7,8 +7,6 @@ import { AdaptiveDesignToken, InteractiveToken } from "../token-types.js";
 import { onFill } from "./on-fill.js";
 import { refAt } from "../token-ref.js";
 import { changeTreatment, isTreatmentRef, libraryTreatments, treatment, treatmentAt, TreatmentChanges, TreatmentToken, treatmentValueOf } from "./treatment-token.js";
-
-const { expect } = chai;
 
 // The path of a value that is a ref; a ref read from a treatment is a new one, so it is compared by its path.
 const pathOfValue = (value: unknown) => (isRef(value) ? pathOf(value) : undefined);

@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { rgbColor } from "./color.js";
 import { DtcgGradient, linearGradient } from "./gradient.js";
 import { formatPaint, isGradient, isPaint, Paint } from "./paint.js";
 import { black, white } from "./utilities/color-constants.js";
-
-const { expect } = chai;
 
 const gradient = linearGradient(
     [

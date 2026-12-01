@@ -1,9 +1,7 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestInternals } from "../__test__/internals.js";
 import { DialogClosedBy, type DialogElement } from "./dialog.js";
 import { DialogController } from "./dialog.controller.js";
-
-const { expect } = chai;
 
 class TestDialog extends HTMLElement implements DialogElement {
     public closedBy: DialogClosedBy = DialogClosedBy.closeRequest;

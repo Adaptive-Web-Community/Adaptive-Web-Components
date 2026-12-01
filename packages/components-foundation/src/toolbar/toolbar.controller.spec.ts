@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestInternals } from "../__test__/internals.js";
 import { Orientation } from "../utilities/orientation.js";
 import type { ToolbarElement } from "./toolbar.js";
 import { ToolbarController } from "./toolbar.controller.js";
-
-const { expect } = chai;
 
 class TestToolbar extends HTMLElement implements ToolbarElement {
     public orientation: Orientation = Orientation.horizontal;

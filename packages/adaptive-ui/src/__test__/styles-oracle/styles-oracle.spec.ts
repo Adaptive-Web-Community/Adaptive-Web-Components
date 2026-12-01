@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { spawnSync } from "child_process";
 import fs from "fs";
 import path from "path";
@@ -8,8 +8,6 @@ import { refs } from "design-token-library";
 import { onFillCSS } from "../../core/styles/css/rules.js";
 import { deserializeOnFill, SerializableOnFill } from "../../core/styles/on-fill.js";
 import { createReferenceLibrary, ReferenceLibraryTokens } from "../../reference/library.js";
-
-const { expect } = chai;
 
 /**
  * Tests the style generation of the `aui` CLI.

@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import {
     cornerRadiusControl,
     cornerRadiusLayer,
@@ -69,8 +69,6 @@ import { createColorLibrary } from "./color.js";
 import { createElevationLibrary } from "./elevation.js";
 import { createLayerLibrary } from "./layer.js";
 import { createTypographyLibrary } from "./typography.js";
-
-const { expect } = chai;
 
 describe("deprecated typography tokens", () => {
     const { typography } = createTypographyLibrary().tokens;

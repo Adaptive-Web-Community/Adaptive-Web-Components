@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { AriaForwardingController } from "./aria-forwarding.controller.js";
-
-const { expect } = chai;
 
 // MutationObserver records are delivered in a microtask.
 const mutations = () => new Promise(resolve => setTimeout(resolve));

@@ -1,13 +1,11 @@
 import { adaptiveTokenTypes } from "./token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, hex, Library } from "design-token-library";
 import { Color } from "./color/color.js";
 import { formerNames, getFormerNames, getIntendedFor, intendedFor, tokenMetadata, withFormerNames } from "./token-metadata.js";
 import { resolveTokenName, tokenNames } from "./token-names.js";
 import { AdaptiveDesignToken, InteractiveToken } from "./token-types.js";
 import { StyleProperty } from "./styles/properties.js";
-
-const { expect } = chai;
 
 interface Tokens {
     color: {

@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, override, toCSS } from "design-token-library";
 import { Color, formatColor, rgbColor, withAlpha } from "../core/color/color.js";
 import { StyleProperty } from "../core/styles/properties.js";
@@ -6,8 +6,6 @@ import { shadow } from "../core/shadow/index.js";
 import { adaptiveConverters } from "../core/token-css.js";
 import { getIntendedFor } from "../core/token-metadata.js";
 import { createElevationLibrary, elevationRecipes, elevationShadow } from "./elevation.js";
-
-const { expect } = chai;
 
 describe("elevationShadow", () => {
     const grey = rgbColor(0.2, 0.2, 0.2);

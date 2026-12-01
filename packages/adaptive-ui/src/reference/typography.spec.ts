@@ -1,12 +1,10 @@
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, px, toCSS } from "design-token-library";
 import { evaluate } from "../core/expression.js";
 import { adaptiveConverters } from "../core/token-css.js";
 import { getIntendedFor } from "../core/token-metadata.js";
 import { typeRampPositions } from "../core/typography/type-ramp.js";
 import { createTypographyLibrary } from "./typography.js";
-
-const { expect } = chai;
 
 const library = createTypographyLibrary();
 const css = toCSS(library, { converters: adaptiveConverters(library) });

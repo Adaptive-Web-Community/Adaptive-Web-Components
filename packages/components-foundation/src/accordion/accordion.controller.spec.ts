@@ -1,9 +1,7 @@
-import chai from "chai";
+import { expect } from "chai";
 import { type AccordionItemElement, type HeadingLevel, toggleAccordionItem } from "../accordion-item/accordion-item.js";
 import { type AccordionElement, AccordionExpandMode } from "./accordion.js";
 import { AccordionController } from "./accordion.controller.js";
-
-const { expect } = chai;
 
 let focused: AccordionItemElement | null = null;
 

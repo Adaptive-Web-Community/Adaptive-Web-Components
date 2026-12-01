@@ -1,11 +1,9 @@
-import chai from "chai";
+import { expect } from "chai";
 import { formatColor, parseColor } from "../color.js";
 import { linearGradient } from "../gradient.js";
 import { black, white } from "./color-constants.js";
 import { luminanceColor } from "./luminance-color.js";
 import { contrast, relativeLuminance } from "./relative-luminance.js";
-
-const { expect } = chai;
 
 describe("relativeLuminance", () => {
     it("should be 0 for black and 1 for white", () => {

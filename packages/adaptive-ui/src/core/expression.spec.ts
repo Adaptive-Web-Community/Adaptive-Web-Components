@@ -1,10 +1,8 @@
 import { adaptiveTokenTypes } from "./token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import { CircularReferenceError, configuredValueOf, dependenciesOf, DesignToken, hex, isRef, Library, pathOf, px, ref, refs } from "design-token-library";
 import { add, divide, evaluate, formatExpression, max, min, multiply, Operand, pow, round, subtract } from "./expression.js";
 import { AdaptiveDesignToken, ExpressionToken } from "./token-types.js";
-
-const { expect } = chai;
 
 interface Tokens {
     a: {

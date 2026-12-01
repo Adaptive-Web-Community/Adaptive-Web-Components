@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { NumberFieldElement } from "./number-field.js";
 import { NumberFieldController } from "./number-field.controller.js";
-
-const { expect } = chai;
 
 class TestNumberField extends TestFormControl implements NumberFieldElement {
     public label: string | null = null;

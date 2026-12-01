@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import { createOptions, TestOption } from "../__test__/listbox-option.js";
@@ -6,8 +6,6 @@ import { listboxOptionAria } from "../listbox-option/listbox-option.js";
 import type { ListboxOptionElement } from "../listbox-option/listbox-option.js";
 import type { ListboxElement } from "./listbox.js";
 import { ListboxController } from "./listbox.controller.js";
-
-const { expect } = chai;
 
 class TestListbox extends TestFormControl implements ListboxElement {
     public label: string | null = null;

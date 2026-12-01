@@ -1,12 +1,10 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { SliderLabelElement } from "../slider-label/slider-label.js";
 import { Orientation } from "../utilities/orientation.js";
 import { type SliderElement, sliderPercent } from "./slider.js";
 import { SliderController } from "./slider.controller.js";
-
-const { expect } = chai;
 
 class TestSlider extends TestFormControl implements SliderElement {
     public label: string | null = null;

@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { stylePropertyToCssProperty } from "./css.js";
 import { StyleProperty } from "../properties.js";
-
-const { expect } = chai;
 
 describe("stylePropertyToCssProperty", () => {
     it("should map every StyleProperty to a css property", () => {

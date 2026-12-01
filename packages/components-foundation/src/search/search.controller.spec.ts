@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { SearchElement } from "./search.js";
 import { SearchController } from "./search.controller.js";
-
-const { expect } = chai;
 
 class TestSearch extends TestFormControl implements SearchElement {
     public label: string | null = null;

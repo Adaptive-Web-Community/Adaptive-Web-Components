@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { SwitchElement } from "./switch.js";
 import { SwitchController } from "./switch.controller.js";
-
-const { expect } = chai;
 
 class TestSwitch extends TestFormControl implements SwitchElement {
     public label: string | null = null;

@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { Color, colorLuminance, parseColor, rgbColor } from "./color.js";
 import { closestSwatchIndex, createPalette, Palette, PaletteDirection, reversedSwatches, swatchAt } from "./palette.js";
 import { luminanceColor } from "./utilities/luminance-color.js";
 import { linearGradient } from "./gradient.js";
-
-const { expect } = chai;
 
 // Eleven greys from white (index 0) to black (index 10).
 const swatches: Color[] = Array.from({ length: 11 }, (_, i) => luminanceColor(1 - i / 10));

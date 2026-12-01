@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { hex, Library, toCSS } from "design-token-library";
 import { formatColor } from "../core/color/color.js";
 import { getIntendedFor } from "../core/token-metadata.js";
 import { colorContext, ColorContextLibraryTokens } from "./color-context.js";
-
-const { expect } = chai;
 
 const create = () => Library.create<ColorContextLibraryTokens>({ color: colorContext });
 

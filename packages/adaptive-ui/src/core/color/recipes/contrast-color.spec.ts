@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { formatColor, parseColor } from "../color.js";
 import { createPaletteOkhsl } from "../palette-okhsl.js";
 import { createPalette, PaletteDirection } from "../palette.js";
@@ -6,8 +6,6 @@ import { black, white } from "../utilities/color-constants.js";
 import { luminanceColor } from "../utilities/luminance-color.js";
 import { contrast, relativeLuminance } from "../utilities/relative-luminance.js";
 import { contrastColor } from "./contrast-color.js";
-
-const { expect } = chai;
 
 const neutralBase = parseColor("#808080")!;
 const accentBase = parseColor("#80DEEA")!;

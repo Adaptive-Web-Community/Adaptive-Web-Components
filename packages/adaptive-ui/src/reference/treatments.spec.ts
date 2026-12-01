@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { pathOf, refs } from "design-token-library";
 import { Focus, Interactivity } from "../core/styles/anatomy.js";
 import { formatRules, libraryTokenProperties, onFillCSS, renderRules } from "../core/styles/css/rules.js";
@@ -11,8 +11,6 @@ import { AdaptiveDesignToken } from "../core/token-types.js";
 import { StyleNameMapping } from "./deprecated.js";
 import { createReferenceLibrary, ReferenceLibraryTokens } from "./library.js";
 import { referenceAnatomyTreatments } from "./treatments.js";
-
-const { expect } = chai;
 
 const library = createReferenceLibrary();
 const t = refs<ReferenceLibraryTokens>();

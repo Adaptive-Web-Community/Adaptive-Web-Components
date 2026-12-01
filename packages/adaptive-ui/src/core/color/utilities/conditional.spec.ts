@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { rgbColor } from "../color.js";
 import { transparent } from "./color-constants.js";
 import { InteractiveColorSet } from "../interactive-set.js";
 import { conditionalColorSet } from "./conditional.js";
-
-const { expect } = chai;
 
 describe("conditionalColorSet", () => {
     const red = rgbColor(1, 0, 0);

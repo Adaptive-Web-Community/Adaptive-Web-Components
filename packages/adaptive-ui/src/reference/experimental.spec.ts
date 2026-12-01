@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import { hex, toCSS } from "design-token-library";
 import { formatPaint } from "../core/color/paint.js";
 import { hueShiftGradient } from "../core/color/recipes/hue-shift-gradient.js";
@@ -12,8 +12,6 @@ import { StyleProperty } from "../core/styles/properties.js";
 import { treatmentAt } from "../core/styles/treatment-token.js";
 import { resolveTokenName, tokenNames } from "../core/token-names.js";
 import { createReferenceLibrary } from "./library.js";
-
-const { expect } = chai;
 
 describe("the experimental tokens", () => {
     it("should have the names they had", () => {

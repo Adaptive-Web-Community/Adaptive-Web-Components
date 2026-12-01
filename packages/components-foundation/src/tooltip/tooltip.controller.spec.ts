@@ -1,9 +1,7 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestInternals } from "../__test__/internals.js";
 import { type TooltipElement, TooltipPlacement } from "./tooltip.js";
 import { TooltipController } from "./tooltip.controller.js";
-
-const { expect } = chai;
 
 // JSDOM has no popovers: this does what the HTML standard says a popover does, for what the controller uses.
 class TestTooltip extends HTMLElement implements TooltipElement {

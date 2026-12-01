@@ -1,11 +1,9 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestInternals } from "../__test__/internals.js";
 import { TestPopover } from "../__test__/popover.js";
 import { type MenuItemElement, type MenuItemStartColumns, MenuItemType } from "../menu-item/index.js";
 import { MenuItemController } from "../menu-item/menu-item.controller.js";
 import { MenuController } from "./menu.controller.js";
-
-const { expect } = chai;
 
 // A binding observes `checked` and tells the menu; this stands in for it.
 let checkedChanged: ((item: TestMenuItem) => void) | null = null;

@@ -1,5 +1,5 @@
 import { adaptiveTokenTypes } from "../../token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, hex, Library, pathOf, refs } from "design-token-library";
 import { AdaptiveDesignToken, InteractiveToken } from "../../token-types.js";
 import { ComponentAnatomy, Focus, Interactivity } from "../anatomy.js";
@@ -9,8 +9,6 @@ import { Treatment } from "../treatment.js";
 import { libraryTreatments, treatment, TreatmentToken } from "../treatment-token.js";
 import { formatRules, libraryTokenProperties } from "./rules.js";
 import { AnatomyTreatments, renderStyleRules, styleRulesOnFills } from "./style-rules.js";
-
-const { expect } = chai;
 
 interface Tokens {
     focus: DesignToken.Color;

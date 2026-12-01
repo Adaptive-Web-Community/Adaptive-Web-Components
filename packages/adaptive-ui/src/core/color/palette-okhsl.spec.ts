@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { Color, formatColor, parseColor } from "./color.js";
 import { createPaletteOkhsl, stepCountFor } from "./palette-okhsl.js";
 import { closestSwatchIndex, swatchAt } from "./palette.js";
 import { relativeLuminance } from "./utilities/relative-luminance.js";
-
-const { expect } = chai;
 
 const accentHex = "#0078D4";
 

@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { DesignToken, refs } from "design-token-library";
 import { Treatment, treatmentProperties } from "./treatment.js";
-
-const { expect } = chai;
 
 const tokens = refs<{ radius: DesignToken.Dimension }>();
 

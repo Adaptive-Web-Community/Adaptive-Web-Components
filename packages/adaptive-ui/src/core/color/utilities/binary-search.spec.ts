@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { binarySearch } from "./binary-search.js";
-
-const { expect } = chai;
 
 describe("binarySearch", () => {
     const values = [1, 3, 5, 7, 9, 11, 13];

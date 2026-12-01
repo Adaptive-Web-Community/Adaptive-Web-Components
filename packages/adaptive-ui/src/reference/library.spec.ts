@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { createReferenceLibrary } from "./library.js";
-
-const { expect } = chai;
 
 describe("the reference library", () => {
     it("should have the tokens of each system of the reference", () => {

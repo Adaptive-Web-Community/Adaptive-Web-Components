@@ -1,8 +1,6 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestInternals } from "../__test__/internals.js";
 import { labelHost } from "./label.js";
-
-const { expect } = chai;
 
 describe("labelHost", () => {
     it("should name the host by the elements of its label slot, which take precedence over the text of its label attribute", () => {

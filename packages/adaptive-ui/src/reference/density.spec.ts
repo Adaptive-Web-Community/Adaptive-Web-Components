@@ -1,5 +1,5 @@
 import { adaptiveTokenTypes } from "../core/token-equality.js";
-import chai from "chai";
+import { expect } from "chai";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -11,8 +11,6 @@ import { adaptiveConverters } from "../core/token-css.js";
 import { getIntendedFor } from "../core/token-metadata.js";
 import { appearance } from "./appearance.js";
 import { createDensityLibrary, density, DensityLibraryTokens } from "./density.js";
-
-const { expect } = chai;
 
 const snapshot = JSON.parse(
     fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../src/reference/parity.snapshot.json"), "utf8")

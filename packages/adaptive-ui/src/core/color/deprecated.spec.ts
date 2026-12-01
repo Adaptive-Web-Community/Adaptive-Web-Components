@@ -1,4 +1,4 @@
-import chai from "chai";
+import { expect } from "chai";
 import {
     _black,
     _white,
@@ -32,8 +32,6 @@ import { black, transparent, white } from "./utilities/color-constants.js";
 import { conditionalColorSet } from "./utilities/conditional.js";
 import { luminanceColor } from "./utilities/luminance-color.js";
 import { asOverlay, colorAsOverlay, colorSetAsOverlay } from "./utilities/opacity.js";
-
-const { expect } = chai;
 
 const palette = createPaletteOkhsl("#336699");
 const other = createPaletteOkhsl("#d83b01");

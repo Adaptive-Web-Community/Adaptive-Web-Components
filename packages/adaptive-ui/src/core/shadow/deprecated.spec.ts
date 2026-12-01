@@ -1,10 +1,8 @@
-import chai from "chai";
+import { expect } from "chai";
 import { convert, DesignToken } from "design-token-library";
 import { rgbColor } from "../color/color.js";
 import { Shadow, ShadowValue } from "./deprecated.js";
 import { shadow } from "./shadow.js";
-
-const { expect } = chai;
 
 describe("deprecated shadow names", () => {
     it("should make a shadow layer with new Shadow", () => {

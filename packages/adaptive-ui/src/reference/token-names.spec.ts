@@ -1,11 +1,9 @@
-import chai from "chai";
+import { expect } from "chai";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { resolveTokenName, tokenNames } from "../core/token-names.js";
 import { createReferenceLibrary } from "./library.js";
-
-const { expect } = chai;
 
 // The names of the tokens before 1.0: the name of 0.x of each token, and its name in 0.14, from the table of 0.14 (`TokenNameMapping`)
 // without the foregrounds on a fill and the recipes, which aren't tokens any more, and with its layer entries, which were shifted by one,

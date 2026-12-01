@@ -1,7 +1,5 @@
-import chai from "chai";
+import { expect } from "chai";
 import { StyleProperty, StylePropertyShorthand } from "./properties.js";
-
-const { expect } = chai;
 
 describe("StyleProperty", () => {
     it("should have values that match their keys", () => {

@@ -1,11 +1,9 @@
-import chai from "chai";
+import { expect } from "chai";
 import { TestFormControl } from "../__test__/form-control.js";
 import { TestInternals } from "../__test__/internals.js";
 import type { CalendarElement } from "./calendar.js";
 import { CalendarController } from "./calendar.controller.js";
 import { addDays, addMonths, isIsoDate } from "./dates.js";
-
-const { expect } = chai;
 
 class TestCalendar extends TestFormControl implements CalendarElement {
     public label: string | null = null;
