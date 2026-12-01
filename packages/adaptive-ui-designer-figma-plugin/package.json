@@ -48,7 +48,7 @@
     "@microsoft/fast-element": "^3.1.2"
   },
   "devDependencies": {
-    "@figma/eslint-plugin-figma-plugins": "^0.15.0",
+    "@figma/eslint-plugin-figma-plugins": "^1.0.0",
     "@figma/plugin-typings": "^1.142.0",
     "@microsoft/fast-element": "^3.1.2",
     "@types/culori": "^4.0.1",
