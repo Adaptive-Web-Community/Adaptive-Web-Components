@@ -8,8 +8,8 @@
     <style>
         html {
             padding: 20px;
-            /* Display the value of the `FillColor` design token (necessary in plain html only) */
-            background-color: var(--fill-color);
+            /* Display the value of the `color.context` token (necessary in plain html only) */
+            background-color: var(--color-context);
             font-family: sans-serif;
         }
         adaptive-card {
@@ -30,14 +30,13 @@
         like native platform elements including &lt;button&gt; or &lt;input&gt;.</span>
         <adaptive-avatar>AC</adaptive-avatar>
         <adaptive-button onclick="javascript:console.log('Button click')">Button</adaptive-button>
-        <adaptive-text-field placeholder="Enter a value" onchange="javascript:console.log('Text field change', event.target.value);">Text field</adaptive-text-field>
+        <adaptive-text-field label="Text field" placeholder="Enter a value" onchange="javascript:console.log('Text field change', event.target.value);"></adaptive-text-field>
         <span>Text field is not imported by default so it won't load. Check index.ts.</span>
-        <adaptive-switch id="darkMode">Dark mode</adaptive-switch>
-        <adaptive-radio-group id="accentColor" value="CB25DA" orientation="vertical">
-            <label slot="label">Color</label>
-            <adaptive-radio value="CB25DA">Purple</adaptive-radio>
-            <adaptive-radio value="31BB25">Green</adaptive-radio>
-            <adaptive-radio value="2585BB">Blue</adaptive-radio>
+        <adaptive-switch id="darkMode" label="Dark mode"></adaptive-switch>
+        <adaptive-radio-group id="accentColor" label="Color" orientation="vertical">
+            <adaptive-radio checked value="CB25DA" label="Purple"></adaptive-radio>
+            <adaptive-radio value="31BB25" label="Green"></adaptive-radio>
+            <adaptive-radio value="2585BB" label="Blue"></adaptive-radio>
         </adaptive-radio-group>
     </adaptive-card>
 </body>
