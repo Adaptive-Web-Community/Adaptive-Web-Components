@@ -90,6 +90,8 @@ describe("DialogController", () => {
 
     it("should focus an autofocus element of its content", () => {
         const { host, controller } = setup();
+        // Newer JSDOM only focuses what is rendered, as a browser does: the content needs a slot.
+        host.shadowRoot!.appendChild(document.createElement("slot"));
         const input = host.appendChild(document.createElement("input"));
         input.autofocus = true;
 
