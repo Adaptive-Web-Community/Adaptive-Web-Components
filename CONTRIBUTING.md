@@ -8,7 +8,7 @@ To work with the AWC [monorepo](https://en.wikipedia.org/wiki/Monorepo) you'll n
 
 AWC uses Git as its source control system. If you haven't already installed it, you can download it [here](https://git-scm.com/downloads) or if you prefer a GUI-based approach, try [GitHub Desktop](https://desktop.github.com/).
 
-Once Git is installed, you'll also need Node.js, which AWC uses as its JavaScript runtime, enabling its build and test scripts. Node.js instructions and downloads for your preferred OS can be found [here](https://nodejs.org/en/).
+Once Git is installed, you'll also need Node.js 24 (the version in `.nvmrc`) with npm 11, which AWC uses as its JavaScript runtime, enabling its build and test scripts. Node.js instructions and downloads for your preferred OS can be found [here](https://nodejs.org/en/).
 
 ### Cloning the repository
 
