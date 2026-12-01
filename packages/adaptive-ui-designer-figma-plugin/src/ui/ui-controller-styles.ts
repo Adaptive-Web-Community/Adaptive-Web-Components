@@ -4,7 +4,7 @@ import { STYLE_REMOVE } from "@adaptive-web/adaptive-ui-designer-core";
 import { entriesOf } from "design-token-library";
 import { appliableTokens, type CatalogToken } from "./tokens/catalog.js";
 import { library, names } from "./tokens/library.js";
-import { tokenValueAsString, treatmentPreviewStyle } from "./tokens/preview.js";
+import { tokenValueAsString } from "./tokens/preview.js";
 import { UIController } from "./ui-controller.js";
 import { designTokenTitle } from "./util.js";
 
@@ -14,10 +14,6 @@ import { designTokenTitle } from "./util.js";
 export type TreatmentDisplay = {
     name: string;
     title: string;
-    /**
-     * The style of a swatch that shows the treatment.
-     */
-    style: string;
 }
 
 /**
@@ -86,10 +82,6 @@ export class StylesController {
                 name,
                 // The group that holds treatments is in every name, so it is left out of the title.
                 title: remaining.filter(part => part !== "treatments" && part !== "treatment").map(nameToTitle).join(" / "),
-                // Rendered when it is shown
-                get style() {
-                    return treatmentPreviewStyle(name);
-                },
             });
             displays.set(panel, modules);
         }

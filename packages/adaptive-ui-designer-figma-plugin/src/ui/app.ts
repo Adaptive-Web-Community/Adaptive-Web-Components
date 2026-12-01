@@ -32,7 +32,7 @@ const appliedTreatmentsTemplate = (
                     html<TreatmentDisplay, App>`
                         <designer-style-token-item
                             title=${(x) => x.title}
-                            :swatchStyle=${x => x.style}
+                            :treatment=${x => x.name}
                         >
                             <adaptive-button
                                 slot="actions"
@@ -60,7 +60,7 @@ const availableTreatmentsTemplate = (
             html<TreatmentDisplay, App>`
                 <designer-style-token-item
                     title=${(x) => x.title}
-                    :swatchStyle=${x => x.style}
+                    :treatment=${x => x.name}
                     content-button
                     @itemClick=${(x, c) => c.parent.controller.styles.applyTreatment(x.name)}
                 >
@@ -322,7 +322,7 @@ const template = html<App>`
         </adaptive-tablist>
         <div id="panels">
         <adaptive-tab-panel id="stylingPanel">
-            <div style="overflow-y: overlay;">
+            <div style="overflow-y: overlay; overflow-x: hidden;">
                 ${when(
                     (x) => x.statesState !== StatesState.notAvailable,
                     html<App>`
@@ -565,6 +565,7 @@ const styles = css`
     :host {
         display: grid;
         grid-template-rows: 1fr auto;
+        grid-template-columns: minmax(0, 1fr);
         height: 100%;
     }
 
@@ -580,6 +581,7 @@ const styles = css`
 
     adaptive-tab-panel::-webkit-scrollbar {
         width: 8px;
+        height: 8px;
         background-color: transparent;
     }
 

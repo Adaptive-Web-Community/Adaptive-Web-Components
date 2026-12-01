@@ -1,8 +1,9 @@
-import { attr, css, customElement, FASTElement, html, observable } from "@microsoft/fast-element";
+import { attr, css, customElement, ElementStyles, FASTElement, html, observable } from "@microsoft/fast-element";
 import { staticallyCompose } from "@adaptive-web/components-fast";
-import { formatHex8, parse } from "culori/fn";
+import { formatHex8, modeRgb, parse, useMode } from "culori/fn";
 import BlobIcon from "../../assets/blob.svg";
 import { properties } from "../../tokens/library.js";
+import { treatmentPreviewStyles } from "../../tokens/preview.js";
 
 const template = html<TokenGlyph>`
     <template
@@ -13,7 +14,7 @@ const template = html<TokenGlyph>`
         <div
             part="swatch"
             class="swatch"
-            style=${x => [x.value !== null ? `--swatch-value: ${x.valueColor}` : "", x.shownStyle ?? ""].filter(Boolean).join("; ") || null}
+            style=${x => (x.value !== null ? `--swatch-value: ${x.valueColor}` : null)}
         >
             <span class="text">Ag</span>
             <span class="icon">${staticallyCompose(BlobIcon)}</span>
@@ -137,6 +138,9 @@ export enum TokenGlyphValueType {
     border = "border",
 }
 
+// Parsing a color to a hex needs the mode registered, which `culori/fn` doesn't do.
+useMode(modeRgb);
+
 const PLACEHOLDER_COLOR = "#ff00ff";
 
 @customElement({
@@ -159,22 +163,25 @@ export class TokenGlyph extends FASTElement {
     public valueColor: string = PLACEHOLDER_COLOR;
 
     /**
-     * The style of the swatch, for a treatment, where the swatch shows the properties of the treatment instead of a value.
-     *
-     * @remarks
-     * The properties of a style that are only fonts have no foreground to show them with, which is set here.
+     * The name of a treatment that the swatch shows, instead of a value: the swatch is styled by the rules that the treatment renders to,
+     * the same as the styles of a component, so it follows the states of the tokens.
      */
     @observable
-    public swatchStyle?: string;
-
-    /**
-     * The style that is shown, which is the style of the swatch with the foreground that the fonts need.
-     */
-    @observable
-    public shownStyle?: string;
-    protected swatchStyleChanged(prev?: string, next?: string) {
-        this.shownStyle = next && /font-/.test(next) && !/(^|; )color:/.test(next) ? `color: ${properties.color.neutral.stroke.strong.var}; ${next}` : next;
+    public treatment?: string;
+    protected treatmentChanged(prev?: string, next?: string) {
+        if (this.treatmentStyles) {
+            this.$fastController.removeStyles(this.treatmentStyles);
+            this.treatmentStyles = undefined;
+        }
+        if (next) {
+            // The bundle has one copy of `fast-element`, which the types of the two copies don't know.
+            this.treatmentStyles = treatmentPreviewStyles(next) as unknown as ElementStyles;
+            this.$fastController.addStyles(this.treatmentStyles);
+        }
     }
+
+    // Kept to remove them when the treatment changes.
+    private treatmentStyles?: ElementStyles;
 
     @attr({ mode: "boolean" })
     public circular: boolean = false;

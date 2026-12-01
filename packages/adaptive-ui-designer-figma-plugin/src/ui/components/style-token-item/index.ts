@@ -1,7 +1,7 @@
-import { attr, css, customElement, FASTElement, html, observable, ref, when } from "@microsoft/fast-element";
+import { attr, css, customElement, FASTElement, html, observable, when } from "@microsoft/fast-element";
 import { InteractiveState } from "@adaptive-web/adaptive-ui";
 import { properties, stateVar } from "../../tokens/library.js";
-import { TokenGlyph, TokenGlyphValueType } from "../token-glyph/index.js";
+import { TokenGlyphValueType } from "../token-glyph/index.js";
 
 // TODO, make a button
 const template = html<StyleTokenItem>`
@@ -14,14 +14,15 @@ const template = html<StyleTokenItem>`
             ${(x) => x.title}
         </span>
         ${when(
-            (x) => x.glyphType || x.swatchStyle,
+            (x) => x.glyphType || x.treatment,
             html`
                 <designer-token-glyph
-                    ${ref("glyph")}
                     circular
                     :value=${(x) => x.value}
-                    :swatchStyle=${(x) => x.swatchStyle}
-                    valueType=${(x) => x.glyphType}
+                    :treatment=${(x) => x.treatment}
+                    :valueType=${(x) => (x.treatment ? null : (x.glyphType ?? TokenGlyphValueType.background))}
+                    ?icon=${(x) => !!x.treatment && x.glyphType === TokenGlyphValueType.foreground}
+                    ?interactive=${(x) => !!x.treatment}
                 >
                 </designer-token-glyph>
             `,
@@ -82,34 +83,14 @@ export class StyleTokenItem extends FASTElement {
     @attr
     public glyphType?: TokenGlyphValueType;
 
-    public glyph?: TokenGlyph;
-
     @attr({ attribute: "content-button", mode: "boolean" })
     public contentButton: boolean = false;
 
     /**
-     * The style of a swatch that shows a treatment, instead of the value of a token.
+     * The name of a treatment that the swatch shows, instead of the value of a token.
      */
     @observable
-    public swatchStyle?: string;
-    protected swatchStyleChanged() {
-        this.setupGlyph();
-    }
-
-    public connectedCallback(): void {
-        super.connectedCallback();
-        this.setupGlyph();
-    }
-
-    private setupGlyph() {
-        if (this.glyph && this.swatchStyle) {
-            if (this.glyphType === TokenGlyphValueType.foreground) {
-                this.glyph.icon = true;
-            }
-            this.glyph.valueType = null;
-            this.glyph.interactive = true;
-        }
-    }
+    public treatment?: string;
 
     public handleContentClick(event: Event): void {
         this.$emit("itemClick", event);

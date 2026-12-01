@@ -124,7 +124,7 @@ function extendedBy(parent: PluginLibrary, context: Color | undefined, ...overri
 // The properties of the treatments, by name, which don't depend on the library of a node.
 const treatmentCache = new Map<string, ReadonlyMap<string, StyleValues> | undefined>();
 
-function propertiesOfTreatment(name: string): ReadonlyMap<string, StyleValues> | undefined {
+export function propertiesOfTreatment(name: string): ReadonlyMap<string, StyleValues> | undefined {
     if (!treatmentCache.has(name)) {
         const resolved = resolveTokenName(names, name);
         let properties: Map<string, StyleValues> | undefined;
