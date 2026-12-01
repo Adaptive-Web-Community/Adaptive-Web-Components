@@ -41,8 +41,7 @@
     "prettier": "^3.2.5"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "rimraf": "^3.0.2"
+    "@types/node": "^22.0.0"
   },
   "engines": {
     "node": ">=22.0.0"
