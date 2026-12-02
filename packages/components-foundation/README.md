@@ -23,6 +23,8 @@ A control is the host element, made a form control through `ElementInternals`, a
 
 How the components are built, so that the set works the same way: [the principles](PRINCIPLES.md).
 
+`src/components` is one directory per component, the same set as `@adaptive-web/components-fast`. `src/base` is a contract a component includes, and not a component itself: `checkable` (a checkbox, a switch, and a radio), `text-input` (a text field, a text area, a number field, and a search), `labelled`, and `content-labelled`. `src/utilities` is everything else a component uses. Why they are separate: [decision 0027](../../docs/decisions/0027-a-shared-contract-lives-in-base.md).
+
 ## Testing
 
 The unit tests (`npm test`) run the controllers in JSDOM, which has no `ElementInternals` and doesn't match `:disabled` on a custom element.

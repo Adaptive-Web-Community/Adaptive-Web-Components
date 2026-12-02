@@ -1417,6 +1417,11 @@ export const CheckboxSlots: {
 export function collapsedText(element: Element): string;
 
 // @public
+export const contentLabelledConditionSelectors: {
+    hideLabel: string;
+};
+
+// @public
 export interface ContentLabelledContract {
     hideLabel: boolean;
 }
@@ -1936,6 +1941,11 @@ export function labelHost(internals: LabelInternals, label: string | null, label
 
 // @public
 export type LabelInternals = Pick<ElementInternals, "ariaLabel" | "ariaLabelledByElements">;
+
+// @public
+export const labelledConditionSelectors: {
+    hideLabel: string;
+};
 
 // @public
 export interface LabelledContract {
