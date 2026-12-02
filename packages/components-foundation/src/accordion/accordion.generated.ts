@@ -2,7 +2,10 @@
 // This file is generated from src/accordion/accordion.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Accordion.
+ * Slot names of **Accordion**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

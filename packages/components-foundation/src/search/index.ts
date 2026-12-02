@@ -2,4 +2,4 @@ export { SearchParts, SearchSlots, type SearchContract } from "./search.generate
 export type { SearchElement } from "./search.js";
 export { SearchController } from "./search.controller.js";
 export { searchDocumentation } from "./search.documentation.js";
-export { searchWebBinding } from "./search.web.binding.js";
+export { searchSelectors } from "./search.selectors.js";

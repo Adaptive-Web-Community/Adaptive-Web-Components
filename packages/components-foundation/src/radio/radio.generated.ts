@@ -4,7 +4,10 @@
 import type { CheckableContract } from "../checkable/checkable.generated.js";
 
 /**
- * Part names of Radio for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Radio**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -17,7 +20,10 @@ export const RadioParts = {
 } as const;
 
 /**
- * Slot names of Radio.
+ * Slot names of **Radio**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

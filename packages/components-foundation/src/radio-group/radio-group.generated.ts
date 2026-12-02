@@ -4,7 +4,10 @@
 import type { LabelledContract } from "../utilities/labelled.generated.js";
 
 /**
- * Part names of Radio Group for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Radio Group**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -17,7 +20,10 @@ export const RadioGroupParts = {
 } as const;
 
 /**
- * Slot names of Radio Group.
+ * Slot names of **Radio Group**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

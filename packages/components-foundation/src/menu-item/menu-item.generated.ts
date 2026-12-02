@@ -2,7 +2,10 @@
 // This file is generated from src/menu-item/menu-item.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Menu Item for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Menu Item**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -18,7 +21,10 @@ export const MenuItemParts = {
 } as const;
 
 /**
- * Slot names of Menu Item.
+ * Slot names of **Menu Item**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

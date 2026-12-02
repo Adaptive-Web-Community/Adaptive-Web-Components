@@ -6,4 +6,4 @@ export {
     BreadcrumbItemSlots,
     type BreadcrumbItemContract,
 } from "./breadcrumb-item.generated.js";
-export { breadcrumbItemWebBinding } from "./breadcrumb-item.web.binding.js";
+export { breadcrumbItemSelectors } from "./breadcrumb-item.selectors.js";

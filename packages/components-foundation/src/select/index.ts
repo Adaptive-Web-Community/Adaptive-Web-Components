@@ -3,4 +3,4 @@ export type { SelectElement } from "./select.js";
 export { SelectController } from "./select.controller.js";
 export type { SelectInternals } from "./select.controller.js";
 export { selectDocumentation } from "./select.documentation.js";
-export { selectWebBinding } from "./select.web.binding.js";
+export { selectSelectors } from "./select.selectors.js";

@@ -2,7 +2,10 @@
 // This file is generated from src/listbox-option/listbox-option.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Listbox Option for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Listbox Option**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -12,7 +15,10 @@ export const ListboxOptionParts = {
 } as const;
 
 /**
- * Slot names of Listbox Option.
+ * Slot names of **Listbox Option**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

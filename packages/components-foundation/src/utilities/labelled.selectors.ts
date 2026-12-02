@@ -1,0 +1,11 @@
+import type { CssConditionSelectorsFor } from "@adaptive-web/adaptive-ui";
+import { labelledDocumentation } from "./labelled.documentation.js";
+
+/**
+ * Web platform selectors of the conditions of {@link labelledDocumentation}, for the bindings of the components that include it.
+ *
+ * @public
+ */
+export const labelledConditionSelectors = {
+    hideLabel: "[hide-label]",
+} satisfies CssConditionSelectorsFor<typeof labelledDocumentation.contract>;

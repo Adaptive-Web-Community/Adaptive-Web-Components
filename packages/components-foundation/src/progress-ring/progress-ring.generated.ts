@@ -4,7 +4,10 @@
 import type { ProgressContract } from "../progress/progress.generated.js";
 
 /**
- * Part names of Progress Ring for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Progress Ring**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -23,7 +26,10 @@ export const ProgressRingParts = {
 } as const;
 
 /**
- * Slot names of Progress Ring.
+ * Slot names of **Progress Ring**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

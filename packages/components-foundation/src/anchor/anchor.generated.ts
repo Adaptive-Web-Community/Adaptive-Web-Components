@@ -4,7 +4,10 @@
 import type { ContentLabelledContract } from "../utilities/content-labelled.generated.js";
 
 /**
- * Part names of Anchor for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Anchor**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -17,7 +20,10 @@ export const AnchorParts = {
 } as const;
 
 /**
- * Slot names of Anchor.
+ * Slot names of **Anchor**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

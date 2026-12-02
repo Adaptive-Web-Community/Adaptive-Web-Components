@@ -4,4 +4,4 @@ export { TooltipSlots } from "./tooltip.generated.js";
 export type { TooltipElement } from "./tooltip.js";
 export { TooltipController } from "./tooltip.controller.js";
 export type { TooltipInternals } from "./tooltip.controller.js";
-export { tooltipWebBinding } from "./tooltip.web.binding.js";
+export { tooltipSelectors } from "./tooltip.selectors.js";

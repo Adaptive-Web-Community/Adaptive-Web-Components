@@ -2,7 +2,10 @@
 // This file is generated from src/data-grid-row/data-grid-row.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Data Grid Row.
+ * Slot names of **Data Grid Row**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

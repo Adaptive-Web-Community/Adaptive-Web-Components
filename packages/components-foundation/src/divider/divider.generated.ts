@@ -2,7 +2,10 @@
 // This file is generated from src/divider/divider.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Divider.
+ * Slot names of **Divider**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

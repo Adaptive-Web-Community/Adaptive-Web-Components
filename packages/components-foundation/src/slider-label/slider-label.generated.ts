@@ -2,7 +2,10 @@
 // This file is generated from src/slider-label/slider-label.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Slider Label for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Slider Label**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -18,7 +21,10 @@ export const SliderLabelParts = {
 } as const;
 
 /**
- * Slot names of Slider Label.
+ * Slot names of **Slider Label**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

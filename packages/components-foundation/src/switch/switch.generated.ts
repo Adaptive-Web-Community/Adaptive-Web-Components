@@ -4,7 +4,10 @@
 import type { CheckableContract } from "../checkable/checkable.generated.js";
 
 /**
- * Part names of Switch for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Switch**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -20,7 +23,10 @@ export const SwitchParts = {
 } as const;
 
 /**
- * Slot names of Switch.
+ * Slot names of **Switch**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

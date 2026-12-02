@@ -2,7 +2,10 @@
 // This file is generated from src/card/card.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Card.
+ * Slot names of **Card**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

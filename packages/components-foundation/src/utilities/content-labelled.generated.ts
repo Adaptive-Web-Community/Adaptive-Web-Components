@@ -2,7 +2,10 @@
 // This file is generated from src/utilities/content-labelled.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Content Labelled.
+ * Slot names of **Content Labelled**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

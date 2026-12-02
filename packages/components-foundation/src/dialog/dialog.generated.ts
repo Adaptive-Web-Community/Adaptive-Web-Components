@@ -2,17 +2,26 @@
 // This file is generated from src/dialog/dialog.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Dialog for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Dialog**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
 export const DialogParts = {
     /** The native `<dialog>`, with role, top layer, backdrop, and focus. */
     control: "control",
+
+    /** The backdrop of the dialog when it is modal. */
+    backdrop: "backdrop",
 } as const;
 
 /**
- * Slot names of Dialog.
+ * Slot names of **Dialog**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

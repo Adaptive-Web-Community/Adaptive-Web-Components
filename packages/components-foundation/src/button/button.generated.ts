@@ -4,7 +4,10 @@
 import type { ContentLabelledContract } from "../utilities/content-labelled.generated.js";
 
 /**
- * Part names of Button for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Button**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -14,7 +17,10 @@ export const ButtonParts = {
 } as const;
 
 /**
- * Slot names of Button.
+ * Slot names of **Button**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

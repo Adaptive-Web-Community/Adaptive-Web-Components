@@ -4,7 +4,7 @@
 
 ```ts
 
-import { BindingPartSelectorsFor } from '@adaptive-web/adaptive-ui';
+import { CssPartSelectors } from '@adaptive-web/adaptive-ui';
 import { FocusDefinition } from '@adaptive-web/adaptive-ui';
 import { InteractivityDefinition } from '@adaptive-web/adaptive-ui';
 
@@ -159,17 +159,7 @@ export const AccordionItemParts: {
 };
 
 // @public
-export const AccordionItemSlots: {
-    readonly heading: "heading";
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-    readonly collapsedIcon: "collapsed-icon";
-    readonly expandedIcon: "expanded-icon";
-};
-
-// @public
-export const accordionItemWebBinding: {
+export const accordionItemSelectors: {
     conditionSelectors: {
         expanded: string;
         disabled: string;
@@ -186,12 +176,17 @@ export const accordionItemWebBinding: {
 };
 
 // @public
-export const AccordionSlots: {
+export const AccordionItemSlots: {
+    readonly heading: "heading";
     readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
+    readonly collapsedIcon: "collapsed-icon";
+    readonly expandedIcon: "expanded-icon";
 };
 
 // @public
-export const accordionWebBinding: {
+export const accordionSelectors: {
     conditionSelectors: {
         expandMode: {
             single: string;
@@ -200,6 +195,11 @@ export const accordionWebBinding: {
     };
     partSelectors: {};
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const AccordionSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -316,14 +316,7 @@ export const AnchorParts: {
 };
 
 // @public
-export const AnchorSlots: {
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-};
-
-// @public
-export const anchorWebBinding: {
+export const anchorSelectors: {
     conditionSelectors: {
         hideLabel: string;
     };
@@ -332,21 +325,14 @@ export const anchorWebBinding: {
         content: string;
     };
     interactivity: InteractivityDefinition;
-    focus: FocusDefinition<BindingPartSelectorsFor<    {
-    readonly description: "The native link is the `control` part; default slot content is the label inside it.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly control: {
-    readonly description: "The native `<a>`; receives focus and link styling.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    };
-    readonly content: {
-    readonly description: "The default slot label between optional `start` and `end` slots.";
-    };
-    };
-    }>>;
+    focus: FocusDefinition<CssPartSelectors>;
+};
+
+// @public
+export const AnchorSlots: {
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
 };
 
 // @public
@@ -410,19 +396,19 @@ export const AvatarParts: {
 };
 
 // @public
-export const AvatarSlots: {
-    readonly media: "media";
-    readonly default: "";
-    readonly badge: "badge";
-};
-
-// @public
-export const avatarWebBinding: {
+export const avatarSelectors: {
     conditionSelectors: {};
     partSelectors: {
         backplate: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const AvatarSlots: {
+    readonly media: "media";
+    readonly default: "";
+    readonly badge: "badge";
 };
 
 // @public
@@ -469,19 +455,19 @@ export const BadgeParts: {
 };
 
 // @public
-export const BadgeSlots: {
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-};
-
-// @public
-export const badgeWebBinding: {
+export const badgeSelectors: {
     conditionSelectors: {};
     partSelectors: {
         content: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const BadgeSlots: {
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
 };
 
 // @public
@@ -673,15 +659,7 @@ export const BreadcrumbItemParts: {
 };
 
 // @public
-export const BreadcrumbItemSlots: {
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-    readonly separator: "separator";
-};
-
-// @public
-export const breadcrumbItemWebBinding: {
+export const breadcrumbItemSelectors: {
     conditionSelectors: {
         current: string;
         hideLabel: string;
@@ -692,24 +670,15 @@ export const breadcrumbItemWebBinding: {
         content: string;
     };
     interactivity: InteractivityDefinition;
-    focus: FocusDefinition<BindingPartSelectorsFor<    {
-    readonly description: "Like an anchor, with a `separator` part after the link.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly control: {
-    readonly description: "The native `<a>`.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    };
-    readonly content: {
-    readonly description: "The link label between optional `start` and `end` slots.";
-    };
-    readonly separator: {
-    readonly description: "The separator after the link, hidden for the current item.";
-    };
-    };
-    }>>;
+    focus: FocusDefinition<CssPartSelectors>;
+};
+
+// @public
+export const BreadcrumbItemSlots: {
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
+    readonly separator: "separator";
 };
 
 // @public
@@ -718,19 +687,19 @@ export const BreadcrumbParts: {
 };
 
 // @public
-export const BreadcrumbSlots: {
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-};
-
-// @public
-export const breadcrumbWebBinding: {
+export const breadcrumbSelectors: {
     conditionSelectors: {};
     partSelectors: {
         list: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const BreadcrumbSlots: {
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
 };
 
 // @public
@@ -882,24 +851,7 @@ export const ButtonParts: {
 };
 
 // @public
-export const ButtonSlots: {
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-};
-
-// @public
-export const ButtonType: {
-    readonly button: "button";
-    readonly submit: "submit";
-    readonly reset: "reset";
-};
-
-// @public (undocumented)
-export type ButtonType = (typeof ButtonType)[keyof typeof ButtonType];
-
-// @public
-export const buttonWebBinding: {
+export const buttonSelectors: {
     conditionSelectors: {
         disabled: string;
         type: {
@@ -918,6 +870,23 @@ export const buttonWebBinding: {
         active: string;
     };
 };
+
+// @public
+export const ButtonSlots: {
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
+};
+
+// @public
+export const ButtonType: {
+    readonly button: "button";
+    readonly submit: "submit";
+    readonly reset: "reset";
+};
+
+// @public (undocumented)
+export type ButtonType = (typeof ButtonType)[keyof typeof ButtonType];
 
 // @public
 export class CalendarController {
@@ -1110,22 +1079,7 @@ export const CalendarParts: {
 };
 
 // @public
-export const CalendarSlots: {
-    readonly label: "label";
-    readonly previousMonth: "previous-month";
-    readonly nextMonth: "next-month";
-};
-
-// @public
-export type CalendarTemplateElements = {
-    title: HTMLElement;
-    previous: HTMLButtonElement;
-    next: HTMLButtonElement;
-    days: HTMLTableElement;
-};
-
-// @public
-export const calendarWebBinding: {
+export const calendarSelectors: {
     conditionSelectors: {
         disabled: string;
         readOnly: string;
@@ -1146,6 +1100,21 @@ export const calendarWebBinding: {
         date: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const CalendarSlots: {
+    readonly label: "label";
+    readonly previousMonth: "previous-month";
+    readonly nextMonth: "next-month";
+};
+
+// @public
+export type CalendarTemplateElements = {
+    title: HTMLElement;
+    previous: HTMLButtonElement;
+    next: HTMLButtonElement;
+    days: HTMLTableElement;
 };
 
 // @public
@@ -1173,10 +1142,17 @@ export const cardDocumentation: {
 export type CardElement = HTMLElement;
 
 // @public
-export const cardWebBinding: {
+export const cardSelectors: {
     conditionSelectors: {};
     partSelectors: {};
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const checkableConditionSelectors: {
+    hideLabel: string;
+    checked: string;
+    disabled: string;
 };
 
 // @public
@@ -1277,13 +1253,6 @@ export type CheckableRole = "checkbox" | "switch" | "radio";
 // @public
 export const CheckableSlots: {
     readonly label: "label";
-};
-
-// @public
-export const checkableWebConditionSelectors: {
-    hideLabel: string;
-    checked: string;
-    disabled: string;
 };
 
 // @public
@@ -1415,14 +1384,7 @@ export const CheckboxParts: {
 };
 
 // @public
-export const CheckboxSlots: {
-    readonly label: "label";
-    readonly checkedIndicator: "checked-indicator";
-    readonly indeterminateIndicator: "indeterminate-indicator";
-};
-
-// @public
-export const checkboxWebBinding: {
+export const checkboxSelectors: {
     conditionSelectors: {
         indeterminate: string;
         readOnly: string;
@@ -1442,6 +1404,13 @@ export const checkboxWebBinding: {
     };
     focus: FocusDefinition<any>;
     cursor: false;
+};
+
+// @public
+export const CheckboxSlots: {
+    readonly label: "label";
+    readonly checkedIndicator: "checked-indicator";
+    readonly indeterminateIndicator: "indeterminate-indicator";
 };
 
 // @public
@@ -1538,17 +1507,7 @@ export interface DataGridCellElement extends HTMLElement, DataGridCellContract {
 }
 
 // @public
-export const dataGridCellTypeAttribute: {
-    readonly default: "default";
-    readonly columnHeader: "columnheader";
-    readonly rowHeader: "rowheader";
-};
-
-// @public
-export function dataGridCellTypeFromAttribute(value: string | null): DataGridCellCellType;
-
-// @public
-export const dataGridCellWebBinding: {
+export const dataGridCellSelectors: {
     conditionSelectors: {
         cellType: {
             default: string;
@@ -1560,6 +1519,16 @@ export const dataGridCellWebBinding: {
     interactivity: InteractivityDefinition;
     focus: FocusDefinition<any>;
 };
+
+// @public
+export const dataGridCellTypeAttribute: {
+    readonly default: "default";
+    readonly columnHeader: "columnheader";
+    readonly rowHeader: "rowheader";
+};
+
+// @public
+export function dataGridCellTypeFromAttribute(value: string | null): DataGridCellCellType;
 
 // @public
 export class DataGridController {
@@ -1687,17 +1656,7 @@ export interface DataGridRowElement extends HTMLElement, Omit<DataGridRowContrac
 }
 
 // @public
-export const DataGridRowType: {
-    readonly default: "default";
-    readonly header: "header";
-    readonly stickyHeader: "sticky-header";
-};
-
-// @public
-export type DataGridRowType = ValuesOf<typeof DataGridRowType>;
-
-// @public
-export const dataGridRowWebBinding: {
+export const dataGridRowSelectors: {
     conditionSelectors: {
         rowType: {
             default: string;
@@ -1711,6 +1670,16 @@ export const dataGridRowWebBinding: {
 };
 
 // @public
+export const DataGridRowType: {
+    readonly default: "default";
+    readonly header: "header";
+    readonly stickyHeader: "sticky-header";
+};
+
+// @public
+export type DataGridRowType = ValuesOf<typeof DataGridRowType>;
+
+// @public
 export const DataGridSelectionMode: {
     readonly none: "none";
     readonly singleRow: "single-row";
@@ -1721,7 +1690,7 @@ export const DataGridSelectionMode: {
 export type DataGridSelectionMode = ValuesOf<typeof DataGridSelectionMode>;
 
 // @public
-export const dataGridWebBinding: {
+export const dataGridSelectors: {
     conditionSelectors: {
         selectionMode: {
             none: string;
@@ -1779,6 +1748,9 @@ export const dialogDocumentation: {
             readonly control: {
                 readonly description: "The native `<dialog>`, with role, top layer, backdrop, and focus.";
             };
+            readonly backdrop: {
+                readonly description: "The backdrop of the dialog when it is modal.";
+            };
         };
     };
     readonly contract: {
@@ -1835,15 +1807,11 @@ export type DialogInternals = {
 // @public
 export const DialogParts: {
     readonly control: "control";
+    readonly backdrop: "backdrop";
 };
 
 // @public
-export const DialogSlots: {
-    readonly default: "";
-};
-
-// @public
-export const dialogWebBinding: {
+export const dialogSelectors: {
     conditionSelectors: {
         modal: string;
         open: string;
@@ -1855,8 +1823,14 @@ export const dialogWebBinding: {
     };
     partSelectors: {
         control: string;
+        backdrop: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const DialogSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -1905,12 +1879,7 @@ export interface DividerElement extends HTMLElement, DividerContract {
 }
 
 // @public
-export const DividerSlots: {
-    readonly default: "";
-};
-
-// @public
-export const dividerWebBinding: {
+export const dividerSelectors: {
     conditionSelectors: {
         orientation: {
             horizontal: string;
@@ -1919,6 +1888,11 @@ export const dividerWebBinding: {
     };
     partSelectors: {};
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const DividerSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -2181,14 +2155,7 @@ export const ListboxOptionParts: {
 };
 
 // @public
-export const ListboxOptionSlots: {
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-};
-
-// @public
-export const listboxOptionWebBinding: {
+export const listboxOptionSelectors: {
     conditionSelectors: {
         selected: string;
         active: string;
@@ -2201,18 +2168,20 @@ export const listboxOptionWebBinding: {
 };
 
 // @public
+export const ListboxOptionSlots: {
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
+};
+
+// @public
 export const ListboxParts: {
     readonly label: "label";
     readonly options: "options";
 };
 
 // @public
-export const ListboxSlots: {
-    readonly label: "label";
-};
-
-// @public
-export const listboxWebBinding: {
+export const listboxSelectors: {
     conditionSelectors: {
         hideLabel: string;
         multiple: string;
@@ -2229,21 +2198,12 @@ export const listboxWebBinding: {
         disabled: string;
         active: string;
     };
-    focus: FocusDefinition<BindingPartSelectorsFor<    {
-    readonly description: "The host is the listbox; the options part contains the default slot.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly label: {
-    readonly description: "The `label` slot or `label` attribute text that names the listbox, hidden from assistive technology so it isn't read twice.";
-    };
-    readonly options: {
-    readonly description: "The box of the options, which scrolls.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    };
-    };
-    }>>;
+    focus: FocusDefinition<CssPartSelectors>;
+};
+
+// @public
+export const ListboxSlots: {
+    readonly label: "label";
 };
 
 // @public
@@ -2321,24 +2281,19 @@ export interface ListItemElement extends HTMLElement, ListItemContract {
 }
 
 // @public
-export const ListItemSlots: {
-    readonly default: "";
-};
-
-// @public
-export const listItemWebBinding: {
+export const listItemSelectors: {
     conditionSelectors: {};
     partSelectors: {};
     interactivity: InteractivityDefinition;
 };
 
 // @public
-export const ListSlots: {
+export const ListItemSlots: {
     readonly default: "";
 };
 
 // @public
-export const listWebBinding: {
+export const listSelectors: {
     conditionSelectors: {
         orientation: {
             horizontal: string;
@@ -2347,6 +2302,11 @@ export const listWebBinding: {
     };
     partSelectors: {};
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const ListSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -2506,6 +2466,30 @@ export const MenuItemParts: {
 };
 
 // @public
+export const menuItemSelectors: {
+    conditionSelectors: {
+        type: {
+            item: string;
+            checkbox: string;
+            radio: string;
+        };
+        checked: string;
+        disabled: string;
+        expanded: string;
+    };
+    partSelectors: {
+        indicator: string;
+        content: string;
+        submenuIcon: string;
+    };
+    interactivity: {
+        interactive: string;
+        disabled: string;
+    };
+    focus: FocusDefinition<any>;
+};
+
+// @public
 export const MenuItemSlots: {
     readonly default: "";
     readonly start: "start";
@@ -2530,46 +2514,22 @@ export const MenuItemType: {
 export type MenuItemType = (typeof MenuItemType)[keyof typeof MenuItemType];
 
 // @public
-export const menuItemWebBinding: {
-    conditionSelectors: {
-        type: {
-            item: string;
-            checkbox: string;
-            radio: string;
-        };
-        checked: string;
-        disabled: string;
-        expanded: string;
-    };
-    partSelectors: {
-        indicator: string;
-        content: string;
-        submenuIcon: string;
-    };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-    };
-    focus: FocusDefinition<any>;
-};
-
-// @public
 export type MenuOptions = {
     isItem: (element: Element) => element is MenuItemElement;
 };
 
 // @public
-export const MenuSlots: {
-    readonly default: "";
-};
-
-// @public
-export const menuWebBinding: {
+export const menuSelectors: {
     conditionSelectors: {
         submenu: string;
     };
     partSelectors: {};
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const MenuSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -2783,16 +2743,7 @@ export const NumberFieldParts: {
 };
 
 // @public
-export const NumberFieldSlots: {
-    readonly label: "label";
-    readonly start: "start";
-    readonly end: "end";
-    readonly stepUpGlyph: "step-up-glyph";
-    readonly stepDownGlyph: "step-down-glyph";
-};
-
-// @public
-export const numberFieldWebBinding: {
+export const numberFieldSelectors: {
     conditionSelectors: {
         hideStep: string;
         hideLabel: string;
@@ -2813,11 +2764,20 @@ export const numberFieldWebBinding: {
         disabled: string;
         active: string;
     };
-    focus: FocusDefinition<Record<"label" | "control" | "root" | "controls" | "stepUp" | "stepDown", string>>;
+    focus: FocusDefinition<CssPartSelectors>;
     cursor: {
         part: "control";
         cursorType: string;
     };
+};
+
+// @public
+export const NumberFieldSlots: {
+    readonly label: "label";
+    readonly start: "start";
+    readonly end: "end";
+    readonly stepUpGlyph: "step-up-glyph";
+    readonly stepDownGlyph: "step-down-glyph";
 };
 
 // @public
@@ -3054,29 +3014,7 @@ export const PickerParts: {
 };
 
 // @public
-export const PickerSlots: {
-    readonly label: "label";
-    readonly start: "start";
-    readonly end: "end";
-    readonly indicator: "indicator";
-    readonly noResults: "no-results";
-    readonly loading: "loading";
-};
-
-// @public
-export type PickerTemplateElements = {
-    root: HTMLElement;
-    control: HTMLInputElement;
-    values: HTMLElement;
-    popup: HTMLElement;
-    listbox: HTMLElement;
-    noResults: HTMLElement;
-    loading: HTMLElement;
-    removeContent: Element | null;
-};
-
-// @public
-export const pickerWebBinding: {
+export const pickerSelectors: {
     conditionSelectors: {
         open: string;
         multiple: string;
@@ -3105,49 +3043,29 @@ export const pickerWebBinding: {
         disabled: string;
         active: string;
     };
-    focus: FocusDefinition<BindingPartSelectorsFor<    {
-    readonly parts: {
-    readonly label: {
-    readonly description: "The `label` slot or `label` attribute text in a `<label for>` that names the control.";
-    };
-    readonly root: {
-    readonly description: "The box of the field, around the values and the input.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly values: {
-    readonly description: "The list of the values (`role=\"list\"`), before the input, in multiple selection.";
-    };
-    readonly value: {
-    readonly description: "A value in the list (`role=\"listitem\"`).";
-    };
-    readonly valueLabel: {
-    readonly description: "The label of a value.";
-    };
-    readonly valueRemove: {
-    readonly description: "The button that removes a value, for the pointer.";
-    };
-    readonly control: {
-    readonly description: "The native input (`role=\"combobox\"`), which has the focus.";
-    };
-    readonly indicator: {
-    readonly description: "The indicator that it opens.";
-    };
-    };
-    };
-    readonly popup: {
-    readonly description: "The popup, a popover anchored to the root, with the listbox and the status.";
-    readonly parts: {
-    readonly listbox: {
-    readonly description: "The list of the options (`role=\"listbox\"`).";
-    };
-    readonly status: {
-    readonly description: "The status of the popup (`role=\"status\"`): loading or no results.";
-    };
-    };
-    };
-    };
-    }>>;
+    focus: FocusDefinition<CssPartSelectors>;
+};
+
+// @public
+export const PickerSlots: {
+    readonly label: "label";
+    readonly start: "start";
+    readonly end: "end";
+    readonly indicator: "indicator";
+    readonly noResults: "no-results";
+    readonly loading: "loading";
+};
+
+// @public
+export type PickerTemplateElements = {
+    root: HTMLElement;
+    control: HTMLInputElement;
+    values: HTMLElement;
+    popup: HTMLElement;
+    listbox: HTMLElement;
+    noResults: HTMLElement;
+    loading: HTMLElement;
+    removeContent: Element | null;
 };
 
 // @public
@@ -3300,13 +3218,7 @@ export const ProgressRingParts: {
 };
 
 // @public
-export const ProgressRingSlots: {
-    readonly determinate: "determinate";
-    readonly indeterminate: "indeterminate";
-};
-
-// @public
-export const progressRingWebBinding: {
+export const progressRingSelectors: {
     conditionSelectors: {};
     partSelectors: {
         determinate: string;
@@ -3318,13 +3230,13 @@ export const progressRingWebBinding: {
 };
 
 // @public
-export const ProgressSlots: {
+export const ProgressRingSlots: {
     readonly determinate: "determinate";
     readonly indeterminate: "indeterminate";
 };
 
 // @public
-export const progressWebBinding: {
+export const progressSelectors: {
     conditionSelectors: {};
     partSelectors: {
         determinate: string;
@@ -3332,6 +3244,12 @@ export const progressWebBinding: {
         indicator: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const ProgressSlots: {
+    readonly determinate: "determinate";
+    readonly indeterminate: "indeterminate";
 };
 
 // @public
@@ -3572,12 +3490,7 @@ export const RadioGroupParts: {
 };
 
 // @public
-export const RadioGroupSlots: {
-    readonly label: "label";
-};
-
-// @public
-export const radioGroupWebBinding: {
+export const radioGroupSelectors: {
     conditionSelectors: {
         hideLabel: string;
         orientation: {
@@ -3598,19 +3511,18 @@ export const radioGroupWebBinding: {
 };
 
 // @public
+export const RadioGroupSlots: {
+    readonly label: "label";
+};
+
+// @public
 export const RadioParts: {
     readonly control: "control";
     readonly label: "label";
 };
 
 // @public
-export const RadioSlots: {
-    readonly label: "label";
-    readonly checkedIndicator: "checked-indicator";
-};
-
-// @public
-export const radioWebBinding: {
+export const radioSelectors: {
     conditionSelectors: {
         groupReadOnly: string;
         groupDisabled: string;
@@ -3629,6 +3541,12 @@ export const radioWebBinding: {
     };
     focus: FocusDefinition<any>;
     cursor: false;
+};
+
+// @public
+export const RadioSlots: {
+    readonly label: "label";
+    readonly checkedIndicator: "checked-indicator";
 };
 
 // @public
@@ -3831,15 +3749,7 @@ export const SearchParts: {
 };
 
 // @public
-export const SearchSlots: {
-    readonly label: "label";
-    readonly start: "start";
-    readonly end: "end";
-    readonly clearGlyph: "clear-glyph";
-};
-
-// @public
-export const searchWebBinding: {
+export const searchSelectors: {
     conditionSelectors: {
         hideLabel: string;
         disabled: string;
@@ -3858,11 +3768,19 @@ export const searchWebBinding: {
         disabled: string;
         active: string;
     };
-    focus: FocusDefinition<Record<"label" | "control" | "root" | "inputWrapper" | "clearButton", string>>;
+    focus: FocusDefinition<CssPartSelectors>;
     cursor: {
         part: "control";
         cursorType: string;
     };
+};
+
+// @public
+export const SearchSlots: {
+    readonly label: "label";
+    readonly start: "start";
+    readonly end: "end";
+    readonly clearGlyph: "clear-glyph";
 };
 
 // @public
@@ -4002,21 +3920,7 @@ export const SelectParts: {
 };
 
 // @public
-export const SelectSlots: {
-    readonly label: "label";
-    readonly start: "start";
-    readonly end: "end";
-    readonly indicator: "indicator";
-};
-
-// @public
-export function selectTab(tab: TabElement): void;
-
-// @public
-export function selectTreeItem(item: TreeItemElement): void;
-
-// @public
-export const selectWebBinding: {
+export const selectSelectors: {
     conditionSelectors: {
         open: string;
         readOnly: string;
@@ -4036,30 +3940,22 @@ export const selectWebBinding: {
         disabled: string;
         active: string;
     };
-    focus: FocusDefinition<BindingPartSelectorsFor<    {
-    readonly parts: {
-    readonly label: {
-    readonly description: "The `label` slot or `label` attribute text that names the select.";
-    };
-    readonly control: {
-    readonly description: "The combobox, which has the focus and shows the selected option.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly selectedValue: {
-    readonly description: "The text of the selected option, in the control.";
-    };
-    readonly indicator: {
-    readonly description: "The indicator that it opens, in the control.";
-    };
-    };
-    };
-    readonly listbox: {
-    readonly description: "The popup of the options (`role=\"listbox\"`), a popover anchored to the control.";
-    };
-    };
-    }>>;
+    focus: FocusDefinition<CssPartSelectors>;
 };
+
+// @public
+export const SelectSlots: {
+    readonly label: "label";
+    readonly start: "start";
+    readonly end: "end";
+    readonly indicator: "indicator";
+};
+
+// @public
+export function selectTab(tab: TabElement): void;
+
+// @public
+export function selectTreeItem(item: TreeItemElement): void;
 
 // @public
 export function setBreadcrumbItems(items: readonly BreadcrumbItemElement[]): void;
@@ -4133,21 +4029,7 @@ export const SkeletonParts: {
 };
 
 // @public
-export const SkeletonShape: {
-    readonly rect: "rect";
-    readonly circle: "circle";
-};
-
-// @public (undocumented)
-export type SkeletonShape = (typeof SkeletonShape)[keyof typeof SkeletonShape];
-
-// @public
-export const SkeletonSlots: {
-    readonly default: "";
-};
-
-// @public
-export const skeletonWebBinding: {
+export const skeletonSelectors: {
     conditionSelectors: {
         shape: {
             rect: string;
@@ -4160,6 +4042,20 @@ export const skeletonWebBinding: {
         pattern: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const SkeletonShape: {
+    readonly rect: "rect";
+    readonly circle: "circle";
+};
+
+// @public (undocumented)
+export type SkeletonShape = (typeof SkeletonShape)[keyof typeof SkeletonShape];
+
+// @public
+export const SkeletonSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -4387,12 +4283,7 @@ export const SliderLabelParts: {
 };
 
 // @public
-export const SliderLabelSlots: {
-    readonly default: "";
-};
-
-// @public
-export const sliderLabelWebBinding: {
+export const sliderLabelSelectors: {
     conditionSelectors: {
         orientation: {
             horizontal: string;
@@ -4406,6 +4297,11 @@ export const sliderLabelWebBinding: {
         content: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const SliderLabelSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -4427,16 +4323,7 @@ export const SliderParts: {
 export function sliderPercent(value: number, min: number, max: number): number;
 
 // @public
-export const SliderSlots: {
-    readonly label: "label";
-    readonly track: "track";
-    readonly trackStart: "track-start";
-    readonly thumb: "thumb";
-    readonly default: "";
-};
-
-// @public
-export const sliderWebBinding: {
+export const sliderSelectors: {
     conditionSelectors: {
         orientation: {
             horizontal: string;
@@ -4460,6 +4347,15 @@ export const sliderWebBinding: {
         active: string;
     };
     focus: FocusDefinition<any>;
+};
+
+// @public
+export const SliderSlots: {
+    readonly label: "label";
+    readonly track: "track";
+    readonly trackStart: "track-start";
+    readonly thumb: "thumb";
+    readonly default: "";
 };
 
 // @public
@@ -4590,13 +4486,7 @@ export const SwitchParts: {
 };
 
 // @public
-export const SwitchSlots: {
-    readonly label: "label";
-    readonly switch: "switch";
-};
-
-// @public
-export const switchWebBinding: {
+export const switchSelectors: {
     conditionSelectors: {
         readOnly: string;
         required: string;
@@ -4616,6 +4506,12 @@ export const switchWebBinding: {
     };
     focus: FocusDefinition<any>;
     cursor: false;
+};
+
+// @public
+export const SwitchSlots: {
+    readonly label: "label";
+    readonly switch: "switch";
 };
 
 // @public
@@ -4737,12 +4633,7 @@ export type TablistOptions = {
 };
 
 // @public
-export const TablistSlots: {
-    readonly default: "";
-};
-
-// @public
-export const tablistWebBinding: {
+export const tablistSelectors: {
     conditionSelectors: {
         orientation: {
             horizontal: string;
@@ -4751,6 +4642,11 @@ export const tablistWebBinding: {
     };
     partSelectors: {};
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const TablistSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -4787,15 +4683,15 @@ export interface TabPanelElement extends HTMLElement, TabPanelContract {
 }
 
 // @public
-export const TabPanelSlots: {
-    readonly default: "";
-};
-
-// @public
-export const tabPanelWebBinding: {
+export const tabPanelSelectors: {
     conditionSelectors: {};
     partSelectors: {};
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const TabPanelSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -4804,14 +4700,7 @@ export const TabParts: {
 };
 
 // @public
-export const TabSlots: {
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-};
-
-// @public
-export const tabWebBinding: {
+export const tabSelectors: {
     conditionSelectors: {
         selected: string;
         disabled: string;
@@ -4821,6 +4710,13 @@ export const tabWebBinding: {
     };
     interactivity: InteractivityDefinition;
     focus: FocusDefinition<any>;
+};
+
+// @public
+export const TabSlots: {
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
 };
 
 // @public
@@ -5008,12 +4904,7 @@ export const TextAreaResize: {
 export type TextAreaResize = (typeof TextAreaResize)[keyof typeof TextAreaResize];
 
 // @public
-export const TextAreaSlots: {
-    readonly label: "label";
-};
-
-// @public
-export const textAreaWebBinding: {
+export const textAreaSelectors: {
     conditionSelectors: {
         resize: {
             none: string;
@@ -5035,11 +4926,16 @@ export const textAreaWebBinding: {
         disabled: string;
         active: string;
     };
-    focus: FocusDefinition<Record<"label" | "control", string>>;
+    focus: FocusDefinition<CssPartSelectors>;
     cursor: {
         part: "control";
         cursorType: string;
     };
+};
+
+// @public
+export const TextAreaSlots: {
+    readonly label: "label";
 };
 
 // @public
@@ -5269,26 +5165,7 @@ export const TextFieldParts: {
 };
 
 // @public
-export const TextFieldSlots: {
-    readonly label: "label";
-    readonly start: "start";
-    readonly end: "end";
-};
-
-// @public
-export const TextFieldType: {
-    readonly text: "text";
-    readonly email: "email";
-    readonly password: "password";
-    readonly tel: "tel";
-    readonly url: "url";
-};
-
-// @public (undocumented)
-export type TextFieldType = (typeof TextFieldType)[keyof typeof TextFieldType];
-
-// @public
-export const textFieldWebBinding: {
+export const textFieldSelectors: {
     conditionSelectors: {
         type: {
             text: string;
@@ -5312,11 +5189,38 @@ export const textFieldWebBinding: {
         disabled: string;
         active: string;
     };
-    focus: FocusDefinition<Record<"label" | "control" | "root", string>>;
+    focus: FocusDefinition<CssPartSelectors>;
     cursor: {
         part: "control";
         cursorType: string;
     };
+};
+
+// @public
+export const TextFieldSlots: {
+    readonly label: "label";
+    readonly start: "start";
+    readonly end: "end";
+};
+
+// @public
+export const TextFieldType: {
+    readonly text: "text";
+    readonly email: "email";
+    readonly password: "password";
+    readonly tel: "tel";
+    readonly url: "url";
+};
+
+// @public (undocumented)
+export type TextFieldType = (typeof TextFieldType)[keyof typeof TextFieldType];
+
+// @public
+export const textInputConditionSelectors: {
+    hideLabel: string;
+    disabled: string;
+    readOnly: string;
+    required: string;
 };
 
 // @public
@@ -5437,6 +5341,13 @@ export interface TextInputElement extends FormControlElement, TextInputContract 
 }
 
 // @public
+export const textInputInteractivity: {
+    interactive: string;
+    disabled: string;
+    active: string;
+};
+
+// @public
 export type TextInputInternals = Pick<ElementInternals, "form" | "labels" | "setFormValue" | "setValidity">;
 
 // @public
@@ -5447,21 +5358,6 @@ export type TextInputOptions = {
 // @public
 export const TextInputSlots: {
     readonly label: "label";
-};
-
-// @public
-export const textInputWebConditionSelectors: {
-    hideLabel: string;
-    disabled: string;
-    readOnly: string;
-    required: string;
-};
-
-// @public
-export const textInputWebInteractivity: {
-    interactive: string;
-    disabled: string;
-    active: string;
 };
 
 // @public
@@ -5544,15 +5440,7 @@ export const ToolbarParts: {
 };
 
 // @public
-export const ToolbarSlots: {
-    readonly label: "label";
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-};
-
-// @public
-export const toolbarWebBinding: {
+export const toolbarSelectors: {
     conditionSelectors: {
         orientation: {
             horizontal: string;
@@ -5563,6 +5451,14 @@ export const toolbarWebBinding: {
         positioningRegion: string;
     };
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const ToolbarSlots: {
+    readonly label: "label";
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
 };
 
 // @public
@@ -5675,12 +5571,7 @@ export const TooltipPlacement: {
 export type TooltipPlacement = ValuesOf<typeof TooltipPlacement>;
 
 // @public
-export const TooltipSlots: {
-    readonly default: "";
-};
-
-// @public
-export const tooltipWebBinding: {
+export const tooltipSelectors: {
     conditionSelectors: {
         open: string;
         placement: {
@@ -5700,6 +5591,11 @@ export const tooltipWebBinding: {
     };
     partSelectors: {};
     interactivity: InteractivityDefinition;
+};
+
+// @public
+export const TooltipSlots: {
+    readonly default: "";
 };
 
 // @public
@@ -5790,16 +5686,7 @@ export const TreeItemParts: {
 export const treeItemsChangeEvent = "itemschange";
 
 // @public
-export const TreeItemSlots: {
-    readonly default: "";
-    readonly start: "start";
-    readonly end: "end";
-    readonly item: "item";
-    readonly expandCollapseIcon: "expandCollapseIcon";
-};
-
-// @public
-export const treeItemWebBinding: {
+export const treeItemSelectors: {
     conditionSelectors: {
         expanded: string;
         selected: string;
@@ -5813,27 +5700,16 @@ export const treeItemWebBinding: {
         items: string;
     };
     interactivity: InteractivityDefinition;
-    focus: FocusDefinition<BindingPartSelectorsFor<    {
-    readonly description: "The row is the `control` part; child items live in the `items` group.";
-    readonly parts: {
-    readonly control: {
-    readonly description: "The row: expand button, optional `start` and `end`, and the label.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly expandCollapseButton: {
-    readonly description: "Expands or collapses an item that has children; hidden when it has none.";
-    };
-    readonly content: {
-    readonly description: "The default slot label.";
-    };
-    };
-    };
-    readonly items: {
-    readonly description: "The child items (`role=\"group\"`), hidden while collapsed.";
-    };
-    };
-    }>>;
+    focus: FocusDefinition<CssPartSelectors>;
+};
+
+// @public
+export const TreeItemSlots: {
+    readonly default: "";
+    readonly start: "start";
+    readonly end: "end";
+    readonly item: "item";
+    readonly expandCollapseIcon: "expandCollapseIcon";
 };
 
 // @public
@@ -5880,7 +5756,7 @@ export type TreeViewOptions = {
 };
 
 // @public
-export const treeViewWebBinding: {
+export const treeViewSelectors: {
     conditionSelectors: {};
     partSelectors: {};
     interactivity: InteractivityDefinition;
