@@ -1,6 +1,6 @@
-import { isRef, Library, pathOf } from "design-token-library";
+import { isRef, Library, ownTokensOf, pathOf } from "design-token-library";
 import { InteractiveSet, InteractiveState, isInteractiveSet } from "../interactive.js";
-import { atName, formatValue } from "../token-css.js";
+import { atName } from "../token-css.js";
 import { refAt } from "../token-ref.js";
 import { isGradient, isPaint } from "../color/paint.js";
 import { StyleProperty, type StyleValues } from "./properties.js";
@@ -30,15 +30,6 @@ export interface OnFill {
      * The fill, a ref to a color or an interactive token. The background fill of the rule, if it isn't given.
      */
     readonly fill?: Library.Ref<unknown, never>;
-
-    /**
-     * The active state has the value of the rest when the rest and the hover have the same value.
-     *
-     * @remarks
-     * It is for black or white, which would flip from one to the other on press where the active fill is just over the line, as the black
-     * or white on a fill of 0.14 didn't. A value that moves by its deltas, like a stroke, moves from the rest in the active state as well.
-     */
-    readonly activeFollowsRest?: boolean;
 }
 
 /**
@@ -60,7 +51,7 @@ export type OnFillWithFill = OnFill & { readonly fill: Library.Ref<unknown, neve
  * ```
  *
  * @param token - The token, a ref to a token that is relative to the color context
- * @param options - The fill, and if the active state follows the rest, see {@link OnFill}
+ * @param options - The fill, see {@link OnFill}
  * @returns The value on a fill
  *
  * @public
@@ -99,11 +90,6 @@ export interface SerializableOnFill {
      * The name of the fill. The background fill of the rule, if it isn't given.
      */
     readonly fill?: string;
-
-    /**
-     * See {@link OnFill.activeFollowsRest}.
-     */
-    readonly activeFollowsRest?: boolean;
 }
 
 /**
@@ -118,11 +104,10 @@ export function serializeOnFill(value: OnFillWithFill): SerializableOnFill & { r
  */
 export function serializeOnFill(value: OnFill): SerializableOnFill;
 export function serializeOnFill(value: OnFill): SerializableOnFill {
-    const { token, fill, activeFollowsRest } = value;
+    const { token, fill } = value;
     return {
         token: pathOf(token).join("."),
         ...(fill !== undefined && { fill: pathOf(fill).join(".") }),
-        ...(activeFollowsRest !== undefined && { activeFollowsRest }),
     };
 }
 
@@ -141,11 +126,10 @@ export function deserializeOnFill(value: SerializableOnFill & { readonly fill: s
  */
 export function deserializeOnFill(value: SerializableOnFill): OnFill;
 export function deserializeOnFill(value: SerializableOnFill): OnFill {
-    const { token, fill, activeFollowsRest } = value;
+    const { token, fill } = value;
     return {
         token: refAt(token.split(".")),
         ...(fill !== undefined && { fill: refAt(fill.split(".")) }),
-        ...(activeFollowsRest !== undefined && { activeFollowsRest }),
     };
 }
 
@@ -220,50 +204,91 @@ function inContext(library: Library.Library<any>, context: Library.Ref<unknown, 
     return probe;
 }
 
+// The names of the tokens that depend on a token of a library, the tokens that an extension that sets it changes, made once.
+const dependents = new WeakMap<Library.Library<any>, Map<string, ReadonlySet<string>>>();
+
+function dependentsOf(library: Library.Library<any>, token: Library.Ref<unknown, never>): ReadonlySet<string> {
+    const path = pathOf(token);
+    const name = path.join(".");
+    const byToken = dependents.get(library) ?? new Map<string, ReadonlySet<string>>();
+    dependents.set(library, byToken);
+    let names = byToken.get(name);
+    if (names === undefined) {
+        const current: unknown = atName<{ $value: unknown }>(library.tokens, name).$value;
+        const config = path.reduceRight<object>((child, key) => ({ [key]: child }), { $value: current });
+        names = new Set(ownTokensOf(library.extend(config)).map(own => own.name));
+        byToken.set(name, names);
+    }
+    return names;
+}
+
 /**
- * Gets the value on a fill in each state of the fill: the token in the context of the fill in that state, the rest of an interactive token,
- * or its disabled in the disabled state.
+ * The tokens of the color context that a value on a fill is made in.
+ *
+ * @public
+ */
+export interface OnFillContext {
+    /**
+     * The token of the color context, a ref, like `color.context` of the reference system.
+     */
+    readonly context: Library.Ref<unknown, never>;
+
+    /**
+     * The token of the color context in each state, a ref, like `color.contextStates` of the reference system. A token that depends on it
+     * is made once with the states of the fill, and its recipe decides how its states follow them.
+     */
+    readonly contextStates: Library.Ref<unknown, never>;
+}
+
+/**
+ * Gets the value on a fill in each state of the fill.
  *
  * @remarks
- * The library is extended with the fill as the value of the context token, so the token is made by its own recipe, as it is in a layer.
- * A state that the fill doesn't have, the value doesn't have either.
+ * The library is extended with the fill as the context, so the token is made by its own recipe, as it is in a layer:
+ *
+ * - A token that depends on the context in each state is made once with the states of the fill, and has the states that its recipe gives.
+ *
+ * - Any other token is made in the context of the fill in each state, and has its rest there, or its disabled in the disabled state.
+ *
+ * A state that the fill doesn't have, the value doesn't have either, and a state that the fill clears (`null`) the value clears too.
  *
  * @param library - The library of the tokens
  * @param value - The value on a fill, with its fill
- * @param context - The token of the color context, a ref, like `color.context` of the reference system
+ * @param context - The tokens of the color context, like `color.context` and `color.contextStates` of the reference system
  * @returns The value in each state of the fill
  * @throws An error for a state of the fill that is a gradient, which the color context can't be
  *
  * @public
  */
-export function valueOnFill(library: Library.Library<any>, value: OnFillWithFill, context: Library.Ref<unknown, never>): InteractiveSet<unknown> {
+export function valueOnFill(library: Library.Library<any>, value: OnFillWithFill, context: OnFillContext): InteractiveSet<unknown> {
     const tokenName = pathOf(value.token).join(".");
     const fillName = pathOf(value.fill).join(".");
     const fill: unknown = atName<{ $value: unknown }>(library.tokens, fillName).$value;
     const fills: InteractiveSet<unknown> = isInteractiveSet(fill) ? fill : { rest: fill };
+    const whole = dependentsOf(library, context.contextStates).has(tokenName);
 
     const result: InteractiveSet<unknown> = {};
     for (const state of Object.values(InteractiveState)) {
         const background = fills[state];
-        if (background === undefined || background === null) {
-            if (background === null) {
-                result[state] = null;
-            }
-            continue;
+        if (background === null) {
+            result[state] = null;
         }
         if (isPaint(background) && isGradient(background)) {
             throw new Error(`The ${state} of ${fillName} is a gradient, which can't be the context of ${tokenName}`);
         }
-        const made: unknown = atName<{ $value: unknown }>(inContext(library, context, background).tokens, tokenName).$value;
+        if (whole || background === undefined || background === null) {
+            continue;
+        }
+        const made: unknown = atName<{ $value: unknown }>(inContext(library, context.context, background).tokens, tokenName).$value;
         const inState = isInteractiveSet(made) ? (state === InteractiveState.disabled ? made.disabled : made.rest) : made;
         if (inState !== undefined) {
             result[state] = inState;
         }
     }
 
-    const { rest, hover, active } = result;
-    if (value.activeFollowsRest && rest != null && hover != null && active != null && formatValue(rest) === formatValue(hover)) {
-        result.active = rest;
+    if (whole) {
+        const made: unknown = atName<{ $value: unknown }>(inContext(library, context.contextStates, fills).tokens, tokenName).$value;
+        return { ...(isInteractiveSet(made) ? made : { rest: made }), ...result };
     }
     return result;
 }

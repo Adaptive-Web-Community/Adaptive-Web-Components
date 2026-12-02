@@ -42,7 +42,7 @@ const create = () =>
             action: treatment(
                 {
                     treatments: [t.shape.treatments.round, t.density.treatment.$root],
-                    properties: { backgroundFill: t.fill, foregroundFill: onFill(t.stroke, { activeFollowsRest: true }), borderFill: { rest: t.stroke } },
+                    properties: { backgroundFill: t.fill, foregroundFill: onFill(t.stroke), borderFill: { rest: t.stroke } },
                 },
                 { formerNames: ["styles.action"] }
             ),
@@ -60,7 +60,7 @@ describe("treatment", () => {
 
     it("should keep a value on a fill and a set of states, with their refs", () => {
         expect(treatmentValueOf(create().tokens.treatments.action).properties).to.deep.include({
-            foregroundFill: { token: t.stroke, activeFollowsRest: true },
+            foregroundFill: { token: t.stroke },
             borderFill: { rest: t.stroke },
         });
     });
@@ -151,7 +151,7 @@ describe("changeTreatment", () => {
     it("should merge the properties, where null removes one", () => {
         expect(change({ properties: { backgroundFill: t.stroke, borderFill: null, opacity: 1 } }).properties).to.deep.equal({
             backgroundFill: t.stroke,
-            foregroundFill: { token: t.stroke, activeFollowsRest: true },
+            foregroundFill: { token: t.stroke },
             opacity: 1,
         });
     });

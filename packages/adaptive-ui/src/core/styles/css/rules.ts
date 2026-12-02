@@ -3,7 +3,7 @@ import { InteractiveSet, InteractiveState, isInteractiveSet } from "../../intera
 import { atName, formatValue, propertyResolver } from "../../token-css.js";
 import { AdaptiveDesignToken } from "../../token-types.js";
 import { refAt } from "../../token-ref.js";
-import { isOnFill, OnFill, OnFillWithFill, resolveOnFills, valueOnFill } from "../on-fill.js";
+import { isOnFill, OnFill, OnFillContext, OnFillWithFill, resolveOnFills, valueOnFill } from "../on-fill.js";
 import { StyleProperty, StyleValue, StyleValues } from "../properties.js";
 import { stylePropertyToCssProperty } from "./css.js";
 import { makeSelector, SelectorParameters } from "./selector.js";
@@ -44,8 +44,15 @@ export type TokenPropertiesResolver = (path: readonly string[], fill?: readonly 
 export interface TokenPropertiesOptions extends CSSNameOptions {
     /**
      * The token of the color context, which a value on a fill is made in the context of, like `color.context` of the reference system.
+     * A value on a fill needs it and {@link TokenPropertiesOptions.contextStates}.
      */
     readonly context?: Library.Ref<unknown, never>;
+
+    /**
+     * The token of the color context in each state, which a recipe that decides across the states of a fill reads, like
+     * `color.contextStates` of the reference system.
+     */
+    readonly contextStates?: Library.Ref<unknown, never>;
 }
 
 // The order of the rules of the states, as the FAST renderer had it.
@@ -65,11 +72,13 @@ const statesOf = (set: InteractiveSet<unknown>): InteractiveState[] =>
 const onFillProperty = (property: (name: string) => string, token: string, fill: string): string =>
     `${property(token)}-on-${property(fill).slice(2)}`;
 
-function contextOf(options: TokenPropertiesOptions | undefined): Library.Ref<unknown, never> {
-    if (options?.context === undefined) {
-        throw new Error("A value on a fill is made in the context of the fill, which needs the token of the color context in the options");
+function contextOf(options: TokenPropertiesOptions | undefined): OnFillContext {
+    if (options?.context === undefined || options.contextStates === undefined) {
+        throw new Error(
+            "A value on a fill is made in the context of the fill, which needs the tokens of the color context and of its states in the options"
+        );
     }
-    return options.context;
+    return { context: options.context, contextStates: options.contextStates };
 }
 
 /**
@@ -79,8 +88,8 @@ function contextOf(options: TokenPropertiesOptions | undefined): Library.Ref<unk
  * The custom property of a value on a fill is `--<token>-on-<fill>`, as {@link onFillCSS} writes it, with the states that the value has.
  *
  * @param library - The library of the tokens that the styles refer to
- * @param options - The options given to the library to write CSS, if it names a custom property its own way, and the token of the color
- * context, for the values on a fill
+ * @param options - The options given to the library to write CSS, if it names a custom property its own way, and the tokens of the color
+ * context and of its states, for the values on a fill
  * @returns A function that gets the custom properties of the token at a path
  *
  * @public
@@ -112,31 +121,26 @@ export function libraryTokenProperties(library: Library.Library<any>, options?: 
  *
  * @param library - The library of the tokens, for the scope
  * @param values - The values on a fill, like the ones of the style rules of the components, see {@link styleRulesOnFills}
- * @param options - The token of the color context, and the name of a custom property if the library is given its own way
+ * @param options - The tokens of the color context and of its states, and the name of a custom property if the library is given its own way
  * @returns The declarations
- * @throws An error for the same token on the same fill with and without `activeFollowsRest`, which would be the same custom property
  *
  * @public
  */
 export function onFillCSS(
     library: Library.Library<any>,
     values: Iterable<OnFillWithFill>,
-    options: TokenPropertiesOptions & { readonly context: Library.Ref<unknown, never> }
+    options: TokenPropertiesOptions & OnFillContext
 ): string {
     const property = propertyResolver(library, options);
-    const written = new Map<string, boolean>();
+    const written = new Set<string>();
     let css = "";
     for (const value of values) {
         const base = onFillProperty(property, pathOf(value.token).join("."), pathOf(value.fill).join("."));
-        const activeFollowsRest = value.activeFollowsRest === true;
         if (written.has(base)) {
-            if (written.get(base) !== activeFollowsRest) {
-                throw new Error(`${base} is given both with and without activeFollowsRest`);
-            }
             continue;
         }
-        written.set(base, activeFollowsRest);
-        const set = valueOnFill(library, value, options.context);
+        written.add(base);
+        const set = valueOnFill(library, value, options);
         for (const state of statesOf(set)) {
             css += `${state === InteractiveState.rest ? base : `${base}-${state}`}:${formatValue(set[state])};`;
         }

@@ -1,6 +1,6 @@
 import { Library, refs } from "design-token-library";
 import type { AnatomyTreatments } from "../core/styles/css/style-rules.js";
-import { OnFill, onFill } from "../core/styles/on-fill.js";
+import { onFill } from "../core/styles/on-fill.js";
 import { treatment, TreatmentToken } from "../core/styles/treatment-token.js";
 import type { ReferenceLibraryTokens } from "./library.js";
 import { densityBorder, transparent } from "./util.js";
@@ -198,9 +198,6 @@ export interface ReferenceTreatmentTokens {
 
 const tokens = refs<ReferenceLibraryTokens>();
 const { color, density, elevation, shape, typography } = tokens;
-
-// Black or white on the fill of the treatment, which doesn't flip in the active state when the rest and the hover are the same, as in 0.14.
-const blackOrWhiteOnFill = (token: OnFill["token"]): OnFill => onFill(token, { activeFollowsRest: true });
 
 /**
  * The configuration of the treatments of the reference system, for the library, which the reference library puts in the groups they are
@@ -448,7 +445,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.accent.fill.ideal,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.accent.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -466,7 +463,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.accent.fill.discernible,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.discernible),
+                            foregroundFill: onFill(color.accent.foreground.end.discernible),
                             ...densityBorder(transparent),
                         },
                     },
@@ -484,7 +481,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.accent.fill.readable,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.accent.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -594,7 +591,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.highlight.fill.ideal,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.highlight.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -612,7 +609,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.highlight.fill.discernible,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.discernible),
+                            foregroundFill: onFill(color.highlight.foreground.end.discernible),
                             ...densityBorder(transparent),
                         },
                     },
@@ -630,7 +627,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.highlight.fill.readable,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.highlight.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -740,7 +737,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.info.fill.ideal,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.info.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -758,7 +755,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.info.fill.discernible,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.discernible),
+                            foregroundFill: onFill(color.info.foreground.end.discernible),
                             ...densityBorder(transparent),
                         },
                     },
@@ -776,7 +773,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.info.fill.readable,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.info.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -886,7 +883,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.success.fill.ideal,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.success.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -904,7 +901,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.success.fill.discernible,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.discernible),
+                            foregroundFill: onFill(color.success.foreground.end.discernible),
                             ...densityBorder(transparent),
                         },
                     },
@@ -922,7 +919,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.success.fill.readable,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.success.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -1032,7 +1029,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.warning.fill.ideal,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.warning.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -1050,7 +1047,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.warning.fill.discernible,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.discernible),
+                            foregroundFill: onFill(color.warning.foreground.end.discernible),
                             ...densityBorder(transparent),
                         },
                     },
@@ -1068,7 +1065,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.warning.fill.readable,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.warning.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -1178,7 +1175,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.critical.fill.ideal,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.critical.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -1196,7 +1193,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.critical.fill.discernible,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.discernible),
+                            foregroundFill: onFill(color.critical.foreground.end.discernible),
                             ...densityBorder(transparent),
                         },
                     },
@@ -1214,7 +1211,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.critical.fill.readable,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.critical.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -1346,7 +1343,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.neutral.fill.ideal,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.readable),
+                            foregroundFill: onFill(color.neutral.foreground.end.readable),
                             ...densityBorder(transparent),
                         },
                     },
@@ -1364,7 +1361,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                     {
                         properties: {
                             backgroundFill: color.neutral.fill.discernible,
-                            foregroundFill: blackOrWhiteOnFill(color.blackOrWhite.discernible),
+                            foregroundFill: onFill(color.neutral.foreground.end.discernible),
                             ...densityBorder(transparent),
                         },
                     },

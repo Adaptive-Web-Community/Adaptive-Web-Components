@@ -15,7 +15,7 @@ import { referenceAnatomyTreatments } from "./treatments.js";
 const library = createReferenceLibrary();
 const t = refs<ReferenceLibraryTokens>();
 const { color } = t;
-const tokens = libraryTokenProperties(library, { context: color.context });
+const tokens = libraryTokenProperties(library, { context: color.context, contextStates: color.contextStates });
 const treatments = libraryTreatments(library);
 const index = tokenNames(library);
 const render = (treatment: Treatment) => renderRules(treatmentProperties(treatment), Interactivity.disabledAttribute, tokens);
@@ -78,7 +78,7 @@ describe("the reference treatments", () => {
     });
 
     it("should pair a fill with the foreground on it", () => {
-        const foreground = "--color-blackOrWhite-readable-on-color-accent-fill-readable";
+        const foreground = "--color-accent-foreground-end-readable-on-color-accent-fill-readable";
         expect(formatRules(render(treatments(t.color.accent.treatments.fillReadableControl)))).to.equal(
             [
                 `:host { background: var(--color-accent-fill-readable); color: var(${foreground}); fill: currentcolor; ` +
@@ -99,7 +99,7 @@ describe("the reference treatments", () => {
             treatmentNames.map(name => ({ treatments: [treatmentAt(library, name)] })),
             { treatments }
         );
-        const css = onFillCSS(library, pairs, { context: color.context });
+        const css = onFillCSS(library, pairs, { context: color.context, contextStates: color.contextStates });
 
         // A treatment that is composed of another has its pairs as well.
         expect(new Set(pairs.map(pair => `${pathOf(pair.token).join(".")} on ${pathOf(pair.fill).join(".")}`)).size).to.equal(43);

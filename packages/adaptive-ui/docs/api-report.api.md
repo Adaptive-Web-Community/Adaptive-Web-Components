@@ -618,6 +618,9 @@ export interface ElementPartDefinition {
 }
 
 // @public
+export function endDeltaColorSet(palette: Palette, references: InteractivePaintSet, minContrast: number, deltas: InteractiveSet<number>, options?: Omit<ColorSetOptions, "zeroAsTransparent">): InteractiveColorSet;
+
+// @public
 export function evaluate(value: ConfiguredOperand, library: Library.Library<any>): Evaluated;
 
 // @public
@@ -994,7 +997,6 @@ export const multiply: (...args: ConfiguredOperand[]) => ConfiguredExpression;
 
 // @public
 export interface OnFill {
-    readonly activeFollowsRest?: boolean;
     readonly fill?: Library.Ref<unknown, never>;
     readonly token: Library.Ref<unknown, never>;
 }
@@ -1003,9 +1005,13 @@ export interface OnFill {
 export function onFill(token: Library.Ref<unknown, never>, options?: Omit<OnFill, "token">): OnFill;
 
 // @public
-export function onFillCSS(library: Library.Library<any>, values: Iterable<OnFillWithFill>, options: TokenPropertiesOptions & {
+export interface OnFillContext {
     readonly context: Library.Ref<unknown, never>;
-}): string;
+    readonly contextStates: Library.Ref<unknown, never>;
+}
+
+// @public
+export function onFillCSS(library: Library.Library<any>, values: Iterable<OnFillWithFill>, options: TokenPropertiesOptions & OnFillContext): string;
 
 // @public
 export function onFillsOf(properties: Iterable<readonly [string, StyleValues]>): OnFillWithFill[];
@@ -1222,7 +1228,6 @@ export type SerializableCondition = SerializableBooleanCondition | SerializableS
 
 // @beta @deprecated
 export interface SerializableOnFill {
-    readonly activeFollowsRest?: boolean;
     readonly fill?: string;
     readonly token: string;
 }
@@ -1558,6 +1563,7 @@ export interface TokenProperties {
 // @public
 export interface TokenPropertiesOptions extends CSSNameOptions {
     readonly context?: Library.Ref<unknown, never>;
+    readonly contextStates?: Library.Ref<unknown, never>;
 }
 
 // @public
@@ -1742,7 +1748,7 @@ export function validatePartWhens(structure: Structure, contract?: Contract): vo
 export function validateStructureSlots(structure: Structure, contract?: Contract): void;
 
 // @public
-export function valueOnFill(library: Library.Library<any>, value: OnFillWithFill, context: Library.Ref<unknown, never>): InteractiveSet<unknown>;
+export function valueOnFill(library: Library.Library<any>, value: OnFillWithFill, context: OnFillContext): InteractiveSet<unknown>;
 
 // @public
 export const WcagContrastLevel: {

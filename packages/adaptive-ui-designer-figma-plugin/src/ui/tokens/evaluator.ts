@@ -201,7 +201,9 @@ function collectEffectiveAppliedStyles(node: PluginUINodeData): Map<StylePropert
 // The value of a style for a state, which is the value that a node is painted with.
 function valueOf(extension: PluginLibrary, style: StyleValues, state: InteractiveState): unknown {
     if (isOnFill(style)) {
-        return style.fill === undefined ? valueOf(extension, style.token, state) : inState(valueOnFill(extension, style as OnFillWithFill, tokens.color.context), state);
+        return style.fill === undefined
+            ? valueOf(extension, style.token, state)
+            : inState(valueOnFill(extension, style as OnFillWithFill, { context: tokens.color.context, contextStates: tokens.color.contextStates }), state);
     }
     if (isRef(style)) {
         const token = atName<{ readonly $type: string; readonly $value: unknown }>(extension.tokens, pathOf(style).join("."));

@@ -101,7 +101,10 @@ function paintsOf(library: ExplorerLibrary, value: StyleValues | undefined): Map
         const { fill } = value;
         if (fill) {
             const name = `${pathOf(value.token).join(".")} on ${pathOf(fill).join(".")}`;
-            addStates(valueOnFill(library, { ...value, fill }, tokens.color.context), state => `${name} ${state}`);
+            addStates(
+                valueOnFill(library, { ...value, fill }, { context: tokens.color.context, contextStates: tokens.color.contextStates }),
+                state => `${name} ${state}`
+            );
         }
     } else if (isRef(value)) {
         const name = pathOf(value).join(".");

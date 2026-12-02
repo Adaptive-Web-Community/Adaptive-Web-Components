@@ -1,31 +1,27 @@
 [
   {
+    "token": "color.accent.foreground.end.readable",
+    "fill": "color.accent.fill.ideal"
+  },
+  {
+    "token": "color.accent.foreground.end.readable",
+    "fill": "color.accent.fill.readable"
+  },
+  {
     "token": "color.accent.stroke.readable",
     "fill": "color.accent.fill.subtle"
   },
   {
-    "token": "color.blackOrWhite.readable",
-    "fill": "color.accent.fill.ideal",
-    "activeFollowsRest": true
-  },
-  {
-    "token": "color.blackOrWhite.readable",
-    "fill": "color.accent.fill.readable",
-    "activeFollowsRest": true
-  },
-  {
-    "token": "color.blackOrWhite.readable",
-    "fill": "color.critical.fill.readable",
-    "activeFollowsRest": true
-  },
-  {
-    "token": "color.blackOrWhite.readable",
-    "fill": "color.highlight.fill.readable",
-    "activeFollowsRest": true
+    "token": "color.critical.foreground.end.readable",
+    "fill": "color.critical.fill.readable"
   },
   {
     "token": "color.critical.stroke.readable",
     "fill": "color.accent.fill.subtle"
+  },
+  {
+    "token": "color.highlight.foreground.end.readable",
+    "fill": "color.highlight.fill.readable"
   },
   {
     "token": "color.neutral.stroke.strong",

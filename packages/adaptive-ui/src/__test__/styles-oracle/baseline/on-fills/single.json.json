@@ -1,13 +1,11 @@
 [
   {
-    "token": "color.blackOrWhite.readable",
-    "fill": "color.accent.fill.ideal",
-    "activeFollowsRest": true
+    "token": "color.accent.foreground.end.readable",
+    "fill": "color.accent.fill.ideal"
   },
   {
-    "token": "color.blackOrWhite.readable",
-    "fill": "color.critical.fill.readable",
-    "activeFollowsRest": true
+    "token": "color.critical.foreground.end.readable",
+    "fill": "color.critical.fill.readable"
   },
   {
     "token": "color.neutral.stroke.strong",

@@ -26,7 +26,7 @@
     {
       "part": "Badge",
       "properties": {
-        "foregroundFill": { "token": "color.blackOrWhite.readable", "fill": "color.accent.fill.readable", "activeFollowsRest": true }
+        "foregroundFill": { "token": "color.accent.foreground.end.readable", "fill": "color.accent.fill.readable" }
       }
     },
     {

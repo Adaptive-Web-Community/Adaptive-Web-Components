@@ -404,7 +404,7 @@ const capabilities: Capability[] = [
     {
         name: "pairs a value with the fill it names, which isn't the background of its rule",
         file: "json/stress-on-fill.css",
-        includes: [".stress-on-fill .badge { color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable);"],
+        includes: [".stress-on-fill .badge { color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable);"],
     },
     {
         name: "makes a value on a fill the token itself in a rule without a background fill",
@@ -428,7 +428,7 @@ const capabilities: Capability[] = [
         file: "on-fills/json.json",
         includes: [
             '{ "token": "color.critical.stroke.readable", "fill": "color.accent.fill.subtle" }',
-            '{ "token": "color.blackOrWhite.readable", "fill": "color.accent.fill.readable", "activeFollowsRest": true }',
+            '{ "token": "color.accent.foreground.end.readable", "fill": "color.accent.fill.readable" }',
         ],
         excludes: ["color.missing", "color.neutral.stroke.readable"],
     },
@@ -503,7 +503,7 @@ describe("aui styles oracle", () => {
             const values = (JSON.parse(fs.readFileSync(path.join(outputDir, `on-fills/${list}.json`), "utf8")) as SerializableOnFill[])
                 .filter((value): value is SerializableOnFill & { fill: string } => value.fill !== undefined)
                 .map(value => deserializeOnFill(value));
-            const css = onFillCSS(library, values, { context });
+            const css = onFillCSS(library, values, { context, contextStates: refs<ReferenceLibraryTokens>().color.contextStates });
             const stylesheetFiles = stylesheets.endsWith(".css")
                 ? [stylesheets]
                 : fs.readdirSync(path.join(outputDir, stylesheets)).map(file => `${stylesheets}/${file}`);

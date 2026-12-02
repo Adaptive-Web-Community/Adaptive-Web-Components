@@ -4,6 +4,7 @@ export * from "./contrast-and-delta-color-set.js";
 export * from "./contrast-color.js";
 export * from "./delta-color-set.js";
 export * from "./delta-color.js";
+export * from "./end-delta-color-set.js";
 export * from "./inverting-palette-deltas-for-set.js";
 export * from "./hue-shift-gradient.js";
 export * from "./ideal-color-delta-set.js";

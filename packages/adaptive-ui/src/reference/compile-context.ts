@@ -16,7 +16,10 @@ export function referenceCompileContext(): CompileContext {
     return {
         library,
         names: tokenNames(library),
-        tokens: libraryTokenProperties(library, { context: refs<ReferenceLibraryTokens>().color.context }),
+        tokens: libraryTokenProperties(library, {
+            context: refs<ReferenceLibraryTokens>().color.context,
+            contextStates: refs<ReferenceLibraryTokens>().color.contextStates,
+        }),
         treatments: libraryTreatments(library),
         anatomyTreatments: referenceAnatomyTreatments,
     };
