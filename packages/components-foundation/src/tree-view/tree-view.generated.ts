@@ -2,7 +2,10 @@
 // This file is generated from src/tree-view/tree-view.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Tree View.
+ * Slot names of **Tree View**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

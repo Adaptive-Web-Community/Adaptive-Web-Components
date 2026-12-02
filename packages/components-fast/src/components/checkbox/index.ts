@@ -3,9 +3,7 @@ export { Checkbox } from "./checkbox.js";
 export { composeCheckbox } from "./checkbox.compose.js";
 export {
     templateStyles as checkboxTemplateStyles,
-    aestheticStyles as checkboxAestheticStyles,
-} from "./checkbox.styles.js";
+    aestheticStyles as checkboxAestheticStyles } from "./checkbox.styles.js";
 export {
-    styleRules as checkboxStyleRules,
-} from "./checkbox.styles.rules.js";
-export { template as checkboxTemplate, CheckboxAnatomy, CheckboxStatics } from "./checkbox.template.js";
+    styleRules as checkboxStyleRules } from "./checkbox.styles.rules.js";
+export { template as checkboxTemplate, CheckboxStatics } from "./checkbox.template.js";

@@ -1,28 +1,19 @@
 import type { Structure } from "../documentation/structure.js";
-import type { BindingConditionSelectors, BindingPartSelectors, PlatformBinding } from "./binding.js";
 import type { StyleRules } from "./rule.js";
 
 /**
- * Inputs to the style pipeline: shared structure, platform binding, and optional theme rules.
+ * Inputs to the style pipeline: shared structure and optional rules. An output adds its own map, such as CSS selectors.
  *
  * @public
  */
-export interface StyleProfile<
-    TConditions extends BindingConditionSelectors = BindingConditionSelectors,
-    TParts extends BindingPartSelectors = BindingPartSelectors,
-> {
+export interface StyleProfile {
     /**
-     * Semantic hooks shared across platforms and generators.
+     * Semantic parts shared across outputs.
      */
     readonly structure: Structure;
 
     /**
-     * Selector and class mapping for one target platform.
-     */
-    readonly binding: PlatformBinding<TConditions, TParts>;
-
-    /**
-     * Theme or reference style rules keyed by semantic targets.
+     * Style rules keyed by part and condition ids.
      */
     readonly rules?: StyleRules;
 }

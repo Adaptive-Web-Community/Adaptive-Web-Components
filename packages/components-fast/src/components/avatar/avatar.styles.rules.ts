@@ -1,19 +1,19 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { avatarDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { AvatarAnatomy } from "./avatar.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof avatarDocumentation> = [
     {
         treatments: [tokens.typography.ramp.default.treatments.base],
     },
     {
         target : {
-            part: AvatarAnatomy.parts.backplate,
+            part: "backplate",
         },
         treatments: [tokens.color.accent.treatments.fillReadableControl],
     },

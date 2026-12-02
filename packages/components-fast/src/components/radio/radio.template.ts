@@ -1,12 +1,5 @@
 import { elements, type ElementViewTemplate, html, slotted } from "@microsoft/fast-element";
-import {
-    radioDocumentation,
-    RadioParts,
-    RadioSlots,
-    radioWebBinding,
-    type ValuesOf,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { RadioParts, RadioSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { Radio } from "./radio.js";
@@ -24,11 +17,6 @@ export const RadioStatics = {
  * @public
  */
 export type RadioStatics = ValuesOf<typeof RadioStatics>;
-
-/**
- * @public
- */
-export const RadioAnatomy = documentationToComponentAnatomy(radioDocumentation, radioWebBinding);
 
 /**
  * Default Radio template. The element is the radio, and its label names it.

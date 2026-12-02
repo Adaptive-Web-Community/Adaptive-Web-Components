@@ -1,31 +1,46 @@
 import { refs } from "design-token-library";
-import { ComponentAnatomy, Interactivity, StyleRules } from "../../../../core/styles/index.js";
+import { ContractPropertyKind, defineDocumentation } from "../../../../core/documentation/index.js";
+import { CssSelectorsFor, Interactivity, StyleRulesFor } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const { color, shape } = refs<ReferenceLibraryTokens>();
 
 // Adapted from the Adaptive Web Components `divider`.
 
-export const DividerConditions = {
-    orientation: {
-        horizontal: "[orientation='horizontal']",
-        vertical: "[orientation='vertical']",
+const dividerDocumentation = defineDocumentation({
+    id: "divider",
+    structure: {
+        parts: {},
     },
-};
+    contract: {
+        properties: [
+            {
+                id: "orientation",
+                kind: ContractPropertyKind.enum,
+                enumValues: [{ id: "horizontal" }, { id: "vertical" }],
+            },
+        ],
+        slots: [],
+    },
+});
 
-export const DividerParts = {
-};
+export const dividerStructure = dividerDocumentation.structure;
 
-export const DividerAnatomy: ComponentAnatomy<typeof DividerConditions, typeof DividerParts> = {
+export const DividerSelectors = {
     interactivity: Interactivity.never,
-    conditions: DividerConditions,
-    parts: DividerParts,
-};
+    conditionSelectors: {
+        orientation: {
+            horizontal: "[orientation='horizontal']",
+            vertical: "[orientation='vertical']",
+        },
+    },
+    partSelectors: {},
+} satisfies CssSelectorsFor<typeof dividerDocumentation>;
 
-export const dividerStyleRules: StyleRules = [
+export const dividerStyleRules: StyleRulesFor<typeof dividerDocumentation> = [
     {
         target: {
-            contextCondition: DividerAnatomy.conditions.orientation.horizontal,
+            conditions: { orientation: "horizontal" },
         },
         properties: {
             borderFillTop: { rest: color.neutral.stroke.subtle },
@@ -35,7 +50,7 @@ export const dividerStyleRules: StyleRules = [
     },
     {
         target: {
-            contextCondition: DividerAnatomy.conditions.orientation.vertical,
+            conditions: { orientation: "vertical" },
         },
         properties: {
             borderFillLeft: { rest: color.neutral.stroke.subtle },

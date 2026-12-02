@@ -1,8 +1,7 @@
-import { changeTreatment, onFill, type StyleRules } from "@adaptive-web/adaptive-ui";
+import { changeTreatment, onFill, type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { createReferenceLibrary, type ReferenceLibraryTokens } from "@adaptive-web/adaptive-ui/reference";
 import {
     AdaptiveDesignSystem,
-    CheckboxAnatomy,
     CheckboxStatics,
     composeCheckbox,
     DesignSystem,
@@ -10,6 +9,7 @@ import {
 import { radioDefinition } from "@adaptive-web/components-fast/radio";
 import { radioGroupDefinition } from "@adaptive-web/components-fast/radio-group";
 import { switchDefinition } from "@adaptive-web/components-fast/switch";
+import { checkboxDocumentation } from "@adaptive-web/components-foundation";
 import { type Library, refs } from "design-token-library";
 import checkIcon from "./assets/check.svg";
 import indeterminateIcon from "./assets/indeterminate.svg";
@@ -43,10 +43,10 @@ await AdaptiveDesignSystem.defineComponents({
 
 // Define custom style rules. A rule refers to the tokens and the treatments of the library by their refs, and a value on a fill is made
 // in the context of the fill it is on.
-const styleRules: StyleRules = [
+const styleRules: StyleRulesFor<typeof checkboxDocumentation> = [
     {
         target: {
-            part: CheckboxAnatomy.parts.control,
+            part: "control",
         },
         // Custom properties of a treatment: an outline of the accent.
         properties: {
@@ -57,15 +57,15 @@ const styleRules: StyleRules = [
     },
     {
         target: {
-            contextCondition: CheckboxAnatomy.conditions.checked,
-            part: CheckboxAnatomy.parts.control,
+            conditions: { checked: true },
+            part: "control",
         },
         // A treatment of the library.
         treatments: [tokens.color.accent.treatments.fillReadableControl],
     },
     {
         target: {
-            part: CheckboxAnatomy.parts.label,
+            part: "label",
         },
         properties: {
             fontFamily: "Times",

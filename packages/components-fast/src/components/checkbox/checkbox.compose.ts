@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { checkboxDocumentation, checkboxSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from "../../styles/styles.js";
 import { Checkbox } from "./checkbox.js";
 import { aestheticStyles, templateStyles } from "./checkbox.styles.js";
-import { CheckboxAnatomy, CheckboxStatics, template } from "./checkbox.template.js";
+import { CheckboxStatics, template } from "./checkbox.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -30,7 +31,7 @@ export function composeCheckbox(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, CheckboxAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, checkboxDocumentation.structure, checkboxSelectors, options);
 
     return FASTElementDefinition.compose(Checkbox, {
         name: `${ds.prefix}-checkbox`,

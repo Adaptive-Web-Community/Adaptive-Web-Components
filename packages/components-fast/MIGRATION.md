@@ -32,7 +32,7 @@ instead. A component that isn't listed hasn't changed yet.
 | 0.10 | Now |
 | --- | --- |
 | `DesignToken.registerDefaultStyleTarget()` (FAST Foundation), which wrote the values of the tokens | `ds.adoptTokenStyles()`, which writes the tokens of the design system's library, and the values on a fill of its components, on the document's `:root` (or a shadow root's `:host`) |
-| `DesignSystem.assembleStyles(styles, anatomy, options)`, static | `ds.assembleStyles(styles, anatomy, options)`, rendered with the design system's library |
+| `DesignSystem.assembleStyles(styles, anatomy, options)`, static | `ds.assembleStyles(styles, structure, selectors, options)`, rendered with the design system's library. The rules name part and condition ids; `selectors` is the CSS map (`buttonSelectors`). See `@adaptive-web/adaptive-ui` `MIGRATION.md` |
 | `ElementStylesRenderer.disabledStyles`, `focusStateStyles`, `focusResetStyles`, set by the design system | `anatomyTreatments` of the design system, `referenceAnatomyTreatments` by default |
 | | `library` of the design system, `createReferenceLibrary()` by default, set with `configure({ library })` |
 | `<name>StyleModules` (`buttonStyleModules`), exported from `<name>.styles.modules.ts`, and the `styleModules` option of `compose<Name>` | `<name>StyleRules` (`buttonStyleRules`), exported from `<name>.styles.rules.ts`, and `styleRules`: they are the style rules (`StyleRules`) of the component, next to its hand-written `styles` |

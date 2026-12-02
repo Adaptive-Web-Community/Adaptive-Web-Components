@@ -4,7 +4,10 @@
 import type { AnchorContract } from "../anchor/anchor.generated.js";
 
 /**
- * Part names of Breadcrumb Item for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Breadcrumb Item**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -20,7 +23,10 @@ export const BreadcrumbItemParts = {
 } as const;
 
 /**
- * Slot names of Breadcrumb Item.
+ * Slot names of **Breadcrumb Item**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

@@ -2,7 +2,10 @@
 // This file is generated from src/tab-panel/tab-panel.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Tab Panel.
+ * Slot names of **Tab Panel**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

@@ -1,13 +1,7 @@
 import { type ElementViewTemplate, html } from "@microsoft/fast-element";
-import { buttonDocumentation, ButtonParts, ButtonSlots, buttonWebBinding } from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { ButtonParts, ButtonSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Button } from "./button.js";
-
-/**
- * @public
- */
-export const ButtonAnatomy = documentationToComponentAnatomy(buttonDocumentation, buttonWebBinding);
 
 /**
  * Default Button template. The element is the button, so the template is its content.

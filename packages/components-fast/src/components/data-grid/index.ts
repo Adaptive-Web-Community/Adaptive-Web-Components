@@ -4,9 +4,7 @@ export type { ColumnDefinition } from "./column-definition.js";
 export { composeDataGrid } from "./data-grid.compose.js";
 export {
     templateStyles as dataGridTemplateStyles,
-    aestheticStyles as dataGridAestheticStyles,
-} from "./data-grid.styles.js";
+    aestheticStyles as dataGridAestheticStyles } from "./data-grid.styles.js";
 export {
-    styleRules as dataGridStyleRules,
-} from "./data-grid.styles.rules.js";
-export { template as dataGridTemplate, DataGridAnatomy } from "./data-grid.template.js";
+    styleRules as dataGridStyleRules } from "./data-grid.styles.rules.js";
+export { template as dataGridTemplate } from "./data-grid.template.js";

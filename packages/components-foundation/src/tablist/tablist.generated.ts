@@ -2,7 +2,10 @@
 // This file is generated from src/tablist/tablist.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Tablist.
+ * Slot names of **Tablist**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

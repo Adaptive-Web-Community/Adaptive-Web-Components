@@ -2,4 +2,4 @@ export { avatarAria } from "./avatar.js";
 export type { AvatarElement } from "./avatar.js";
 export { avatarDocumentation } from "./avatar.documentation.js";
 export { AvatarParts, AvatarSlots, type AvatarContract } from "./avatar.generated.js";
-export { avatarWebBinding } from "./avatar.web.binding.js";
+export { avatarSelectors } from "./avatar.selectors.js";

@@ -2,4 +2,4 @@ export { TextAreaParts, TextAreaResize, TextAreaSlots, type TextAreaContract } f
 export type { TextAreaElement } from "./text-area.js";
 export { TextAreaController } from "./text-area.controller.js";
 export { textAreaDocumentation } from "./text-area.documentation.js";
-export { textAreaWebBinding } from "./text-area.web.binding.js";
+export { textAreaSelectors } from "./text-area.selectors.js";

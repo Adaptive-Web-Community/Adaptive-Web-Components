@@ -2,7 +2,10 @@
 // This file is generated from src/accordion-item/accordion-item.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Accordion Item for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Accordion Item**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -24,7 +27,10 @@ export const AccordionItemParts = {
 } as const;
 
 /**
- * Slot names of Accordion Item.
+ * Slot names of **Accordion Item**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

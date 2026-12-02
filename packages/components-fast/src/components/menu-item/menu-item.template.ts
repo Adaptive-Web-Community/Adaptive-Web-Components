@@ -1,13 +1,5 @@
 import { elements, type ElementViewTemplate, html, slotted, when } from "@microsoft/fast-element";
-import {
-    menuItemDocumentation,
-    MenuItemParts,
-    MenuItemSlots,
-    MenuItemType,
-    menuItemWebBinding,
-    type ValuesOf,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { MenuItemParts, MenuItemSlots, MenuItemType, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { MenuItem } from "./menu-item.js";
@@ -27,11 +19,6 @@ export const MenuItemStatics = {
  * @public
  */
 export type MenuItemStatics = ValuesOf<typeof MenuItemStatics>;
-
-/**
- * @public
- */
-export const MenuItemAnatomy = documentationToComponentAnatomy(menuItemDocumentation, menuItemWebBinding);
 
 /**
  * Default Menu Item template: the indicator of a checkbox or radio item, the content, the icon of a submenu, and the submenu.

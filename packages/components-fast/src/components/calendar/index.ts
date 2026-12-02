@@ -2,9 +2,7 @@ export { Calendar } from "./calendar.js";
 export { composeCalendar } from "./calendar.compose.js";
 export {
     templateStyles as calendarTemplateStyles,
-    aestheticStyles as calendarAestheticStyles,
-} from "./calendar.styles.js";
+    aestheticStyles as calendarAestheticStyles } from "./calendar.styles.js";
 export {
-    styleRules as calendarStyleRules,
-} from "./calendar.styles.rules.js";
-export { template as calendarTemplate, CalendarAnatomy, CalendarStatics } from "./calendar.template.js";
+    styleRules as calendarStyleRules } from "./calendar.styles.rules.js";
+export { template as calendarTemplate, CalendarStatics } from "./calendar.template.js";

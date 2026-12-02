@@ -2,9 +2,7 @@ export { DataGridRow } from "./data-grid-row.js";
 export { composeDataGridRow } from "./data-grid-row.compose.js";
 export {
     templateStyles as dataGridRowTemplateStyles,
-    aestheticStyles as dataGridRowAestheticStyles,
-} from "./data-grid-row.styles.js";
+    aestheticStyles as dataGridRowAestheticStyles } from "./data-grid-row.styles.js";
 export {
-    styleRules as dataGridRowStyleRules,
-} from "./data-grid-row.styles.rules.js";
-export { template as dataGridRowTemplate, DataGridRowAnatomy } from "./data-grid-row.template.js";
+    styleRules as dataGridRowStyleRules } from "./data-grid-row.styles.rules.js";
+export { template as dataGridRowTemplate } from "./data-grid-row.template.js";

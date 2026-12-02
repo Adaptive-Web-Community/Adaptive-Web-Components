@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { radioDocumentation, radioSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from '../../styles/styles.js';
 import { Radio } from "./radio.js";
 import { aestheticStyles, templateStyles } from "./radio.styles.js";
-import { RadioAnatomy, RadioStatics, template } from "./radio.template.js";
+import { RadioStatics, template } from "./radio.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -23,7 +24,7 @@ export function composeRadio(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, RadioAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, radioDocumentation.structure, radioSelectors, options);
 
     return FASTElementDefinition.compose(Radio, {
         name: `${ds.prefix}-radio`,

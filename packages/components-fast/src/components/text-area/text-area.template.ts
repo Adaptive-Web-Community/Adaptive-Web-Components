@@ -1,13 +1,7 @@
 import { elements, type ElementViewTemplate, html, ref, slotted } from "@microsoft/fast-element";
-import { textAreaDocumentation, TextAreaParts, TextAreaSlots, textAreaWebBinding } from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { TextAreaParts, TextAreaSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { TextArea } from "./text-area.js";
-
-/**
- * @public
- */
-export const TextAreaAnatomy = documentationToComponentAnatomy(textAreaDocumentation, textAreaWebBinding);
 
 /**
  * Default Text Area template: the label, and the native `<textarea>`, whose attributes the element's controller writes.

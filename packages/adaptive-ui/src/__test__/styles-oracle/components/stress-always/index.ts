@@ -1,33 +1,43 @@
 import { refs } from "design-token-library";
-import { ComponentAnatomy, Focus, Interactivity, StyleRules } from "../../../../core/styles/index.js";
+import { defineDocumentation } from "../../../../core/documentation/index.js";
+import { CssSelectorsFor, Focus, Interactivity, StyleRulesFor } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const { color } = refs<ReferenceLibraryTokens>();
 
 // Stress test for a component that is always interactive and can never be disabled, with the focus within.
 
-export const StressAlwaysParts = {
-    // The focus helpers use the part name as the selector, so these are element names.
-    root: "root",
-    control: "control",
-};
+const stressAlwaysDocumentation = defineDocumentation({
+    id: "stressAlways",
+    structure: {
+        parts: {
+            root: {},
+            control: {},
+        },
+    },
+    contract: { properties: [], slots: [] },
+});
 
-export const StressAlwaysAnatomy: ComponentAnatomy<Record<string, never>, typeof StressAlwaysParts> = {
-    name: "StressAlways",
-    context: ".stress-always",
+export const stressAlwaysStructure = stressAlwaysDocumentation.structure;
+
+export const StressAlwaysSelectors = {
+    contextSelector: ".stress-always",
     interactivity: Interactivity.always,
-    conditions: {},
-    parts: StressAlwaysParts,
+    conditionSelectors: {},
+    partSelectors: {
+        root: "root",
+        control: "control",
+    },
     focus: Focus.partWithin("root", "control"),
     cursor: {
         cursorType: "text",
     },
-};
+} satisfies CssSelectorsFor<typeof stressAlwaysDocumentation>;
 
-export const stressAlwaysStyleRules: StyleRules = [
+export const stressAlwaysStyleRules: StyleRulesFor<typeof stressAlwaysDocumentation> = [
     {
         target: {
-            part: StressAlwaysAnatomy.parts.root,
+            part: "root",
         },
         properties: { backgroundFill: color.neutral.fill.subtle },
     },

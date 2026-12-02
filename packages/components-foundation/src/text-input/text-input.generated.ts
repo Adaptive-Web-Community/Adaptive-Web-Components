@@ -4,7 +4,10 @@
 import type { LabelledContract } from "../utilities/labelled.generated.js";
 
 /**
- * Slot names of Text Input.
+ * Slot names of **Text Input**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

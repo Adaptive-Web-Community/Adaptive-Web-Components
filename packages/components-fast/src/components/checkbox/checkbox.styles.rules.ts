@@ -1,13 +1,13 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { checkboxDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { CheckboxAnatomy } from "./checkbox.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof checkboxDocumentation> = [
     {
         properties: {
             gap: tokens.density.control.horizontal.gap,
@@ -15,20 +15,20 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: CheckboxAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textPlain],
     },
     {
         target : {
-            part: CheckboxAnatomy.parts.control,
+            part: "control",
         },
         treatments: [tokens.treatments.selectableControlUnselected],
     },
     {
         target : {
-            contextCondition: CheckboxAnatomy.conditions.checked,
-            part: CheckboxAnatomy.parts.control,
+            conditions: { checked: true },
+            part: "control",
         },
         treatments: [tokens.treatments.selectableControlSelected],
     },

@@ -12,8 +12,8 @@ export const KnownDocChangeKind = {
     structure: "structure",
     /** Built-in capabilities or runtime behavior description. */
     behavior: "behavior",
-    /** Platform selector or class mapping. */
-    binding: "binding",
+    /** How a platform applies the structure. */
+    selectors: "selectors",
     /** Marked for future removal without deleting yet. */
     deprecation: "deprecation",
     /** Removed from the typed doc or contract. */

@@ -2,7 +2,10 @@
 // This file is generated from src/toolbar/toolbar.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Toolbar for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Toolbar**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -12,7 +15,10 @@ export const ToolbarParts = {
 } as const;
 
 /**
- * Slot names of Toolbar.
+ * Slot names of **Toolbar**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

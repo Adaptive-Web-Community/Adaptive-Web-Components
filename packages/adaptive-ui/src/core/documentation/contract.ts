@@ -5,8 +5,8 @@
  * Document every slot the reference implementation exposes, including the default (unnamed) slot.
  * {@link Structure.parts} are style hooks; they do not replace slot documentation.
  *
- * The boolean and enumerated properties are also the semantic condition ids style bindings and themes key on (see
- * {@link ContractProperty.condition})—there is no separate `conditions` map on {@link Structure}.
+ * The boolean and enumerated properties are also the condition ids (see {@link ContractProperty.condition}). There is no separate
+ * `conditions` map on {@link Structure}.
  *
  * @public
  */
@@ -16,7 +16,7 @@ export interface Contract {
      * this one has too.
      *
      * @remarks
-     * Included by value, so the literal ids stay for {@link PlatformBindingFor}. A property or slot of the same id here overrides the
+     * Included by value, so the literal ids stay. A property or slot of the same id here overrides the
      * included one, to describe it for this component: it may change the label and the description, and nothing of its type (see
      * {@link resolveContract}). Use {@link resolveContract} for the whole contract.
      */
@@ -79,7 +79,7 @@ export type ContractConditionProperties<TContract extends Contract> = ConditionP
  * Whether a property is a style condition: it is a boolean or enumerated property, and not `condition: false`.
  *
  * @param property - The contract property
- * @returns Whether a binding selects the property as a condition
+ * @returns Whether the property is a condition
  *
  * @public
  */
@@ -205,7 +205,7 @@ export interface ContractObjectField {
  */
 export interface ContractProperty {
     /**
-     * Stable camelCase id aligned with binding condition keys and contract naming.
+     * Stable camelCase id.
      */
     readonly id: string;
 
@@ -235,8 +235,7 @@ export interface ContractProperty {
     readonly nullable?: boolean;
 
     /**
-     * `false` when a boolean or enumerated property isn't a style condition. Each of the others is one, which a platform binding selects
-     * (`checked`, `orientation`).
+     * `false` when a boolean or enumerated property isn't a condition. Each of the others is one (`checked`, `orientation`).
      *
      * @remarks
      * A condition is a state that the component presents and styles key on, so its values are a known set: a string or a number

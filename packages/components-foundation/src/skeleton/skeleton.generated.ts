@@ -2,7 +2,10 @@
 // This file is generated from src/skeleton/skeleton.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Skeleton for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Skeleton**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -15,7 +18,10 @@ export const SkeletonParts = {
 } as const;
 
 /**
- * Slot names of Skeleton.
+ * Slot names of **Skeleton**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

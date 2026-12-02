@@ -2,7 +2,10 @@
 // This file is generated from src/menu/menu.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Menu.
+ * Slot names of **Menu**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

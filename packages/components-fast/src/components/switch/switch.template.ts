@@ -1,13 +1,7 @@
 import { elements, type ElementViewTemplate, html, slotted } from "@microsoft/fast-element";
-import { switchDocumentation, SwitchParts, SwitchSlots, switchWebBinding } from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { SwitchParts, SwitchSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Switch } from "./switch.js";
-
-/**
- * @public
- */
-export const SwitchAnatomy = documentationToComponentAnatomy(switchDocumentation, switchWebBinding);
 
 /**
  * Default Switch template. The element is the switch, and its label names it.

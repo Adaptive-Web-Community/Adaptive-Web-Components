@@ -2,7 +2,10 @@
 // This file is generated from src/list/list.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of List.
+ * Slot names of **List**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

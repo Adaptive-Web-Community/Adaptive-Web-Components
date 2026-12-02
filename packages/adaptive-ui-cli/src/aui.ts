@@ -1,6 +1,7 @@
 import path from "path";
 import fs from "fs";
 import fsp from "fs/promises";
+import { createRequire } from "module";
 import { pathToFileURL } from "url";
 import { matcher } from "matcher";
 import * as prettier from "prettier";
@@ -15,7 +16,6 @@ import postcssMergeBorderRadius from "postcss-merge-border-radius";
 import {
     compileStyleRulesToCss,
     type CompileStyleSheet,
-    type ComponentAnatomy,
     jsonToStyleSheet,
     type SerializableAnatomy,
     type SerializableAnatomyWithImports,
@@ -43,17 +43,20 @@ const compileWarn = (message: string) => {
 
 program.command("compile-style <inFile> <outFile>")
     .description("Compile a single AUI stylesheet")
-    .option("-a <name>, --anatomy <name>", "The name of the anatomy export. This option supports wildcards.", "anatomy")
+    .option("-c <name>, --selectors <name>", "The name of the CSS selectors export. This option supports wildcards.", "*Selectors")
+    .option("--structure <name>", "The name of the structure export. This option supports wildcards.", "*Structure")
     .option("-s <name>, --styles <name>", "The name of the styles export. This option supports wildcards.", "styles")
+    .option("--components <module>", "Module that exports each component's documentation and selectors. A rules file `button.styles.rules` uses `buttonDocumentation` and `buttonSelectors`.")
     .option("--on-fills <file>", "Write the values on a fill of the compiled styles to a JSON file, for the CSS of the tokens of each scope.")
-    .action(async (inFile, outFile, exportNames: { a: string; s: string; onFills?: string }) => {
+    .action(async (inFile, outFile, exportNames: { c: string; structure: string; s: string; components?: string; onFills?: string }) => {
         const cwd = process.cwd();
         const inFilePath = path.resolve(cwd, inFile);
         const outFilePath = path.resolve(cwd, outFile);
 
         ensureFileExists(inFilePath);
 
-        const { css, onFills } = await compileFile(inFilePath, exportNames.s, exportNames.a, outFilePath);
+        const components = exportNames.components === undefined ? undefined : await loadComponents(exportNames.components);
+        const { css, onFills } = await compileFile(inFilePath, exportNames.s, exportNames.c, exportNames.structure, components, outFilePath);
 
         writeStyleFile(css, outFilePath);
         writeOnFillsFile(onFills, exportNames.onFills);
@@ -62,12 +65,15 @@ program.command("compile-style <inFile> <outFile>")
 
 program.command("compile-styles <glob>")
     .description("")
-    .option("-a <name>, --anatomy <name>", "The name of the anatomy exports. This option supports wildcards.", "anatomy")
+    .option("-c <name>, --selectors <name>", "The name of the CSS selectors exports. This option supports wildcards.", "*Selectors")
+    .option("--structure <name>", "The name of the structure exports. This option supports wildcards.", "*Structure")
     .option("-s <name>, --styles <name>", "The name of the styles exports. This option supports wildcards.", "styles")
+    .option("--components <module>", "Module that exports each component's documentation and selectors. A rules file `button.styles.rules` uses `buttonDocumentation` and `buttonSelectors`.")
     .option("-e <extension>, --extension <extension>", "The file extension of the file to write.", ".css")
     .option("--on-fills <file>", "Write the values on a fill of the compiled styles to a JSON file, for the CSS of the tokens of each scope.")
-    .action(async (globPath, args: { a: string; s: string; e: string; onFills?: string }) => {
+    .action(async (globPath, args: { c: string; structure: string; s: string; components?: string; e: string; onFills?: string }) => {
         const paths = await glob(globPath, { absolute: true });
+        const components = args.components === undefined ? undefined : await loadComponents(args.components);
         const onFills: SerializableOnFill[] = [];
 
         await Promise.all(paths.map(async (inFilePath) => {
@@ -85,7 +91,7 @@ program.command("compile-styles <glob>")
                 outFilePath = resolveStylesheetOutputPath(inFilePath, jsonData.name, args.e);
             }
 
-            const compiled = await compileFile(inFilePath, args.s, args.a, outFilePath);
+            const compiled = await compileFile(inFilePath, args.s, args.c, args.structure, components, outFilePath);
 
             if (!outFilePath) {
                 outFilePath = resolveStylesheetOutputPath(inFilePath, compiled.anatomyName, args.e);
@@ -128,11 +134,7 @@ function resolveStylesheetOutputPath(inFilePath: string, anatomyName: string, ex
     return path.resolve(path.dirname(inFilePath), `../stylesheets/${kebabCase(anatomyName)}${extension}`);
 }
 
-function resolveAnatomyName(anatomy: ComponentAnatomy<any, any>, inFilePath: string): string {
-    if (anatomy.name) {
-        return anatomy.name;
-    }
-
+function stylesheetName(inFilePath: string): string {
     return path.basename(path.dirname(inFilePath));
 }
 
@@ -184,10 +186,24 @@ async function compileStylesheet(
     return createGeneratedStylesheetHeader(inFilePath, outFilePath) + minified;
 }
 
+// `button.styles.rules.js` is the component `button`; `accordion-item.styles.rules.js` is `accordionItem`.
+function componentBaseName(filePath: string): string {
+    const base = path.basename(filePath).replace(/\.styles\.rules\.(js|mjs|cjs|ts)$/, "");
+    return base.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+}
+
+async function loadComponents(specifier: string): Promise<Record<string, unknown>> {
+    const fromCaller = createRequire(path.join(process.cwd(), "package.json"));
+    const resolved = fromCaller.resolve(specifier);
+    return import(pathToFileURL(resolved).href) as Promise<Record<string, unknown>>;
+}
+
 async function compileFile(
     inFilePath: string,
     stylesName: string,
-    anatomyName: string,
+    selectorsName: string,
+    structureName: string,
+    components: Record<string, unknown> | undefined,
     outFilePath?: string,
 ): Promise<{ css: string; anatomyName: string; onFills: SerializableOnFill[] }> {
     ensureFileExists(inFilePath);
@@ -204,35 +220,42 @@ async function compileFile(
     } else {
         const module = await import(pathToFileURL(inFilePath).href);
         const exportKeys = Object.keys(module);
-
-        const stylesExportName = matcher(exportKeys, stylesName);
-        const anatomyExportsName = matcher(exportKeys, anatomyName);
-
-        if (stylesExportName.length === 0) {
-            console.error(failColor, `No style rules for export matching '${stylesName}'.`);
-            process.exit(1);
-        } else if (stylesExportName.length > 1) {
-            console.warn(
-                warnColor,
-                `Multiple exports for style rules found in ${inFilePath}.\nConsider re-naming exports or fixing the --styles matcher.`,
-            );
-        }
-
-        if (anatomyExportsName.length === 0) {
-            console.error(failColor, `No anatomy for export matching '${anatomyName}'.`);
-            process.exit(1);
-        } else if (anatomyExportsName.length > 1) {
-            console.warn(
-                warnColor,
-                `Multiple exports for anatomy found in ${inFilePath}.\nConsider re-naming exports or fixing the --anatomy matcher.`,
-            );
-        }
-
-        styles = {
-            rules: module[stylesExportName[0]],
-            anatomy: module[anatomyExportsName[0]],
+        const matched = (pattern: string, kind: string): string => {
+            const names = matcher(exportKeys, pattern);
+            if (names.length === 0) {
+                console.error(failColor, `No ${kind} for export matching '${pattern}'.`);
+                process.exit(1);
+            } else if (names.length > 1) {
+                console.warn(
+                    warnColor,
+                    `Multiple exports for ${kind} found in ${inFilePath}.\nConsider re-naming exports or fixing the matcher '${pattern}'.`,
+                );
+            }
+            return names[0];
         };
-        resolvedAnatomyName = resolveAnatomyName(styles.anatomy, inFilePath);
+
+        const rules = module[matched(stylesName, "style rules")];
+        if (components === undefined) {
+            styles = {
+                rules,
+                structure: module[matched(structureName, "structure")],
+                selectors: module[matched(selectorsName, "CSS selectors")],
+            };
+        } else {
+            const base = componentBaseName(inFilePath);
+            const documentation = components[`${base}Documentation`] as { structure?: unknown } | undefined;
+            const selectors = components[`${base}Selectors`];
+            if (documentation?.structure === undefined || selectors === undefined) {
+                console.error(failColor, `No ${base}Documentation.structure or ${base}Selectors for ${inFilePath}.`);
+                process.exit(1);
+            }
+            styles = {
+                rules,
+                structure: documentation.structure as CompileStyleSheet["structure"],
+                selectors: selectors as CompileStyleSheet["selectors"],
+            };
+        }
+        resolvedAnatomyName = stylesheetName(inFilePath);
     }
 
     const css = await compileStylesheet(styles, inFilePath, formatPath);
@@ -244,7 +267,8 @@ async function compileFile(
 function onFillsOf(styles: CompileStyleSheet): SerializableOnFill[] {
     return styleRulesOnFills(styles.rules, {
         treatments: context.treatments,
-        anatomy: styles.anatomy,
+        structure: styles.structure,
+        selectors: styles.selectors,
         anatomyTreatments: context.anatomyTreatments,
     }).map(value => serializeOnFill(value));
 }

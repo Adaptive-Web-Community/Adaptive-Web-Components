@@ -1,5 +1,6 @@
 import { refs } from "design-token-library";
-import { ComponentAnatomy, Focus, Interactivity, StyleRules } from "../../../../core/styles/index.js";
+import { ContractPropertyKind, defineDocumentation } from "../../../../core/documentation/index.js";
+import { CssSelectorsFor, Focus, Interactivity, StyleRulesFor } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const tokens = refs<ReferenceLibraryTokens>();
@@ -7,27 +8,38 @@ const { density } = tokens;
 
 // Adapted from the Adaptive Web Components `anchor`.
 
-export const AnchorConditions = {
-    iconOnly: ".icon-only",
-    noHref: ":not([href])",
-};
+const anchorDocumentation = defineDocumentation({
+    id: "anchor",
+    structure: {
+        parts: {
+            control: {},
+            content: {},
+        },
+    },
+    contract: {
+        properties: [{ id: "iconOnly", kind: ContractPropertyKind.boolean }],
+        slots: [],
+    },
+});
 
-export const AnchorParts = {
-    control: "control",
-    content: "content",
-};
+export const anchorStructure = anchorDocumentation.structure;
 
-export const AnchorAnatomy: ComponentAnatomy<typeof AnchorConditions, typeof AnchorParts> = {
+export const AnchorSelectors = {
     interactivity: Interactivity.hrefAttribute,
-    conditions: AnchorConditions,
-    parts: AnchorParts,
+    conditionSelectors: {
+        iconOnly: ".icon-only",
+    },
+    partSelectors: {
+        control: "control",
+        content: "content",
+    },
     focus: Focus.partFocused("control"),
-};
+} satisfies CssSelectorsFor<typeof anchorDocumentation>;
 
-export const anchorStyleRules: StyleRules = [
+export const anchorStyleRules: StyleRulesFor<typeof anchorDocumentation> = [
     {
         target: {
-            part: AnchorAnatomy.parts.control,
+            part: "control",
         },
         treatments: [
             tokens.shape.treatments.control,
@@ -40,8 +52,8 @@ export const anchorStyleRules: StyleRules = [
     },
     {
         target: {
-            contextCondition: AnchorAnatomy.conditions.noHref,
-            part: AnchorAnatomy.parts.control,
+            interactive: false,
+            part: "control",
         },
         treatments: [tokens.color.neutral.treatments.foregroundStrongElement],
     },

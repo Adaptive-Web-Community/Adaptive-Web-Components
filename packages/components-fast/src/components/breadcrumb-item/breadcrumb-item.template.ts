@@ -1,12 +1,5 @@
 import { type ElementViewTemplate, html, ref } from "@microsoft/fast-element";
-import {
-    breadcrumbItemDocumentation,
-    BreadcrumbItemParts,
-    BreadcrumbItemSlots,
-    breadcrumbItemWebBinding,
-    type ValuesOf,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { BreadcrumbItemParts, BreadcrumbItemSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { BreadcrumbItem } from "./breadcrumb-item.js";
@@ -24,19 +17,6 @@ export const BreadcrumbItemStatics = {
  * @public
  */
 export type BreadcrumbItemStatics = ValuesOf<typeof BreadcrumbItemStatics>;
-
-const breadcrumbItemAnatomyBase = documentationToComponentAnatomy(breadcrumbItemDocumentation, breadcrumbItemWebBinding);
-
-/**
- * @public
- */
-export const BreadcrumbItemAnatomy = {
-    ...breadcrumbItemAnatomyBase,
-    conditions: {
-        ...breadcrumbItemAnatomyBase.conditions,
-        noHref: ":not([href])",
-    },
-};
 
 /**
  * Default Breadcrumb Item template: a native link, as the {@link Anchor}'s, `aria-current="page"` for the current item, and a separator,

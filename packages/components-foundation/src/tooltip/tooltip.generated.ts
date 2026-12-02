@@ -2,7 +2,10 @@
 // This file is generated from src/tooltip/tooltip.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Slot names of Tooltip.
+ * Slot names of **Tooltip**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

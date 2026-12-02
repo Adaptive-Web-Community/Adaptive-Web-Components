@@ -1,18 +1,27 @@
 import { hex, refs } from "design-token-library";
+import { defineDocumentation } from "../../../../core/documentation/index.js";
 import { shadow } from "../../../../core/shadow/index.js";
-import { ComponentAnatomy, Interactivity, StyleRules, Treatment } from "../../../../core/styles/index.js";
+import { CssSelectorsFor, Interactivity, StyleRulesFor, Treatment } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const { color, global, shape } = refs<ReferenceLibraryTokens>();
 
-// Stress test for the types of values and style compositions. There's intentionally no `name` or `context` in
-// the anatomy, the stylesheet name falls back to the directory name and the context to `:host`.
+// Stress test for the types of values and style compositions. The stylesheet name falls back to the directory name
+// and the context to `:host`.
 
-export const StressValuesAnatomy: ComponentAnatomy<Record<string, never>, Record<string, never>> = {
+const stressValuesDocumentation = defineDocumentation({
+    id: "stressValues",
+    structure: { parts: {} },
+    contract: { properties: [], slots: [] },
+});
+
+export const stressValuesStructure = stressValuesDocumentation.structure;
+
+export const StressValuesSelectors = {
     interactivity: Interactivity.disabledAttribute,
-    conditions: {},
-    parts: {},
-};
+    conditionSelectors: {},
+    partSelectors: {},
+} satisfies CssSelectorsFor<typeof stressValuesDocumentation>;
 
 const baseStyles: Treatment = { properties: {
     paddingHorizontal: "8px",
@@ -28,7 +37,7 @@ const composedStyles: Treatment = {
     properties: { opacity: 0.5, "flex-grow": 0 },
 };
 
-export const stressValuesStyleRules: StyleRules = [
+export const stressValuesStyleRules: StyleRulesFor<typeof stressValuesDocumentation> = [
     {
         treatments: [composedStyles],
     },

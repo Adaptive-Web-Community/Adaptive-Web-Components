@@ -2,4 +2,4 @@ export { ListboxOptionParts, ListboxOptionSlots, type ListboxOptionContract } fr
 export { collapsedText, listboxOptionAria } from "./listbox-option.js";
 export type { ListboxOptionElement } from "./listbox-option.js";
 export { listboxOptionDocumentation } from "./listbox-option.documentation.js";
-export { listboxOptionWebBinding } from "./listbox-option.web.binding.js";
+export { listboxOptionSelectors } from "./listbox-option.selectors.js";

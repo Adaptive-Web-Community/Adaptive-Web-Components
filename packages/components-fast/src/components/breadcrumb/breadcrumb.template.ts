@@ -1,18 +1,7 @@
 import { elements, type ElementViewTemplate, html, slotted } from "@microsoft/fast-element";
-import {
-    breadcrumbDocumentation,
-    BreadcrumbParts,
-    BreadcrumbSlots,
-    breadcrumbWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { BreadcrumbParts, BreadcrumbSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Breadcrumb } from "./breadcrumb.js";
-
-/**
- * @public
- */
-export const BreadcrumbAnatomy = documentationToComponentAnatomy(breadcrumbDocumentation, breadcrumbWebBinding);
 
 /**
  * Default Breadcrumb template: the list of the items.

@@ -1,15 +1,13 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { accordionItemDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { AccordionItemAnatomy } from "./accordion-item.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof accordionItemDocumentation> = [
     {
         treatments: [tokens.treatments.textPlain],
         properties: {
@@ -20,7 +18,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: AccordionItemAnatomy.parts.heading,
+            part: "heading",
         },
         treatments: [
             tokens.shape.treatments.control,
@@ -29,19 +27,19 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: AccordionItemAnatomy.parts.button,
+            part: "button",
         },
         treatments: [tokens.color.neutral.treatments.foregroundStrongElement],
     },
     {
         target : {
-            part: AccordionItemAnatomy.parts.icon,
+            part: "icon",
         },
         treatments: [tokens.color.accent.treatments.foregroundReadableControl],
     },
     {
         target : {
-            part: AccordionItemAnatomy.parts.panel,
+            part: "panel",
         },
         treatments: [tokens.density.control.treatment],
     },

@@ -355,7 +355,7 @@ state. Styles render to rules of CSS with `renderRules` and `renderStyleRules`, 
 | `Fill.backgroundNonInteractive(token, disabled)`, `Fill.foregroundNonInteractive(token, disabled)` | `{ rest: token, disabled }`, a set that has only those states |
 | `convertStylesToFocusState(styles)` | part of `renderStyleRules`, which applies the focus indicator in the focus state |
 | `ElementStylesRenderer`, `new ElementStylesRenderer(styles).render(target, interactivity)` | `renderRules(treatmentProperties(treatment), { ...interactivity, ...target }, libraryTokenProperties(library, { context: color.context }))` |
-| `ElementStylesRenderer.renderStyleRules(base, rules, anatomy)` | `renderStyleRules(rules, { tokens: libraryTokenProperties(library, { context: color.context }), treatments: libraryTreatments(library), anatomy, anatomyTreatments: referenceAnatomyTreatments })` |
+| `ElementStylesRenderer.renderStyleRules(base, rules, anatomy)` | `renderStyleRules(rules, { tokens: libraryTokenProperties(library, { context: color.context }), treatments: libraryTreatments(library), structure, selectors, anatomyTreatments: referenceAnatomyTreatments })` |
 | `ElementStylesRenderer.disabledStyles`, `focusStateStyles`, `focusResetStyles` | the `anatomyTreatments` of `renderStyleRules` (`AnatomyTreatments`: `disabled`, `focusIndicator`, `focusReset`, refs to treatments) |
 | the `...Styles` of `reference/modules.ts`, like `actionStyles` | the treatment tokens of the reference library, named by their path, like `treatments.actionControl`, see below |
 | `StyleNameMapping`, a name to the name of its export | the name of a treatment is its path, and its name of 0.14 is a former name (`resolveTokenName`) |
@@ -421,25 +421,38 @@ platform maps semantic **parts** and **conditions** to selectors (`PlatformBindi
 (structure plus binding plus rules), not the full doc; usage, narrative, and changelog stay in the documentation slices. Decision
 [0022](../../docs/decisions/0022-component-documentation-layers.md) describes the layers and file conventions.
 
-This is new in the 1.0 beta: 0.14 had no `Documentation` type. Teams still pass a hand-written `ComponentAnatomy` to `renderStyleRules`; the
-recommended path is to author structure and binding once and compile with `structureToComponentAnatomy`, `documentationToComponentAnatomy`, or
-`styleProfileToComponentAnatomy`.
+This is new in the 1.0 beta: 0.14 had no `Documentation` type. Author the structure and rules that name part and condition ids, and pass
+`CssSelectors` only when rendering CSS (decision [0025](../../docs/decisions/0025-style-rules-address-parts.md)). `ComponentAnatomy` is the old
+combined shape. Nothing builds it (decision [0026](../../docs/decisions/0026-legacy-anatomy-is-read-into-structure.md)). A JSON anatomy is read
+into a structure, selectors, and rules by `jsonToStyleSheet`, and that is what the compiler renders.
 
 | 0.14 / informal | 1.0 |
 | --- | --- |
 | prose and Storybook beside style code | `defineDocumentation({ ... })` and slice types (`Structure`, `Contract`, `UsageSection`, …) in `core/documentation` |
-| “anatomy” as the whole component description | `Documentation` for the full doc; `Structure` for semantic parts and layout only; `ComponentAnatomy` only at the style-compile boundary |
-| selector strings co-located with part names | `PlatformBinding` (`partSelectors`, `conditionSelectors`, `contextSelector`); structure carries part **ids** only |
+| “anatomy” as the whole component description | `Documentation` for the full doc; `Structure` for semantic parts and layout only; `ComponentAnatomy` is deprecated |
+| selector strings co-located with part names | `CssSelectors` (`partSelectors`, `conditionSelectors`, `contextSelector`), only when rendering CSS; structure carries part **ids** only. `PlatformBinding` is the old name |
 | ad hoc TypeScript for parts and attributes | `generateTypeScriptContractSource(structure, contract, options)` emits `*.generated.ts` from `*.documentation.ts`; `typeScriptContractConvention` names exports and files |
 | copy-pasted README sections | `renderMarkdown(documentation)` projects slices to Markdown |
 | a contract repeated by each component of a kind | `include: [textInputDocumentation]` on `Contract` (see decision 0022); `resolveContract(contract)` is the whole contract, `ContractProperties` its properties by type, and the generated contract extends the included one |
 | prose after the summary, on an interface or beside the definition | `remarks` on the identity (`Identity.remarks`), rendered by `renderMarkdown` and as the `@remarks` of the generated contract |
 | a property that can have no value (an attribute that isn't set) | `nullable: true` on a `ContractProperty`, generated as `T \| null` |
-| a condition for each contract property | A condition for each boolean and enumerated property, and no other (see decision 0022): `condition: false` on a `ContractProperty` leaves one out, `isConditionProperty(property)` tells, and `BindingConditionSelectorsFor` types the selectors of the conditions only |
+| a condition for each contract property | A condition for each boolean and enumerated property, and no other (see decision 0022): `condition: false` on a `ContractProperty` leaves one out, `isConditionProperty(property)` tells, and `CssConditionSelectorsFor` types the selectors of the conditions only. `BindingConditionSelectorsFor` is the old name |
 
 Recommended layout for a reference component (for example in components-foundation): `{component}.documentation.ts` exporting
-`buttonDocumentation`, `{component}.{platform}.binding.ts` for web selectors, and generated `{component}.generated.ts` beside them. Adaptive UI
+`buttonDocumentation`, `{component}.selectors.ts` exporting `buttonSelectors`, and generated `{component}.generated.ts` beside them. Adaptive UI
 consumers import types and generators only; reference **instances** live in downstream packages.
+
+A style rule names ids, not selectors (decision 0025):
+
+| A selector on a target | Now |
+| --- | --- |
+| `part: anatomy.parts.label` (the selector) | `part: "label"`, and `CssSelectors.partSelectors.label` is the selector |
+| `contextCondition` of one condition or several joined | `conditions: { checked: true }` or `conditions: { orientation: "horizontal" }`. `false` is the negation; CSS writes `:not(...)` |
+| `partCondition` of a condition | `partConditions`, the same match on the part |
+| a selector for “has no href”, or the interactive selector stuffed into `contextCondition` | `interactive: false` or `interactive: true` |
+| `partCondition: ":hover"` while `stateOnContext` puts the state on the context | `partState: InteractiveState.hover` |
+| `` `${anatomy.parts.control}::backdrop` `` | a part id (`backdrop`) whose CSS selector is `.control::backdrop` |
+| `context` on one rule | the component's `contextSelector`. A rule does not name a different context |
 
 | Task | 1.0 |
 | --- | --- |
@@ -521,9 +534,11 @@ The `aui` command is not published from `@adaptive-web/adaptive-ui` any more (de
 | 0.14 / earlier 1.0 beta | 1.0 |
 | --- | --- |
 | `npm install @adaptive-web/adaptive-ui` and run `aui` | `npm install --save-dev @adaptive-web/adaptive-ui-cli` and run `aui` |
-| Compile logic only via the CLI | `jsonToStyleSheet` and `compileStyleRulesToCss` on the library, `referenceCompileContext` from `@adaptive-web/adaptive-ui/reference`; the values on a fill of rules are `styleRulesOnFills` |
+| Compile logic only via the CLI | `compileStyleRulesToCss` on the library, `referenceCompileContext` from `@adaptive-web/adaptive-ui/reference`; the values on a fill of rules are `styleRulesOnFills` |
+| a module that exports an anatomy | a module that exports the structure (`*Structure`), the CSS selectors (`*Selectors`), and the rules (`*StyleRules`): `aui compile-styles <glob> -c '*Selectors' --structure '*Structure' -s '*StyleRules'` |
+| `compile-json-anatomy`, and a JSON file passed to `compile-styles` | still compiled, and deprecated. `jsonToStyleSheet` reads that JSON into a structure, selectors, and rules, and the same compiler renders them. Author those directly instead |
 
-Commands are unchanged: `compile-style`, `compile-styles`, and `compile-json-anatomy`, with the same flags.
+`compile-style` and `compile-styles` take `--selectors` and `--structure` instead of `--anatomy`. `compile-json-anatomy` and `--on-fills` still work; `--on-fills` writes through the deprecated serializer.
 
 ## The custom types of the tokens
 

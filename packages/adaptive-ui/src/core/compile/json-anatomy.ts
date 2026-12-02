@@ -1,8 +1,5 @@
 import {
     type SerializableAnatomy,
-    type SerializableBooleanCondition,
-    type SerializableStringCondition,
-    type SerializableStyleRule,
 } from "../styles/anatomy.js";
 import { InteractiveState } from "../interactive.js";
 import { deserializeOnFill, isSerializableOnFill, type OnFill, type SerializableOnFill } from "../styles/on-fill.js";
@@ -14,52 +11,15 @@ import { refAt } from "../token-ref.js";
 import { type CompileContext, type CompileWarn } from "./context.js";
 import { type CompileStyleSheet } from "./stylesheet.js";
 
-type PartResolution =
-    | { kind: "context" }
-    | { kind: "resolved"; selector: string }
-    | { kind: "invalid"; partName: string };
-
-function resolvePart(anatomy: SerializableAnatomy, part?: string): PartResolution {
-    if (!part) {
-        return { kind: "context" };
-    }
-
-    const selector = anatomy.parts[part];
-    if (selector === undefined) {
-        return { kind: "invalid", partName: part };
-    }
-
-    return { kind: "resolved", selector };
-}
-
-function partFromResolution(resolution: PartResolution): string | undefined {
-    return resolution.kind === "resolved" ? resolution.selector : undefined;
-}
-
-function createCondition(obj: SerializableAnatomy, style: SerializableStyleRule): string | undefined {
-    if (style.contextCondition) {
-        const conditionSelectors = Object.entries(style.contextCondition).map(entry => {
-            const conditionKey = entry[0];
-            const value = entry[1];
-
-            const condition = obj.conditions[conditionKey];
-            if (typeof value === "string") {
-                return (condition as SerializableStringCondition)[value];
-            } else {
-                if (value === false) {
-                    return `:not(${condition as SerializableBooleanCondition})`;
-                } else {
-                    return condition as SerializableBooleanCondition;
-                }
-            }
-        });
-        return conditionSelectors.join("");
-    }
+function knownPart(anatomy: SerializableAnatomy, part: string | undefined): boolean {
+    return part === undefined || anatomy.parts[part] !== undefined;
 }
 
 /**
- * Turns a JSON anatomy into style rules and anatomy data using the names and treatments of a {@link CompileContext}.
+ * Reads a JSON anatomy into the one compile shape: a structure of part ids, CSS selectors, and style rules. The same compiler renders that
+ * shape. The names and treatments come from a {@link CompileContext}.
  *
+ * @deprecated An anatomy written as JSON. Author structure, rules, and {@link CssSelectors}, and compile those.
  * @public
  */
 export function jsonToStyleSheet(
@@ -125,20 +85,44 @@ export function jsonToStyleSheet(
         report(`Unknown part "${partName}" in ${partContext}, skipping.`);
     };
 
+    const focus = obj.focus === undefined ? undefined : {
+        focusTarget: { ...obj.focus.focusTarget },
+        ...(obj.focus.resetTarget !== undefined ? { resetTarget: { ...obj.focus.resetTarget } } : {}),
+    };
+    if (focus !== undefined && !knownPart(obj, focus.focusTarget.part)) {
+        warnUnknownPart(focus.focusTarget.part ?? "", "focus.focusTarget");
+    }
+    const focusSelectors = focus !== undefined && knownPart(obj, focus.focusTarget.part)
+        ? {
+            focusTarget: focus.focusTarget,
+            ...(focus.resetTarget !== undefined && knownPart(obj, focus.resetTarget.part) ? { resetTarget: focus.resetTarget } : {}),
+        }
+        : undefined;
+    if (focus?.resetTarget !== undefined && !knownPart(obj, focus.resetTarget.part)) {
+        warnUnknownPart(focus.resetTarget.part ?? "", "focus.resetTarget");
+    }
+
+    const cursor = obj.cursor === false || obj.cursor === undefined ? obj.cursor : { ...obj.cursor };
+    if (cursor && typeof cursor === "object" && cursor.part !== undefined && !knownPart(obj, cursor.part)) {
+        warnUnknownPart(cursor.part, "cursor");
+        cursor.part = undefined;
+    }
+
     const sheet: CompileStyleSheet = {
-        anatomy: {
-            name: obj.name,
-            context: obj.context,
-            conditions: obj.conditions,
-            parts: obj.parts,
-            interactivity: obj.interactivity,
-            focus: obj.focus,
-            cursor: obj.cursor,
+        structure: {
+            parts: Object.fromEntries(Object.keys(obj.parts).map(id => [id, {}])),
+        },
+        selectors: {
+            ...(obj.context !== undefined ? { contextSelector: obj.context } : {}),
+            conditionSelectors: obj.conditions,
+            partSelectors: obj.parts,
+            ...(obj.interactivity !== undefined ? { interactivity: obj.interactivity } : {}),
+            ...(focusSelectors !== undefined ? { focus: focusSelectors } : {}),
+            ...(cursor !== undefined ? { cursor } : {}),
         },
         rules: obj.styleRules.flatMap(style => {
-            const partResolution = resolvePart(obj, style.part);
-            if (partResolution.kind === "invalid") {
-                warnUnknownPart(partResolution.partName, "style rule");
+            if (!knownPart(obj, style.part)) {
+                warnUnknownPart(style.part ?? "", "style rule");
                 return [];
             }
 
@@ -159,10 +143,9 @@ export function jsonToStyleSheet(
             }
 
             const target: StyleRuleTarget = {
-                context: obj.context,
-                contextCondition: createCondition(obj, style),
+                ...(style.contextCondition !== undefined ? { conditions: style.contextCondition } : {}),
                 stateOnContext: style.stateOnContext,
-                part: partFromResolution(partResolution),
+                ...(style.part !== undefined ? { part: style.part } : {}),
             };
 
             const rule: StyleRule = {
@@ -174,36 +157,6 @@ export function jsonToStyleSheet(
             return [rule];
         }),
     };
-
-    if (sheet.anatomy.focus) {
-        const focusTargetResolution = resolvePart(obj, sheet.anatomy.focus.focusTarget.part);
-        if (focusTargetResolution.kind === "invalid") {
-            warnUnknownPart(focusTargetResolution.partName, "focus.focusTarget");
-            delete sheet.anatomy.focus;
-        } else {
-            sheet.anatomy.focus.focusTarget.part = partFromResolution(focusTargetResolution);
-
-            if (sheet.anatomy.focus.resetTarget) {
-                const resetTargetResolution = resolvePart(obj, sheet.anatomy.focus.resetTarget.part);
-                if (resetTargetResolution.kind === "invalid") {
-                    warnUnknownPart(resetTargetResolution.partName, "focus.resetTarget");
-                    delete sheet.anatomy.focus.resetTarget;
-                } else {
-                    sheet.anatomy.focus.resetTarget.part = partFromResolution(resetTargetResolution);
-                }
-            }
-        }
-    }
-
-    if (sheet.anatomy.cursor && typeof sheet.anatomy.cursor === "object" && sheet.anatomy.cursor.part) {
-        const cursorPartResolution = resolvePart(obj, sheet.anatomy.cursor.part);
-        if (cursorPartResolution.kind === "invalid") {
-            warnUnknownPart(cursorPartResolution.partName, "cursor");
-            sheet.anatomy.cursor.part = undefined;
-        } else {
-            sheet.anatomy.cursor.part = partFromResolution(cursorPartResolution);
-        }
-    }
 
     return sheet;
 }

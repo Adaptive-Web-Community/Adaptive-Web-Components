@@ -24,9 +24,6 @@ export interface PartDefinition {
     /**
      * Focus presents on this part: the focus indicator is drawn here, which may not be the element that takes focus. A component may have more
      * than one (a stepper's up and down), each indicating at different times.
-     *
-     * @remarks
-     * Which element takes focus, how the platform's own indicator is reset there, and the selector that matches focus are {@link PlatformBinding} details.
      */
     readonly indicatesFocus?: boolean;
 
@@ -34,8 +31,8 @@ export interface PartDefinition {
      * The parts inside this one, keyed by stable camelCase id (the key is the id; entries do not repeat it).
      *
      * @remarks
-     * Ids are unique across the whole structure, so a binding maps each id to a selector in one flat map. The nesting says what is inside what,
-     * for instance an interactive part inside an interactive context.
+     * Ids are unique across the whole structure. The nesting says what is inside what, for instance an interactive part inside an interactive
+     * context.
      */
     readonly parts?: Record<string, PartDefinition>;
 
@@ -52,9 +49,7 @@ export interface PartDefinition {
  * The structure is the context part itself: its own markers, like `interactive` and `indicatesFocus`, are those of
  * the context, and its `parts` are the tree below it.
  *
- * Visual and state differentiations authors style against are {@link ContractProperty} ids on the contract slice;
- * {@link PlatformBinding.conditions} maps those ids to platform selectors. Interactivity, focus, and cursor are styled on a platform, so they
- * are in {@link PlatformBinding}.
+ * Visual and state differentiations authors style against are {@link ContractProperty} ids on the contract slice.
  *
  * @public
  */
@@ -81,6 +76,15 @@ export interface StructurePart {
      */
     readonly parent?: string;
 }
+
+/**
+ * Part ids of a {@link Structure}, at every level of its tree.
+ *
+ * @public
+ */
+export type StructurePartId<TStructure> = TStructure extends { readonly parts: infer TParts }
+    ? { [K in keyof TParts & string]: K | StructurePartId<TParts[K]> }[keyof TParts & string]
+    : never;
 
 /**
  * The parts below the context of a structure, depth first in the order written.

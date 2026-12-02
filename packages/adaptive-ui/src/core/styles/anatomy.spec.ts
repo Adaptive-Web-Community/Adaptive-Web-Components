@@ -1,5 +1,5 @@
 import { expect } from "chai";
-import { Focus, Interactivity } from "./anatomy.js";
+import { Focus, Interactivity } from "./css/selectors.js";
 
 describe("Interactivity", () => {
     it("should define interactive and disabled conditions for an attribute", () => {

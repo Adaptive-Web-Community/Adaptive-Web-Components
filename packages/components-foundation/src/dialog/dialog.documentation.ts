@@ -19,6 +19,9 @@ export const dialogDocumentation = defineDocumentation({
             control: {
                 description: "The native `<dialog>`, with role, top layer, backdrop, and focus.",
             },
+            backdrop: {
+                description: "The backdrop of the dialog when it is modal.",
+            },
         },
     },
     contract: {

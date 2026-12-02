@@ -4,7 +4,10 @@
 import type { TextInputContract } from "../text-input/text-input.generated.js";
 
 /**
- * Part names of Text Area for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Text Area**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -17,7 +20,10 @@ export const TextAreaParts = {
 } as const;
 
 /**
- * Slot names of Text Area.
+ * Slot names of **Text Area**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

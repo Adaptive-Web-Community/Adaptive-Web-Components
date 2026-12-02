@@ -2,7 +2,10 @@
 // This file is generated from src/avatar/avatar.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Avatar for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Avatar**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -12,7 +15,10 @@ export const AvatarParts = {
 } as const;
 
 /**
- * Slot names of Avatar.
+ * Slot names of **Avatar**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

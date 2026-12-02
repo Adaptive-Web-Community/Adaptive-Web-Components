@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { badgeDocumentation, badgeSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles } from "../../styles/styles.js";
 import { Badge } from "./badge.js";
 import { aestheticStyles, templateStyles } from "./badge.styles.js";
-import { BadgeAnatomy, template } from "./badge.template.js";
+import { template } from "./badge.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, aestheticStyles];
 
@@ -14,7 +15,7 @@ export function composeBadge(
     ds: DesignSystem,
     options?: ComposeOptions<Badge>
 ): Promise<FASTElementDefinition<typeof Badge>> {
-    const styles = ds.assembleStyles(defaultStyles, BadgeAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, badgeDocumentation.structure, badgeSelectors, options);
 
     return FASTElementDefinition.compose(Badge, {
         name: `${ds.prefix}-badge`,

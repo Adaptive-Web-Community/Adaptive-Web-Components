@@ -36,11 +36,15 @@ const previewProperties: ReadonlySet<string> = new Set([
     StyleProperty.shadow,
 ]);
 
-// The anatomy of a swatch: always interactive, so the states of a treatment show on it.
-const swatchAnatomy = { conditions: {}, parts: {}, interactivity: Interactivity.always };
-
-// A swatch is the element of the part, with more specificity than the styles of the glyph that it is in.
-const swatchTarget = { context: ":host(:not([foo]))", part: "swatch" };
+// A swatch is always interactive, so the states of a treatment show on it. The context is more specific than the glyph it is in.
+const swatchStructure = { parts: { swatch: {} } };
+const swatchSelectors = {
+    contextSelector: ":host(:not([foo]))",
+    conditionSelectors: {},
+    partSelectors: { swatch: ".swatch" },
+    interactivity: Interactivity.always,
+};
+const swatchTarget = { part: "swatch" };
 
 /**
  * The styles of a swatch, as the design system gives them, which are the elements of its copy of `fast-element`.
@@ -73,7 +77,7 @@ export function treatmentPreviewStyles(name: string): TreatmentPreviewStyles {
     if (properties[StyleProperty.fontFamily] !== undefined && properties[StyleProperty.foregroundFill] === undefined) {
         properties[StyleProperty.foregroundFill] = tokens.color.neutral.stroke.strong;
     }
-    const styles = AdaptiveDesignSystem.assembleStyles([], swatchAnatomy, { styleRules: [{ target: swatchTarget, properties }] });
+    const styles = AdaptiveDesignSystem.assembleStyles([], swatchStructure, swatchSelectors, { styleRules: [{ target: swatchTarget, properties }] });
     treatmentStyles.set(name, styles);
     return styles;
 }

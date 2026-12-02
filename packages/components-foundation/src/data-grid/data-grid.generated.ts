@@ -2,7 +2,10 @@
 // This file is generated from src/data-grid/data-grid.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Data Grid for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Data Grid**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -12,7 +15,10 @@ export const DataGridParts = {
 } as const;
 
 /**
- * Slot names of Data Grid.
+ * Slot names of **Data Grid**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

@@ -1,13 +1,7 @@
 import { type ElementViewTemplate, html } from "@microsoft/fast-element";
-import { avatarDocumentation, AvatarParts, AvatarSlots, avatarWebBinding } from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { AvatarParts, AvatarSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Avatar } from "./avatar.js";
-
-/**
- * @public
- */
-export const AvatarAnatomy = documentationToComponentAnatomy(avatarDocumentation, avatarWebBinding);
 
 /**
  * Default Avatar template.

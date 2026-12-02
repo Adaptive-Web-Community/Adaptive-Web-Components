@@ -1,13 +1,13 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { skeletonDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { SkeletonAnatomy } from "./skeleton.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof skeletonDocumentation> = [
     {
         properties: {
             backgroundFill: { rest: tokens.color.neutral.fill.subtle },
@@ -15,14 +15,14 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            contextCondition: SkeletonAnatomy.conditions.shape.rect,
+            conditions: { shape: "rect" },
         },
         treatments: [tokens.shape.treatments.control],
     },
     
     {
         target : {
-            contextCondition: SkeletonAnatomy.conditions.shape.circle,
+            conditions: { shape: "circle" },
         },
         treatments: [tokens.shape.treatments.round],
     },

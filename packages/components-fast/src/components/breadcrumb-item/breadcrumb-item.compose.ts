@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { breadcrumbItemDocumentation, breadcrumbItemSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from "../../styles/styles.js";
 import { BreadcrumbItem } from "./breadcrumb-item.js";
 import { aestheticStyles, templateStyles } from "./breadcrumb-item.styles.js";
-import { BreadcrumbItemAnatomy, BreadcrumbItemStatics, template } from "./breadcrumb-item.template.js";
+import { BreadcrumbItemStatics, template } from "./breadcrumb-item.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -23,7 +24,7 @@ export function composeBreadcrumbItem(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, BreadcrumbItemAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, breadcrumbItemDocumentation.structure, breadcrumbItemSelectors, options);
 
     return FASTElementDefinition.compose(BreadcrumbItem, {
         name: `${ds.prefix}-breadcrumb-item`,

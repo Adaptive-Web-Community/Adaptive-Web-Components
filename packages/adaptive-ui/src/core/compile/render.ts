@@ -12,7 +12,8 @@ export function compileStyleRulesToCss(sheet: CompileStyleSheet, context: Compil
     return formatRules(renderStyleRules(sheet.rules, {
         tokens: context.tokens,
         treatments: context.treatments,
-        anatomy: sheet.anatomy,
+        structure: sheet.structure,
+        selectors: sheet.selectors,
         anatomyTreatments: context.anatomyTreatments,
     }));
 }

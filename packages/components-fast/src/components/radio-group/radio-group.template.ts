@@ -1,18 +1,7 @@
 import { elements, type ElementViewTemplate, html, slotted } from "@microsoft/fast-element";
-import {
-    radioGroupDocumentation,
-    RadioGroupParts,
-    RadioGroupSlots,
-    radioGroupWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { RadioGroupParts, RadioGroupSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { RadioGroup } from "./radio-group.js";
-
-/**
- * @public
- */
-export const RadioGroupAnatomy = documentationToComponentAnatomy(radioGroupDocumentation, radioGroupWebBinding);
 
 /**
  * Default Radio Group template: the label, which names the group through its `ElementInternals` (so it is hidden from assistive technology

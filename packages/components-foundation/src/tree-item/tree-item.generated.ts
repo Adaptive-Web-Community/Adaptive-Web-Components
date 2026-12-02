@@ -2,7 +2,10 @@
 // This file is generated from src/tree-item/tree-item.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
 /**
- * Part names of Tree Item for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Tree Item**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -21,7 +24,10 @@ export const TreeItemParts = {
 } as const;
 
 /**
- * Slot names of Tree Item.
+ * Slot names of **Tree Item**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

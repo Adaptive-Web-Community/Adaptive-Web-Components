@@ -6,4 +6,4 @@ export {
 } from "./data-grid-cell.js";
 export type { DataGridCellElement } from "./data-grid-cell.js";
 export { DataGridCellCellType as DataGridCellType, type DataGridCellCellType } from "./data-grid-cell.generated.js";
-export { dataGridCellWebBinding } from "./data-grid-cell.web.binding.js";
+export { dataGridCellSelectors } from "./data-grid-cell.selectors.js";

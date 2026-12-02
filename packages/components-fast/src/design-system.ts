@@ -10,17 +10,16 @@ import {
 import {
     adaptiveConverters,
     type AnatomyTreatments,
-    type ComponentAnatomy,
+    type CssSelectors,
     formatRules,
     libraryTokenProperties,
     libraryTreatments,
     onFillCSS,
     type OnFillWithFill,
     renderStyleRules,
-    type StyleRule,
+    type Structure,
     type StyleRules,
     styleRulesOnFills,
-    type StyleRuleTarget,
 } from "@adaptive-web/adaptive-ui";
 import { createReferenceLibrary, referenceAnatomyTreatments, type ReferenceLibraryTokens } from "@adaptive-web/adaptive-ui/reference";
 import { type Library, ownTokensOf, pathOf, refs, toCSS } from "design-token-library";
@@ -224,39 +223,39 @@ export class DesignSystem {
     }
 
     /**
-     * Assembles the styles of a component: its own styles, then its style rules and the rules of its anatomy, rendered with the token library
-     * of the design system.
+     * Assembles the styles of a component: its own styles, then its style rules, rendered with the token library of the design system.
      *
      * @remarks
-     * The parts of the templates are class names, so a part of a rule or of the focus of the anatomy is written as a class (`control` is
-     * `.control`). The values on a fill of the rules are added to the token styles.
+     * The rules address the parts of the structure. The CSS selectors map those ids, and the selectors for focus and cursor, to selectors.
+     * The values on a fill of the rules are added to the token styles.
      *
      * @param defaultStyles - The default collection of styles to use if not overridden by `options.styles`.
-     * @param anatomy - The anatomy of the component.
+     * @param structure - The structure of the component.
+     * @param selectors - The CSS selectors for the structure.
      * @param options - The component options, using `styles` and `styleRules`.
      * @returns The collection of desired styles.
      *
      * @public
      */
     public assembleStyles(
-        defaultStyles: ComposableStyles[], anatomy?: ComponentAnatomy<any, any>, options?: ComposeOptions<any>
+        defaultStyles: ComposableStyles[], structure?: Structure, selectors?: CssSelectors, options?: ComposeOptions<any>
     ): ElementStyles {
         const componentStyles: ComposableStyles[] = options?.styles ?
             (Array.isArray(options.styles) ? options.styles : [options.styles]) :
             defaultStyles;
 
-        const rules = (options?.styleRules ?? []).map(classPartsOfRule);
-        const classAnatomy = anatomy ? classPartsOfAnatomy(anatomy) : undefined;
+        const rules = options?.styleRules ?? [];
 
         const treatments = libraryTreatments(this._library);
         const css = formatRules(renderStyleRules(rules, {
             tokens: this.tokenProperties,
             treatments,
-            anatomy: classAnatomy,
+            structure,
+            selectors,
             anatomyTreatments: this._anatomyTreatments,
         }));
 
-        const onFills = styleRulesOnFills(rules, { treatments, anatomy: classAnatomy, anatomyTreatments: this._anatomyTreatments });
+        const onFills = styleRulesOnFills(rules, { treatments, structure, selectors, anatomyTreatments: this._anatomyTreatments });
         if (this.addOnFills(onFills)) {
             this.updateTokenStyles();
         }
@@ -398,27 +397,6 @@ export class DesignSystem {
             this.write(tokenSheet);
         }
     }
-}
-
-// A part of a rule is a class name in the templates of this package. The opinion of class names used to be in Adaptive UI, which has none
-// now.
-function classPart(target: StyleRuleTarget): StyleRuleTarget {
-    return target.part && !target.part.startsWith(".") ? { ...target, part: `.${target.part}` } : target;
-}
-
-function classPartsOfRule(rule: StyleRule): StyleRule {
-    return rule.target ? { ...rule, target: classPart(rule.target) } : rule;
-}
-
-function classPartsOfAnatomy(anatomy: ComponentAnatomy<any, any>): ComponentAnatomy<any, any> {
-    if (!anatomy.focus) {
-        return anatomy;
-    }
-    const { focusTarget, resetTarget } = anatomy.focus;
-    return {
-        ...anatomy,
-        focus: { ...anatomy.focus, focusTarget: classPart(focusTarget), resetTarget: resetTarget && classPart(resetTarget) },
-    };
 }
 
 /**

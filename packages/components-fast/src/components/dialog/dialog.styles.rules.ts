@@ -1,16 +1,16 @@
-import { rgbColor, StyleRules } from "@adaptive-web/adaptive-ui";
+import { dialogDocumentation } from "@adaptive-web/components-foundation";
+import { rgbColor, type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { DialogAnatomy } from "./dialog.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof dialogDocumentation> = [
     {
         target : {
-            part: DialogAnatomy.parts.control,
+            part: "control",
         },
         treatments: [
             tokens.shape.treatments.layer,
@@ -22,7 +22,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: `${DialogAnatomy.parts.control}::backdrop`,
+            part: "backdrop",
         },
         properties: {
             backgroundFill: rgbColor(0, 0, 0, 0.3),

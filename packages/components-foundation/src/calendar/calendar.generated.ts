@@ -4,7 +4,10 @@
 import type { LabelledContract } from "../utilities/labelled.generated.js";
 
 /**
- * Part names of Calendar for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Calendar**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -44,7 +47,10 @@ export const CalendarParts = {
 } as const;
 
 /**
- * Slot names of Calendar.
+ * Slot names of **Calendar**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

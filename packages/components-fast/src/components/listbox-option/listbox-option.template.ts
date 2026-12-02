@@ -1,18 +1,7 @@
 import { type ElementViewTemplate, html } from "@microsoft/fast-element";
-import {
-    listboxOptionDocumentation,
-    ListboxOptionParts,
-    ListboxOptionSlots,
-    listboxOptionWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { ListboxOptionParts, ListboxOptionSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { ListboxOption } from "./listbox-option.js";
-
-/**
- * @public
- */
-export const ListboxOptionAnatomy = documentationToComponentAnatomy(listboxOptionDocumentation, listboxOptionWebBinding);
 
 /**
  * Default Listbox Option template.

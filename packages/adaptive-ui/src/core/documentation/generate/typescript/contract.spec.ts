@@ -120,8 +120,9 @@ describe("generateTypeScriptContractSource", () => {
         });
 
         expect(source).to.include("/**\n * A field the user types text in.\n *\n * @public\n */\nexport interface TextInputContract");
-        expect(source).to.include("Part names of Text Input");
-        expect(source).to.include("Slot names of Text Input.");
+        expect(source).to.include("Part names of **Text Input**.");
+        expect(source).to.include(" * @remarks\n * Keys are structure ids; values are kebab-case.");
+        expect(source).to.include(" * Slot names of **Text Input**.\n *\n * @remarks\n * Keys are structure ids; values are kebab-case.");
         expect(source).to.not.include("Element");
     });
 

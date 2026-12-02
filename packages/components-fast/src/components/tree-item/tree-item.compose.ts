@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { treeItemDocumentation, treeItemSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from '../../styles/styles.js';
 import { TreeItem } from "./tree-item.js";
 import { aestheticStyles, templateStyles } from "./tree-item.styles.js";
-import { template, TreeItemAnatomy, TreeItemStatics } from "./tree-item.template.js";
+import { template, TreeItemStatics } from "./tree-item.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -23,7 +24,7 @@ export function composeTreeItem(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, TreeItemAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, treeItemDocumentation.structure, treeItemSelectors, options);
 
     return FASTElementDefinition.compose(TreeItem, {
         name: `${ds.prefix}-tree-item`,

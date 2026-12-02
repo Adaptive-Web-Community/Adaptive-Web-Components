@@ -4,7 +4,10 @@
 import type { TextInputContract } from "../text-input/text-input.generated.js";
 
 /**
- * Part names of Text Field for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Text Field**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -20,7 +23,10 @@ export const TextFieldParts = {
 } as const;
 
 /**
- * Slot names of Text Field.
+ * Slot names of **Text Field**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

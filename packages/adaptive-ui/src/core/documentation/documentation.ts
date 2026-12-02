@@ -30,12 +30,11 @@ export type Documentation =
     KnownIssuesSection &
     ChangelogSection;
 /**
- * Defines a documentation record, keeping the literal ids and kinds that bindings are typed from.
+ * Defines a documentation record, keeping the literal ids and kinds.
  *
  * @remarks
- * A plain annotation or `satisfies` widens the `id` of a contract property to `string`, so a binding's condition selectors couldn't be
- * checked against it. The literals are kept here, so {@link PlatformBindingFor} gives autocomplete and type-checking for the conditions, the
- * values of an enumerated one, and the parts.
+ * A plain annotation or `satisfies` widens the `id` of a contract property to `string`. The literals are kept here, so parts and conditions
+ * can be checked against this record.
  *
  * @param documentation - The documentation record
  * @returns The same record, with its literal types

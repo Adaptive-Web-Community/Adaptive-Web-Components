@@ -1,16 +1,16 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { anchorDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { AnchorAnatomy } from "./anchor.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof anchorDocumentation> = [
     {
         target : {
-            part: AnchorAnatomy.parts.control,
+            part: "control",
         },
         treatments: [
             tokens.shape.treatments.control,
@@ -23,8 +23,8 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            contextCondition: AnchorAnatomy.conditions.noHref,
-            part: AnchorAnatomy.parts.control,
+            interactive: false,
+            part: "control",
         },
         treatments: [tokens.color.neutral.treatments.foregroundStrongElement],
     },

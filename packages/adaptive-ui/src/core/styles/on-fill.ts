@@ -86,6 +86,7 @@ export function isOnFill(value: unknown): value is OnFill {
  * "foregroundFill": { "token": "color.critical.stroke.readable", "fill": "color.accent.fill.subtle" }
  * ```
  *
+ * @deprecated OnFill stays. This shape exists to write an anatomy as JSON.
  * @beta
  */
 export interface SerializableOnFill {
@@ -108,6 +109,7 @@ export interface SerializableOnFill {
 /**
  * Writes a value on a fill as data, with the names of its token and its fill.
  *
+ * @deprecated OnFill stays. This writes an anatomy as JSON.
  * @beta
  */
 export function serializeOnFill(value: OnFillWithFill): SerializableOnFill & { readonly fill: string };
@@ -130,6 +132,7 @@ export function serializeOnFill(value: OnFill): SerializableOnFill {
  * @remarks
  * The names aren't checked: a name that isn't a token of the library is an error when the value is made or rendered.
  *
+ * @deprecated OnFill stays. This reads an anatomy written as JSON.
  * @beta
  */
 export function deserializeOnFill(value: SerializableOnFill & { readonly fill: string }): OnFillWithFill;

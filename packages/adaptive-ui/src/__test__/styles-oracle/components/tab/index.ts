@@ -1,25 +1,28 @@
 import { refs } from "design-token-library";
-import { ComponentAnatomy, Focus, Interactivity, StyleRules } from "../../../../core/styles/index.js";
+import { defineDocumentation } from "../../../../core/documentation/index.js";
+import { CssSelectorsFor, Focus, Interactivity, StyleRulesFor } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const tokens = refs<ReferenceLibraryTokens>();
 
 // Adapted from the Adaptive Web Components `tab`.
 
-export const TabConditions = {
-};
+const tabDocumentation = defineDocumentation({
+    id: "tab",
+    structure: { parts: {} },
+    contract: { properties: [], slots: [] },
+});
 
-export const TabParts = {
-};
+export const tabStructure = tabDocumentation.structure;
 
-export const TabAnatomy: ComponentAnatomy<typeof TabConditions, typeof TabParts> = {
+export const TabSelectors = {
     interactivity: Interactivity.disabledAttribute,
-    conditions: TabConditions,
-    parts: TabParts,
+    conditionSelectors: {},
+    partSelectors: {},
     focus: Focus.contextFocused(),
-};
+} satisfies CssSelectorsFor<typeof tabDocumentation>;
 
-export const tabStyleRules: StyleRules = [
+export const tabStyleRules: StyleRulesFor<typeof tabDocumentation> = [
     {
         treatments: [tokens.treatments.itemControl],
     },

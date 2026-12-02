@@ -4,7 +4,10 @@
 import type { LabelledContract } from "../utilities/labelled.generated.js";
 
 /**
- * Part names of Slider for templates (`part` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.
+ * Part names of **Slider**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */
@@ -29,7 +32,10 @@ export const SliderParts = {
 } as const;
 
 /**
- * Slot names of Slider.
+ * Slot names of **Slider**.
+ *
+ * @remarks
+ * Keys are structure ids; values are kebab-case.
  *
  * @public
  */

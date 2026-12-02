@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { tablistDocumentation, tablistSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles } from "../../styles/styles.js";
 import { Tablist } from "./tablist.js";
 import { aestheticStyles, templateStyles } from "./tablist.styles.js";
-import { TablistAnatomy, template } from "./tablist.template.js";
+import { template } from "./tablist.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, aestheticStyles];
 
@@ -14,7 +15,7 @@ export function composeTablist(
     ds: DesignSystem,
     options?: ComposeOptions<Tablist>
 ): Promise<FASTElementDefinition<typeof Tablist>> {
-    const styles = ds.assembleStyles(defaultStyles, TablistAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, tablistDocumentation.structure, tablistSelectors, options);
 
     return FASTElementDefinition.compose(Tablist, {
         name: `${ds.prefix}-tablist`,

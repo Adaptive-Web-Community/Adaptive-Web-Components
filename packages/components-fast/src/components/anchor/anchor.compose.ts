@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { anchorDocumentation, anchorSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles } from "../../styles/styles.js";
 import { Anchor } from "./anchor.js";
 import { aestheticStyles, templateStyles } from "./anchor.styles.js";
-import { AnchorAnatomy, template } from "./anchor.template.js";
+import { template } from "./anchor.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, aestheticStyles];
 
@@ -14,7 +15,7 @@ export function composeAnchor(
     ds: DesignSystem,
     options?: ComposeOptions<Anchor>
 ): Promise<FASTElementDefinition<typeof Anchor>> {
-    const styles = ds.assembleStyles(defaultStyles, AnchorAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, anchorDocumentation.structure, anchorSelectors, options);
 
     return FASTElementDefinition.compose(Anchor, {
         name: `${ds.prefix}-anchor`,

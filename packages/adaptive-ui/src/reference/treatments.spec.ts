@@ -1,6 +1,6 @@
 import { expect } from "chai";
 import { pathOf, refs } from "design-token-library";
-import { Focus, Interactivity } from "../core/styles/anatomy.js";
+import { Focus, Interactivity } from "../core/styles/css/selectors.js";
 import { formatRules, libraryTokenProperties, onFillCSS, renderRules } from "../core/styles/css/rules.js";
 import { renderStyleRules, styleRulesOnFills } from "../core/styles/css/style-rules.js";
 import { onFill } from "../core/styles/on-fill.js";
@@ -144,8 +144,8 @@ describe("the reference treatments", () => {
     });
 
     it("should have the treatments of the anatomy: the disabled cursor, the focus indicator, and the focus reset", () => {
-        const anatomy = { conditions: {}, parts: {}, interactivity: Interactivity.disabledAttribute, focus: Focus.contextFocused() };
-        const css = formatRules(renderStyleRules([], { tokens, treatments, anatomy, anatomyTreatments: referenceAnatomyTreatments }));
+        const selectors = { conditionSelectors: {}, partSelectors: {}, interactivity: Interactivity.disabledAttribute, focus: Focus.contextFocused() };
+        const css = formatRules(renderStyleRules([], { tokens, treatments, selectors, anatomyTreatments: referenceAnatomyTreatments }));
 
         expect(css).to.include(":host([disabled]) { cursor: not-allowed; }");
         expect(css).to.include(

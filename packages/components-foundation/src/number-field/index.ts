@@ -2,4 +2,4 @@ export { NumberFieldParts, NumberFieldSlots, type NumberFieldContract } from "./
 export type { NumberFieldElement } from "./number-field.js";
 export { NumberFieldController } from "./number-field.controller.js";
 export { numberFieldDocumentation } from "./number-field.documentation.js";
-export { numberFieldWebBinding } from "./number-field.web.binding.js";
+export { numberFieldSelectors } from "./number-field.selectors.js";

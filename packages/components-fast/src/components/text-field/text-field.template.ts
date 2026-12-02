@@ -1,18 +1,7 @@
 import { elements, type ElementViewTemplate, html, ref, slotted } from "@microsoft/fast-element";
-import {
-    textFieldDocumentation,
-    TextFieldParts,
-    TextFieldSlots,
-    textFieldWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { TextFieldParts, TextFieldSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { TextField } from "./text-field.js";
-
-/**
- * @public
- */
-export const TextFieldAnatomy = documentationToComponentAnatomy(textFieldDocumentation, textFieldWebBinding);
 
 /**
  * Default Text Field template: the label, and the native `<input>`, whose attributes the element's controller writes.

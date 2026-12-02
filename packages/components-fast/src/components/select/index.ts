@@ -2,9 +2,7 @@ export { Select } from "./select.js";
 export { composeSelect } from "./select.compose.js";
 export {
     templateStyles as selectTemplateStyles,
-    aestheticStyles as selectAestheticStyles,
-} from "./select.styles.js";
+    aestheticStyles as selectAestheticStyles } from "./select.styles.js";
 export {
-    styleRules as selectStyleRules,
-} from "./select.styles.rules.js";
-export { template as selectTemplate, SelectAnatomy, SelectStatics } from "./select.template.js";
+    styleRules as selectStyleRules } from "./select.styles.rules.js";
+export { template as selectTemplate, SelectStatics } from "./select.template.js";

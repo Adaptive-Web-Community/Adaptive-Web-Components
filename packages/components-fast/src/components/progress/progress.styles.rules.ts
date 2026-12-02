@@ -1,15 +1,13 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { progressDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { ProgressAnatomy } from "./progress.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof progressDocumentation> = [
     {
         properties: {
             backgroundFill: { rest: tokens.color.neutral.fill.subtle },
@@ -18,7 +16,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: ProgressAnatomy.parts.indicator,
+            part: "indicator",
         },
         properties: {
             backgroundFill: { rest: tokens.color.accent.fill.readable },

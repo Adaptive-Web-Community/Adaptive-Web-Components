@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { pickerDocumentation, pickerSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from "../../styles/styles.js";
 import { Picker } from "./picker.js";
 import { aestheticStyles, templateStyles } from "./picker.styles.js";
-import { PickerAnatomy, PickerStatics, template } from "./picker.template.js";
+import { PickerStatics, template } from "./picker.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -29,7 +30,7 @@ export function composePicker(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, PickerAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, pickerDocumentation.structure, pickerSelectors, options);
 
     return FASTElementDefinition.compose(Picker, {
         name: `${ds.prefix}-picker`,

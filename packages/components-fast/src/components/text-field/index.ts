@@ -3,9 +3,7 @@ export { TextField } from "./text-field.js";
 export { composeTextField } from "./text-field.compose.js";
 export {
     templateStyles as textFieldTemplateStyles,
-    aestheticStyles as textFieldAestheticStyles,
-} from "./text-field.styles.js";
+    aestheticStyles as textFieldAestheticStyles } from "./text-field.styles.js";
 export {
-    styleRules as textFieldStyleRules,
-} from "./text-field.styles.rules.js";
-export { template as textFieldTemplate, TextFieldAnatomy } from "./text-field.template.js";
+    styleRules as textFieldStyleRules } from "./text-field.styles.rules.js";
+export { template as textFieldTemplate } from "./text-field.template.js";

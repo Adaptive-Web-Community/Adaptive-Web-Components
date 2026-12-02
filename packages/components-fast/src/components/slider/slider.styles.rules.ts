@@ -1,13 +1,13 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { sliderDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { SliderAnatomy } from "./slider.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof sliderDocumentation> = [
     {
         properties: {
             gap: tokens.density.control.vertical.gap,
@@ -15,7 +15,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: SliderAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textLabel],
     },
@@ -24,7 +24,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: SliderAnatomy.parts.track,
+            part: "track",
         },
         treatments: [tokens.shape.treatments.control],
         properties: {
@@ -33,7 +33,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: SliderAnatomy.parts.trackStart,
+            part: "trackStart",
         },
         treatments: [
             tokens.shape.treatments.control,
@@ -42,7 +42,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: SliderAnatomy.parts.thumb,
+            part: "thumb",
         },
         treatments: [
             tokens.shape.treatments.round,

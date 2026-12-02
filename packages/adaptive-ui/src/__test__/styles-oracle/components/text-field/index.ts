@@ -1,5 +1,6 @@
 import { refs } from "design-token-library";
-import { ComponentAnatomy, Focus, Interactivity, StyleRules } from "../../../../core/styles/index.js";
+import { defineDocumentation } from "../../../../core/documentation/index.js";
+import { CssSelectorsFor, Focus, Interactivity, StyleRulesFor } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const tokens = refs<ReferenceLibraryTokens>();
@@ -7,23 +8,35 @@ const { density } = tokens;
 
 // Adapted from the Adaptive Web Components `text-field`.
 
-export const TextFieldConditions = {
-};
+const textFieldDocumentation = defineDocumentation({
+    id: "textField",
+    structure: {
+        parts: {
+            label: {},
+            root: {},
+            control: {},
+        },
+    },
+    contract: {
+        properties: [],
+        slots: [],
+    },
+});
 
-export const TextFieldParts = {
-    label: "label",
-    root: "root",
-    control: "control",
-};
+export const textFieldStructure = textFieldDocumentation.structure;
 
-export const TextFieldAnatomy: ComponentAnatomy<typeof TextFieldConditions, typeof TextFieldParts> = {
+export const TextFieldSelectors = {
     interactivity: Interactivity.disabledAttribute,
-    conditions: TextFieldConditions,
-    parts: TextFieldParts,
+    conditionSelectors: {},
+    partSelectors: {
+        label: "label",
+        root: "root",
+        control: "control",
+    },
     focus: Focus.partWithin("root", "control"),
-};
+} satisfies CssSelectorsFor<typeof textFieldDocumentation>;
 
-export const textFieldStyleRules: StyleRules = [
+export const textFieldStyleRules: StyleRulesFor<typeof textFieldDocumentation> = [
     {
         treatments: [tokens.typography.ramp.default.treatments.base],
         properties: {
@@ -32,19 +45,19 @@ export const textFieldStyleRules: StyleRules = [
     },
     {
         target: {
-            part: TextFieldAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textLabel],
     },
     {
         target: {
-            part: TextFieldAnatomy.parts.root,
+            part: "root",
         },
         treatments: [tokens.treatments.inputAutofillControl],
     },
     {
         target: {
-            part: TextFieldAnatomy.parts.control,
+            part: "control",
         },
         treatments: [tokens.density.control.treatment.autofillInner],
     },
