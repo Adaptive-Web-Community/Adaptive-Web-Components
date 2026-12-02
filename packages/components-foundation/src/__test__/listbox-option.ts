@@ -1,4 +1,4 @@
-import { collapsedText, type ListboxOptionElement } from "../listbox-option/listbox-option.js";
+import { collapsedText, type ListboxOptionElement } from "../components/listbox-option/listbox-option.js";
 
 // An option as a binding has it, which tells its list when it is selected; `onSelected` stands in for the binding's observation.
 export class TestOption extends HTMLElement implements ListboxOptionElement {

@@ -45,3 +45,4 @@ reason with the code.
 | [0026](0026-legacy-anatomy-is-read-into-structure.md) | Legacy anatomy is read into structure, and the compiler has one path | Accepted |
 | [0023](0023-a-token-is-offered-for-what-it-is-intended-for.md) | A token is offered for what it is intended for, or else for what its type can be | Accepted |
 | [0024](0024-the-designer-overrides-the-given-tokens.md) | The designer overrides the given tokens, as strings parsed by their type | Accepted |
+| [0027](0027-a-shared-contract-lives-in-base.md) | A shared contract lives in `base`, and a component lives with the others | Accepted |
