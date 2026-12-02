@@ -9,7 +9,7 @@ import { AdaptiveDesignToken, InteractiveToken } from "../../token-types.js";
 import { StyleValues } from "../properties.js";
 import { onFill } from "../on-fill.js";
 import { CssRule, formatRules, libraryTokenProperties, onFillCSS, renderRules } from "./rules.js";
-import { Interactivity } from "../anatomy.js";
+import { Interactivity } from "./selectors.js";
 import { SelectorParameters } from "./selector.js";
 
 interface Tokens {

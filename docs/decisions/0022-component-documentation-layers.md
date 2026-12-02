@@ -1,6 +1,6 @@
 # 0022. Component documentation is layered: structure, binding, rules, and usage
 
-- Status: Accepted
+- Status: Accepted. The adapter until the renderer is layer-aware is superseded by [0025](0025-style-rules-address-parts.md)
 - Date: 2026-11-10
 - Package: adaptive-ui, components-foundation
 

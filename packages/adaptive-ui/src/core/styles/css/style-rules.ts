@@ -1,6 +1,7 @@
 import { isRef } from "design-token-library";
-import { isInteractiveSet } from "../../interactive.js";
-import { ComponentAnatomy, Interactivity } from "../anatomy.js";
+import { InteractiveState, isInteractiveSet } from "../../interactive.js";
+import type { Structure } from "../../documentation/structure.js";
+import { structureParts } from "../../documentation/structure.js";
 import { isOnFill, onFillsOf, OnFillWithFill } from "../on-fill.js";
 import { StyleProperties, StyleValues } from "../properties.js";
 import { StyleRule, StyleRules, StyleRuleTarget } from "../rule.js";
@@ -8,6 +9,7 @@ import { Treatment, treatmentProperties } from "../treatment.js";
 import { TreatmentRef, TreatmentResolver } from "../treatment-token.js";
 import { CssRule, renderRules, TokenPropertiesResolver } from "./rules.js";
 import { SelectorParameters } from "./selector.js";
+import { CssConditionSelectors, CssFocusTarget, CssSelectors, Focus, FocusDefinition, Interactivity } from "./selectors.js";
 
 /**
  * The treatments that the anatomy of a component applies, for the states that every component has the same way.
@@ -55,9 +57,14 @@ export interface StyleRulesOptions {
     readonly treatments: TreatmentResolver;
 
     /**
-     * The anatomy of the component, for the context, the interactivity, the focus, and the cursor.
+     * The structure, for the part that indicates focus when the selector map doesn't say.
      */
-    readonly anatomy?: ComponentAnatomy<any, any>;
+    readonly structure?: Structure;
+
+    /**
+     * Part and condition ids mapped to CSS selectors, and the interactive, focus, and cursor selectors.
+     */
+    readonly selectors?: CssSelectors;
 
     /**
      * The treatments that the anatomy applies.
@@ -85,36 +92,162 @@ function inFocus(treatment: Treatment): StyleProperties {
     return properties;
 }
 
-// The rules that the anatomy adds: the disabled, the cursor, the focus reset, and the focus indicator.
-function anatomyRules(anatomy: ComponentAnatomy<any, any>, treatments: AnatomyTreatments, resolve: TreatmentResolver): StyleRule[] {
-    const rules: StyleRule[] = [];
-    const { interactivity, focus, cursor } = anatomy;
+const defaultStateSelectors: Partial<Record<InteractiveState, string>> = {
+    hover: ":hover",
+    active: ":active",
+    focus: ":focus-visible",
+};
+
+function partSelector(selectors: CssSelectors, part: string | undefined, of: string): string | undefined {
+    if (part === undefined || part === "*") {
+        return part;
+    }
+    const selector = selectors.partSelectors[part];
+    if (selector === undefined) {
+        throw new Error(`Part "${part}" of ${of} has no CSS selector.`);
+    }
+    return selector;
+}
+
+function conditionSelector(selectors: CssConditionSelectors, id: string, value: string | boolean): string {
+    const entry = selectors[id];
+    if (entry === undefined) {
+        throw new Error(`Condition "${id}" has no CSS selector.`);
+    }
+    if (typeof value === "boolean") {
+        if (typeof entry !== "string") {
+            throw new Error(`Condition "${id}" is enumerated; name one of its values.`);
+        }
+        return value ? entry : `:not(${entry})`;
+    }
+    if (typeof entry === "string" || entry[value] === undefined) {
+        throw new Error(`Condition "${id}" has no CSS selector for "${value}".`);
+    }
+    return entry[value];
+}
+
+function joinedConditions(selectors: CssSelectors, match: StyleRuleTarget["conditions"]): string {
+    if (match === undefined) {
+        return "";
+    }
+    return Object.entries(match).map(([id, value]) => conditionSelector(selectors.conditionSelectors, id, value as string | boolean)).join("");
+}
+
+// The focus of the selector map, or of the first part that indicates focus.
+function focusOf(structure: Structure | undefined, selectors: CssSelectors): FocusDefinition | undefined {
+    if (selectors.focus !== undefined) {
+        return selectors.focus;
+    }
+    if (structure === undefined) {
+        return undefined;
+    }
+    const indicators: (string | undefined)[] = [
+        ...(structure.indicatesFocus ? [undefined] : []),
+        ...structureParts(structure).filter(({ part }) => part.indicatesFocus).map(({ id }) => id),
+    ];
+    if (indicators.length > 1) {
+        const name = (id: string | undefined): string => (id === undefined ? "the context" : `"${id}"`);
+        console.warn(`Structure has more than one place that indicates focus; the focus is on ${name(indicators[0])}, not ${indicators.slice(1).map(name).join(", ")}.`);
+    }
+    if (indicators.length === 0) {
+        return undefined;
+    }
+    return indicators[0] === undefined ? Focus.contextFocused() : Focus.partFocused(indicators[0]);
+}
+
+function focusParameters(selectors: CssSelectors, target: CssFocusTarget): SelectorParameters {
+    const interactivity = { ...selectors.interactivity, ...(target.ignoreInteractivity ? Interactivity.always : {}) };
+    return {
+        ...interactivity,
+        ...(target.focus !== undefined ? { focus: target.focus } : {}),
+        context: selectors.contextSelector,
+        part: partSelector(selectors, target.part, "the focus"),
+        stateOnContext: target.stateOnContext,
+        ignoreInteractivity: target.ignoreInteractivity,
+    };
+}
+
+// The disabled treatment, the cursor, the focus reset, and the focus indicator, already resolved to selectors.
+function stateRules(
+    structure: Structure | undefined,
+    selectors: CssSelectors,
+    treatments: AnatomyTreatments,
+    resolve: TreatmentResolver,
+): { properties: Map<string, StyleValues>; params: SelectorParameters }[] {
+    const rules: { properties: Map<string, StyleValues>; params: SelectorParameters }[] = [];
+    const { interactivity, cursor } = selectors;
+    const focus = focusOf(structure, selectors);
+    const context = selectors.contextSelector;
 
     if (treatments.disabled && interactivity?.disabled !== undefined) {
-        // If the focus is on the context, so is the disabled state, otherwise it is on all of the component.
+        // The focus on the context keeps the disabled state there; otherwise it covers every part, so the cursor isn't lost between them.
         const part = focus?.focusTarget.part ? "*" : undefined;
-        rules.push({ target: { contextCondition: interactivity.disabled, part }, treatments: [treatments.disabled] });
+        rules.push({
+            properties: treatmentProperties(resolve(treatments.disabled)),
+            params: { ...interactivity, context, contextCondition: interactivity.disabled, part },
+        });
     }
 
     if (interactivity?.interactive !== undefined && cursor !== false) {
-        // An explicit cursor, or the pointer on the focus target.
-        const part = typeof cursor === "object" ? cursor.part ?? focus?.focusTarget.part : focus?.focusTarget.part;
+        const partId = typeof cursor === "object" ? cursor.part ?? focus?.focusTarget.part : focus?.focusTarget.part;
+        const part = partSelector(selectors, partId, "the cursor");
         const cursorType = (typeof cursor === "object" ? cursor.cursorType : undefined) ?? "pointer";
         if (part !== undefined || focus) {
-            rules.push({ target: { contextCondition: interactivity.interactive, part }, properties: { cursor: cursorType } });
+            rules.push({
+                properties: treatmentProperties({ properties: { cursor: cursorType } }),
+                params: { ...interactivity, context, contextCondition: interactivity.interactive, part },
+            });
         }
     }
 
     if (focus) {
         if (treatments.focusReset && focus.resetTarget) {
-            rules.push({ target: focus.resetTarget, properties: inFocus(resolve(treatments.focusReset)) });
+            rules.push({
+                properties: treatmentProperties({ properties: inFocus(resolve(treatments.focusReset)) }),
+                params: focusParameters(selectors, focus.resetTarget),
+            });
         }
         if (treatments.focusIndicator) {
-            rules.push({ target: focus.focusTarget, properties: inFocus(resolve(treatments.focusIndicator)) });
+            rules.push({
+                properties: treatmentProperties({ properties: inFocus(resolve(treatments.focusIndicator)) }),
+                params: focusParameters(selectors, focus.focusTarget),
+            });
         }
     }
 
     return rules;
+}
+
+function resolveTarget(target: StyleRuleTarget | undefined, selectors: CssSelectors | undefined): SelectorParameters {
+    const interactivity = { ...selectors?.interactivity, ...(target?.ignoreInteractivity ? Interactivity.always : {}) };
+    if (selectors === undefined) {
+        if (target?.part !== undefined || target?.conditions !== undefined || target?.partConditions !== undefined || target?.interactive !== undefined || target?.partState !== undefined) {
+            throw new Error("A rule that names a part, a condition, or an interactive state needs CSS selectors.");
+        }
+        return { ...interactivity, stateOnContext: target?.stateOnContext, ignoreInteractivity: target?.ignoreInteractivity };
+    }
+
+    let part = partSelector(selectors, target?.part, "a style rule");
+    const context = selectors.contextSelector;
+    if (context !== undefined && part !== undefined && context === part) {
+        part = undefined;
+    }
+
+    const gate = selectors.interactivity?.interactive;
+    const interactive = target?.interactive === true ? (gate ?? "") : target?.interactive === false && gate ? `:not(${gate})` : "";
+    const contextCondition = `${interactive}${joinedConditions(selectors, target?.conditions)}`;
+    const stateSelector = target?.partState === undefined ? "" : selectors.interactivity?.[target.partState] || defaultStateSelectors[target.partState] || "";
+    const partCondition = `${joinedConditions(selectors, target?.partConditions)}${stateSelector}`;
+
+    return {
+        ...interactivity,
+        context,
+        ...(contextCondition !== "" ? { contextCondition } : {}),
+        ...(part !== undefined ? { part } : {}),
+        ...(partCondition !== "" ? { partCondition } : {}),
+        stateOnContext: target?.stateOnContext,
+        ignoreInteractivity: target?.ignoreInteractivity,
+    };
 }
 
 // The treatment of a rule, with the treatments it refers to, after those it gives by the deprecated name `styles`.
@@ -133,38 +266,30 @@ function isTreatmentList(styles: Treatment | readonly Treatment[]): styles is re
     return Array.isArray(styles);
 }
 
-// The properties of each rule of a component, after the rules that its anatomy adds, and its target with the context and the interactivity of
-// the anatomy.
+// The properties of each rule, after the disabled, cursor, and focus rules, with the target resolved through the CSS selectors.
 function effectiveRules(
     styleRules: StyleRules,
-    options: Pick<StyleRulesOptions, "treatments" | "anatomy" | "anatomyTreatments">
+    options: Pick<StyleRulesOptions, "treatments" | "structure" | "selectors" | "anatomyTreatments">
 ): { properties: Map<string, StyleValues>; params: SelectorParameters }[] {
-    const { treatments, anatomy, anatomyTreatments = {} } = options;
-    const rules = anatomy ? [...anatomyRules(anatomy, anatomyTreatments, treatments), ...styleRules] : styleRules;
-
-    return rules.map(rule => {
-        const target: StyleRuleTarget = { ...rule.target };
-        if (anatomy?.context && target.context === undefined) {
-            target.context = anatomy.context;
-            if (anatomy.context === target.part) {
-                target.part = undefined;
-            }
-        }
-        const interactivity = { ...anatomy?.interactivity, ...(target.ignoreInteractivity ? Interactivity.always : {}) };
-        return { properties: treatmentProperties(treatmentOf(rule, treatments)), params: { ...interactivity, ...target } };
-    });
+    const { treatments, structure, selectors, anatomyTreatments = {} } = options;
+    const leading = selectors ? stateRules(structure, selectors, anatomyTreatments, treatments) : [];
+    const authored = styleRules.map(rule => ({
+        properties: treatmentProperties(treatmentOf(rule, treatments)),
+        params: resolveTarget(rule.target, selectors),
+    }));
+    return [...leading, ...authored];
 }
 
 /**
- * Renders the style rules of a component as rules of CSS, after the rules that its anatomy adds.
+ * Renders the style rules of a component as rules of CSS, after the disabled, cursor, and focus rules.
  *
  * @remarks
- * The anatomy adds the treatment of the disabled state where the component can be disabled, a pointer cursor (or the cursor it says) where it is
- * interactive, and the focus reset and the focus indicator where it has focus, in that order and before the style rules. A rule without a
- * context has the context of the anatomy, and a part that is the context is the context itself.
+ * Those rules add the disabled treatment where the component can be disabled, a pointer cursor (or the cursor the selectors name) where it is
+ * interactive, and the focus reset and the focus indicator where it has focus, in that order and before the style rules. A part id and a
+ * condition id are resolved through the CSS selectors. A part whose selector is the context selector is the context itself.
  *
  * @param styleRules - The style rules of the component
- * @param options - The tokens, the treatments the rules refer to, the anatomy, and the treatments the anatomy applies
+ * @param options - The tokens, the treatments the rules refer to, the structure, the CSS selectors, and the treatments the states apply
  * @returns The rules of CSS
  *
  * @public
@@ -177,14 +302,14 @@ export function renderStyleRules(styleRules: StyleRules, options: StyleRulesOpti
  * Gets the values on a fill of the style rules of a component, each with its fill, for the CSS of the tokens, see {@link onFillCSS}.
  *
  * @param styleRules - The style rules of the component
- * @param options - The treatments the rules refer to, the anatomy, and the treatments the anatomy applies
+ * @param options - The treatments the rules refer to, the structure, the CSS selectors, and the treatments the states apply
  * @returns The values on a fill
  *
  * @public
  */
 export function styleRulesOnFills(
     styleRules: StyleRules,
-    options: Pick<StyleRulesOptions, "treatments" | "anatomy" | "anatomyTreatments">
+    options: Pick<StyleRulesOptions, "treatments" | "structure" | "selectors" | "anatomyTreatments">
 ): OnFillWithFill[] {
     return effectiveRules(styleRules, options).flatMap(({ properties }) => onFillsOf(properties));
 }

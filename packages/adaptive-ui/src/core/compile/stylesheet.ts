@@ -1,12 +1,14 @@
-import type { ComponentAnatomy, ComponentConditions, ComponentParts } from "../styles/anatomy.js";
+import type { Structure } from "../documentation/structure.js";
+import type { CssSelectors } from "../styles/css/selectors.js";
 import type { StyleRules } from "../styles/rule.js";
 
 /**
- * The style rules of a component and its anatomy, ready to render to CSS.
+ * The style rules of a component, its structure, and the CSS selectors, ready to render to CSS.
  *
  * @public
  */
-export interface CompileStyleSheet<T extends ComponentConditions = ComponentConditions, K extends ComponentParts = ComponentParts> {
+export interface CompileStyleSheet {
     readonly rules: StyleRules;
-    readonly anatomy: ComponentAnatomy<T, K>;
+    readonly structure: Structure;
+    readonly selectors: CssSelectors;
 }

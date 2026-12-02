@@ -1,51 +1,71 @@
+import type { Contract, ContractConditionProperties } from "../documentation/contract.js";
+import type { Structure, StructurePartId } from "../documentation/structure.js";
+import type { InteractiveState } from "../interactive.js";
 import type { StyleProperties } from "./properties.js";
 import type { Treatment } from "./treatment.js";
 import type { TreatmentRef } from "./treatment-token.js";
 
 /**
- * Where a rule applies in a component: the context element, a part, and the conditions of each.
+ * A condition match: `true` or `false` for a boolean condition, or a value id for an enumerated one.
+ *
+ * `false` is the negation of the condition. An output decides how to write that.
  *
  * @public
  */
-export interface StyleRuleTarget {
+export type ConditionMatch<TContract extends Contract = Contract> = {
+    readonly [TProperty in ContractConditionProperties<TContract> as TProperty["id"]]?: TProperty extends {
+        readonly kind: "enum";
+        readonly enumValues: readonly (infer TValue extends { readonly id: string })[];
+    }
+        ? TValue["id"]
+        : boolean;
+};
+
+/**
+ * Where a rule applies: a part, the conditions, and the interactive state. No output syntax.
+ *
+ * @public
+ */
+export interface StyleRuleTarget<TPart extends string = string, TContract extends Contract = Contract> {
     /**
-     * The selector for the context element. Implementation defaults to `:host` if not provided.
+     * The part id the rule applies to. The context when omitted. `*` applies to every part, which an output writes in its own way.
      */
-    context?: string;
+    readonly part?: TPart | "*";
 
     /**
-     * The condition to match on the context element.
+     * Contract conditions matched on the context.
      */
-    contextCondition?: string;
+    readonly conditions?: ConditionMatch<TContract>;
 
     /**
-     * Normally the state applies to the context element, or if specified, the part. This option forces the state to the
-     * apply to the context element, useful for styling the context element state in only a portion of the child elements.
+     * Contract conditions matched on the part.
      */
-    stateOnContext?: boolean;
+    readonly partConditions?: ConditionMatch<TContract>;
 
     /**
-     * The component part name to apply the rule to.
+     * Match only when the component is interactive (`true`) or when it is not (`false`).
      */
-    part?: string;
+    readonly interactive?: boolean;
 
     /**
-     * The condition to match on the part element.
+     * An interactive state matched on the part, while the treatment's own state may be the context's (see {@link StyleRuleTarget.stateOnContext}).
      */
-    partCondition?: string;
+    readonly partState?: InteractiveState;
 
     /**
-     * Informs the style generator to ignore the interactivity configuration of the component.
+     * Match the treatment's state on the context, and apply the declarations to the part.
+     */
+    readonly stateOnContext?: boolean;
+
+    /**
+     * Do not combine this rule with the component's interactive gating.
      *
      * @remarks
-     * The `StyleRuleTarget` and `InteractivityDefinition` together make up the evaluation parameters for
-     * generating the styles. In some edge case scenarios the default behavior of considering both of these
-     * together is not desireable (ex: Menu items which should show focus when disabled). This is an
-     * exploration into a way to describe this, but perhaps there's a more extensible pattern.
+     * For a part that shows focus when the component is disabled, such as a menu item.
      *
      * @beta
      */
-    ignoreInteractivity?: boolean;
+    readonly ignoreInteractivity?: boolean;
 }
 
 /**
@@ -54,11 +74,11 @@ export interface StyleRuleTarget {
  *
  * @public
  */
-export interface StyleRule {
+export interface StyleRule<TPart extends string = string, TContract extends Contract = Contract> {
     /**
-     * The target of the rule. The context element if it isn't given.
+     * The target of the rule. The context when it isn't given.
      */
-    readonly target?: StyleRuleTarget;
+    readonly target?: StyleRuleTarget<TPart, TContract>;
 
     /**
      * The treatments of the rule, applied in order: refs to treatment tokens of the library, which the renderer reads, or treatments
@@ -82,4 +102,35 @@ export interface StyleRule {
  *
  * @public
  */
-export type StyleRules = readonly StyleRule[];
+export type StyleRules<TPart extends string = string, TContract extends Contract = Contract> = readonly StyleRule<TPart, TContract>[];
+
+/**
+ * Style rules for one documentation record. A part id is a part of its structure, and a condition is a condition of its contract.
+ * Any other id is an error.
+ *
+ * @public
+ */
+export type StyleRulesFor<TDoc extends { readonly structure: Structure; readonly contract: Contract }> = StyleRules<
+    StructurePartId<TDoc["structure"]>,
+    TDoc["contract"]
+>;
+
+/**
+ * Style rules whose part and condition ids are those of a structure and a contract.
+ *
+ * @param structure - The structure, for its part ids
+ * @param contract - The contract, for its condition ids
+ * @param rules - The rules
+ * @returns The rules
+ *
+ * @public
+ */
+export function defineStyleRules<TStructure extends Structure, TContract extends Contract>(
+    structure: TStructure,
+    contract: TContract,
+    rules: StyleRules<StructurePartId<TStructure>, TContract>,
+): StyleRules<StructurePartId<TStructure>, TContract> {
+    void structure;
+    void contract;
+    return rules;
+}

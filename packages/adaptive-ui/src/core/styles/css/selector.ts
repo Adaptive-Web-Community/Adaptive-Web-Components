@@ -1,13 +1,42 @@
 import { InteractiveSet, InteractiveState } from "../../interactive.js";
-import type { InteractivityDefinition } from "../anatomy.js";
-import type { StyleRuleTarget } from "../rule.js";
+import type { InteractivityDefinition } from "./selectors.js";
 
 /**
- * What the selectors of a rule are made from: the target of the rule, and the interactivity of the component.
+ * What a CSS selector is made from: the resolved target, and the interactivity selectors.
  *
  * @public
  */
-export type SelectorParameters = StyleRuleTarget & InteractivityDefinition;
+export interface SelectorParameters extends InteractivityDefinition {
+    /**
+     * The context selector. `:host` when omitted.
+     */
+    readonly context?: string;
+
+    /**
+     * Selectors matched on the context, already resolved.
+     */
+    readonly contextCondition?: string;
+
+    /**
+     * Match the state on the context while the declarations apply to the part.
+     */
+    readonly stateOnContext?: boolean;
+
+    /**
+     * The part selector, `*` for every descendant, or a pseudo-element selector.
+     */
+    readonly part?: string;
+
+    /**
+     * Selectors matched on the part, already resolved.
+     */
+    readonly partCondition?: string;
+
+    /**
+     * The interactive selector was not combined into this target.
+     */
+    readonly ignoreInteractivity?: boolean;
+}
 
 const HOST_CONTEXT = ":host";
 

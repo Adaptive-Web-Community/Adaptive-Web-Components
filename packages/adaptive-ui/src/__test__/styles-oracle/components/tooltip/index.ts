@@ -1,5 +1,6 @@
 import { refs } from "design-token-library";
-import { ComponentAnatomy, Interactivity, StyleRules } from "../../../../core/styles/index.js";
+import { ContractPropertyKind, defineDocumentation } from "../../../../core/documentation/index.js";
+import { CssSelectorsFor, Interactivity, StyleRulesFor } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const tokens = refs<ReferenceLibraryTokens>();
@@ -7,21 +8,32 @@ const { color } = tokens;
 
 // Adapted from the Adaptive Web Components `tooltip`.
 
-export const TooltipConditions = {
-    show: "[show='true']",
-    visible: "[visible]",
-};
+const tooltipDocumentation = defineDocumentation({
+    id: "tooltip",
+    structure: {
+        parts: {},
+    },
+    contract: {
+        properties: [
+            { id: "show", kind: ContractPropertyKind.boolean },
+            { id: "visible", kind: ContractPropertyKind.boolean },
+        ],
+        slots: [],
+    },
+});
 
-export const TooltipParts = {
-};
+export const tooltipStructure = tooltipDocumentation.structure;
 
-export const TooltipAnatomy: ComponentAnatomy<typeof TooltipConditions, typeof TooltipParts> = {
+export const TooltipSelectors = {
     interactivity: Interactivity.never,
-    conditions: TooltipConditions,
-    parts: TooltipParts,
-};
+    conditionSelectors: {
+        show: "[show='true']",
+        visible: "[visible]",
+    },
+    partSelectors: {},
+} satisfies CssSelectorsFor<typeof tooltipDocumentation>;
 
-export const tooltipStyleRules: StyleRules = [
+export const tooltipStyleRules: StyleRulesFor<typeof tooltipDocumentation> = [
     {
         treatments: [
             tokens.shape.treatments.control,

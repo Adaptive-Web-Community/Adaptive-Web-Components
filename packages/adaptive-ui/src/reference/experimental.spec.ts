@@ -3,7 +3,7 @@ import { hex, toCSS } from "design-token-library";
 import { formatPaint } from "../core/color/paint.js";
 import { hueShiftGradient } from "../core/color/recipes/hue-shift-gradient.js";
 import { twoPaletteGradient } from "../core/color/recipes/two-palette-gradient.js";
-import { Interactivity } from "../core/styles/anatomy.js";
+import { Interactivity } from "../core/styles/css/selectors.js";
 import { formatRules, libraryTokenProperties, renderRules } from "../core/styles/css/rules.js";
 import { Treatment, treatmentProperties } from "../core/styles/treatment.js";
 import { adaptiveConverters } from "../core/token-css.js";

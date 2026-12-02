@@ -97,21 +97,6 @@
 .stress-selectors {
   opacity: 1;
 }
-.other-context.other-condition {
-  background: var(--color-neutral-fill-subtle);
-}
-.other-context.other-condition:not(.locked).is-focused {
-  background: var(--color-neutral-fill-subtle-focus);
-}
-.other-context.other-condition:not(.locked).is-hovered {
-  background: var(--color-neutral-fill-subtle-hover);
-}
-.other-context.other-condition:not(.locked).is-active {
-  background: var(--color-neutral-fill-subtle-active);
-}
-.other-context.other-condition.locked {
-  background: var(--color-neutral-fill-subtle-disabled);
-}
 .stress-selectors .content {
   background: var(--color-neutral-fill-subtle);
 }

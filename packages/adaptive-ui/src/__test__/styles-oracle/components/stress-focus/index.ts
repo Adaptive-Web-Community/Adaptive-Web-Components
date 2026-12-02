@@ -1,34 +1,44 @@
 import { refs } from "design-token-library";
-import { ComponentAnatomy, Focus, Interactivity, StyleRules } from "../../../../core/styles/index.js";
+import { defineDocumentation } from "../../../../core/documentation/index.js";
+import { CssSelectorsFor, Focus, Interactivity, StyleRulesFor } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const { color } = refs<ReferenceLibraryTokens>();
 
 // Stress test for a focus indicator on a child, a focus reset target, and an explicit cursor.
 
-export const StressFocusParts = {
-    // The focus helpers use the part name as the selector, so these are element names.
-    indicator: "indicator",
-    handle: ".handle",
-};
+const stressFocusDocumentation = defineDocumentation({
+    id: "stressFocus",
+    structure: {
+        parts: {
+            indicator: {},
+            handle: {},
+        },
+    },
+    contract: { properties: [], slots: [] },
+});
 
-export const StressFocusAnatomy: ComponentAnatomy<Record<string, never>, typeof StressFocusParts> = {
-    name: "StressFocus",
-    context: ".stress-focus",
+export const stressFocusStructure = stressFocusDocumentation.structure;
+
+export const StressFocusSelectors = {
+    contextSelector: ".stress-focus",
     interactivity: Interactivity.disabledClass,
-    conditions: {},
-    parts: StressFocusParts,
+    conditionSelectors: {},
+    partSelectors: {
+        indicator: "indicator",
+        handle: ".handle",
+    },
     focus: Focus.contextChildFocused("indicator"),
     cursor: {
-        part: StressFocusParts.handle,
+        part: "handle",
         cursorType: "grab",
     },
-};
+} satisfies CssSelectorsFor<typeof stressFocusDocumentation>;
 
-export const stressFocusStyleRules: StyleRules = [
+export const stressFocusStyleRules: StyleRulesFor<typeof stressFocusDocumentation> = [
     {
         target: {
-            part: StressFocusAnatomy.parts.indicator,
+            part: "indicator",
             stateOnContext: true,
         },
         properties: { backgroundFill: color.neutral.fill.subtle },

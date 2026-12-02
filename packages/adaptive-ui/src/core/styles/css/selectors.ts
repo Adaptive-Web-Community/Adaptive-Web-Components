@@ -1,0 +1,317 @@
+import type { Contract, ContractConditionProperties } from "../../documentation/contract.js";
+import type { IdentitySection } from "../../documentation/identity.js";
+import type { Structure, StructurePartId } from "../../documentation/structure.js";
+import { InteractiveState } from "../../interactive.js";
+
+/**
+ * A documentation record with the structure and contract a CSS selector map is typed from.
+ *
+ * @public
+ */
+export type CssSelectorsDocumentation = IdentitySection & {
+    readonly structure: Structure;
+    readonly contract: Contract;
+};
+
+/**
+ * The selector of one condition: one selector, or for an enumerated condition one for each value id.
+ *
+ * @public
+ */
+export type CssConditionSelectorFor<TProperty> = TProperty extends {
+    readonly kind: "enum";
+    readonly enumValues: readonly (infer TValue extends { readonly id: string })[];
+}
+    ? { readonly [K in TValue["id"]]: string }
+    : string;
+
+/**
+ * CSS selectors for the conditions of a contract, one entry per condition (see {@link ContractProperty.condition}).
+ *
+ * @public
+ */
+export type CssConditionSelectorsFor<TContract extends Contract> = {
+    readonly [TProperty in ContractConditionProperties<TContract> as TProperty["id"]]: CssConditionSelectorFor<TProperty>;
+};
+
+/**
+ * CSS selectors for the parts of a structure, one selector per part id.
+ *
+ * @public
+ */
+export type CssPartSelectorsFor<TStructure extends Structure> = {
+    readonly [K in StructurePartId<TStructure>]: string;
+};
+
+/**
+ * A condition selector: one selector, or a selector for each value of an enumerated condition.
+ *
+ * @public
+ */
+export type CssConditionSelector = string | Record<string, string>;
+
+/**
+ * Condition id to CSS selector map.
+ *
+ * @public
+ */
+export type CssConditionSelectors = Record<string, CssConditionSelector>;
+
+/**
+ * Part id to CSS selector map.
+ *
+ * @public
+ */
+export type CssPartSelectors = Record<string, string>;
+
+/**
+ * CSS selectors for the interactive states of a component.
+ *
+ * @public
+ */
+export type InteractivityDefinition = {
+    /**
+     * The selector of a state, when it isn't the default (`:hover`, `:active`, `:focus-visible`). The rest and the disabled state have no default.
+     */
+    [key in InteractiveState]?: string;
+} & {
+    /**
+     * The selector of the component when it is interactive, such as `:not([disabled])`.
+     *
+     * @remarks
+     * Combined with the hover, active, and focus selectors so those styles apply only when the component is interactive.
+     */
+    interactive?: string;
+};
+
+/**
+ * Common {@link InteractivityDefinition} patterns.
+ *
+ * @public
+ */
+export const Interactivity = {
+    /**
+     * Interactive or disabled from the `disabled` attribute, as a form control is.
+     */
+    disabledAttribute: {
+        interactive: ":not([disabled])",
+        disabled: "[disabled]",
+    } as InteractivityDefinition,
+
+    /**
+     * Interactive or disabled from a `disabled` class.
+     */
+    disabledClass: {
+        interactive: ":not(.disabled)",
+        disabled: ".disabled",
+    } as InteractivityDefinition,
+
+    /**
+     * Interactive when it has an `href`, and never disabled, as an `<a>` is plain text without one.
+     */
+    hrefAttribute: {
+        interactive: "[href]",
+    } as InteractivityDefinition,
+
+    /**
+     * Always interactive, and never disabled, as a card or a list item that cannot be disabled.
+     */
+    always: {
+        interactive: "",
+    } as InteractivityDefinition,
+
+    /**
+     * Never interactive and never disabled: a static element, such as body text or a heading.
+     *
+     * @remarks
+     * An explicit value for the default.
+     */
+    never: {
+    } as InteractivityDefinition,
+} as const;
+
+/**
+ * Where CSS draws the focus indicator, and where it resets the platform's own indicator. Parts are part ids.
+ *
+ * @public
+ */
+export interface CssFocusTarget<TPart extends string = string> {
+    /**
+     * The part id the indicator or the reset applies to. The context when omitted.
+     */
+    readonly part?: TPart;
+
+    /**
+     * Match the state on the context while the declarations apply to the part.
+     */
+    readonly stateOnContext?: boolean;
+
+    /**
+     * Do not combine this target with the interactive selector.
+     */
+    readonly ignoreInteractivity?: boolean;
+
+    /**
+     * The focus selector when it isn't `:focus-visible`, such as `:focus-within`.
+     */
+    readonly focus?: string;
+}
+
+/**
+ * The focus indicator and the reset of the platform's own indicator.
+ *
+ * @public
+ */
+export interface FocusDefinition<TParts extends CssPartSelectors = CssPartSelectors> {
+    /**
+     * Where the focus indicator is drawn.
+     */
+    readonly focusTarget: CssFocusTarget<keyof TParts & string>;
+
+    /**
+     * Where the platform's own indicator is reset, such as a native control.
+     */
+    readonly resetTarget?: CssFocusTarget<keyof TParts & string>;
+}
+
+/**
+ * Common {@link FocusDefinition} patterns. The parts are part ids.
+ *
+ * @public
+ */
+export const Focus = {
+    /**
+     * The context accepts focus and shows the indicator.
+     */
+    contextFocused: () => {
+        return {
+            focusTarget: {
+                ignoreInteractivity: true,
+            },
+        } as FocusDefinition<any>;
+    },
+
+    /**
+     * The context accepts focus, and a part shows the indicator.
+     *
+     * @param indicatorPart - The part id of the indicator.
+     */
+    contextChildFocused: <TParts extends Record<string, unknown>>(indicatorPart: keyof TParts & string) => {
+        return {
+            focusTarget: {
+                stateOnContext: true,
+                part: indicatorPart,
+                ignoreInteractivity: true,
+            },
+            resetTarget: {
+                ignoreInteractivity: true,
+            },
+        } as FocusDefinition;
+    },
+
+    /**
+     * A part accepts focus and shows the indicator.
+     *
+     * @param part - The part id.
+     */
+    partFocused: <TParts extends Record<string, unknown>>(part: keyof TParts & string) => {
+        return {
+            focusTarget: {
+                part,
+                ignoreInteractivity: true,
+            },
+        } as FocusDefinition;
+    },
+
+    /**
+     * A part accepts focus, and an ancestor part shows the indicator.
+     *
+     * @param indicatorPart - The part id of the indicator.
+     * @param focusablePart - The part id that accepts focus.
+     */
+    partWithin: <TParts extends Record<string, unknown>>(indicatorPart: keyof TParts & string, focusablePart: keyof TParts & string) => {
+        return {
+            focusTarget: {
+                part: indicatorPart,
+                focus: ":focus-within",
+                ignoreInteractivity: true,
+            },
+            resetTarget: {
+                part: focusablePart,
+                ignoreInteractivity: true,
+            },
+        } as FocusDefinition;
+    },
+} as const;
+
+/**
+ * The CSS cursor of an interactive component, on a part id.
+ *
+ * @public
+ */
+export interface CssCursor<TParts extends CssPartSelectors = CssPartSelectors> {
+    /**
+     * The part id that shows the cursor. The focus target's part when omitted.
+     */
+    readonly part?: keyof TParts & string;
+
+    /**
+     * The CSS cursor keyword, such as `pointer` or `text`. `pointer` when omitted.
+     */
+    readonly cursorType?: string;
+}
+
+/**
+ * Maps structure part ids and contract condition ids to CSS selectors, and says how CSS matches interactive, focus, and cursor.
+ *
+ * @remarks
+ * This is the CSS output's map. Another output, such as one that merges a style onto each part, does not have one.
+ * The parts of `focus` and `cursor` are part ids. The renderer resolves them through `partSelectors`.
+ *
+ * @public
+ */
+export interface CssSelectors<
+    TConditions extends CssConditionSelectors = CssConditionSelectors,
+    TParts extends CssPartSelectors = CssPartSelectors,
+> {
+    /**
+     * Selector of the context element, the root of the structure. The renderer's default when omitted.
+     */
+    readonly contextSelector?: string;
+
+    /**
+     * Condition id to CSS selector (see {@link CssConditionSelectors}).
+     */
+    readonly conditionSelectors: TConditions;
+
+    /**
+     * Part id to CSS selector (see {@link CssPartSelectors}).
+     */
+    readonly partSelectors: TParts;
+
+    /**
+     * Selectors for interactive, hover, active, focus, and disabled.
+     */
+    readonly interactivity?: InteractivityDefinition;
+
+    /**
+     * Focus indicator and reset targets. Parts are part ids, as the presets of {@link Focus} write them.
+     */
+    readonly focus?: FocusDefinition<TParts>;
+
+    /**
+     * The cursor, or `false` to draw none.
+     */
+    readonly cursor?: CssCursor<TParts> | false;
+}
+
+/**
+ * {@link CssSelectors} for one documentation record. `partSelectors` has one entry per part id of the structure, and `conditionSelectors` one
+ * entry per condition of the contract. An extra key, or a missing one, is an error, and an enumerated condition has one selector per value id.
+ *
+ * @public
+ */
+export type CssSelectorsFor<TDoc extends CssSelectorsDocumentation> = CssSelectors<
+    CssConditionSelectorsFor<TDoc["contract"]>,
+    CssPartSelectorsFor<TDoc["structure"]>
+>;

@@ -173,7 +173,10 @@ export function generateTypeScriptContractSource(
     if (allParts.length > 0) {
         lines.push(
             "/**",
-            ` * Part names of ${subject} for templates (\`part\` and class). Keys are structure ids; values are kebab-case DOM names. Style rules target the keys via anatomy—not these strings.`,
+            ` * Part names of **${subject}**.`,
+            " *",
+            " * @remarks",
+            " * Keys are structure ids; values are kebab-case.",
             " *",
             " * @public",
             " */",
@@ -193,7 +196,16 @@ export function generateTypeScriptContractSource(
 
     const { slots } = resolveContract(contract);
     if (slots.length > 0) {
-        lines.push("/**", ` * Slot names of ${subject}.`, " *", " * @public", " */");
+        lines.push(
+            "/**",
+            ` * Slot names of **${subject}**.`,
+            " *",
+            " * @remarks",
+            " * Keys are structure ids; values are kebab-case.",
+            " *",
+            " * @public",
+            " */",
+        );
         lines.push(`export const ${prefix}Slots = {`);
         for (let i = 0; i < slots.length; i++) {
             const slot = slots[i];

@@ -84,30 +84,23 @@ export function asOverlay(intendedColor: Color_2, reference: Color_2): OverlayCo
 // @internal
 export function atName<T>(tree: any, name: string): T;
 
-// @public
-export type BindingConditionSelector = Condition;
+// @public @deprecated (undocumented)
+export type BindingConditionSelector = CssConditionSelector;
 
-// @public
-export type BindingConditionSelectors = ComponentConditions;
+// @public @deprecated (undocumented)
+export type BindingConditionSelectors = CssConditionSelectors;
 
-// @public
-export type BindingConditionSelectorsFor<TContract extends Contract> = {
-    readonly [TProperty in ContractConditionProperties<TContract> as TProperty["id"]]: ConditionSelectorFor<TProperty>;
-};
+// @public @deprecated (undocumented)
+export type BindingConditionSelectorsFor<TContract extends Contract> = CssConditionSelectorsFor<TContract>;
 
-// @public
-export interface BindingCursor<TParts extends BindingPartSelectors = BindingPartSelectors> {
-    readonly cursorType?: string;
-    readonly part?: keyof TParts & string;
-}
+// @public @deprecated (undocumented)
+export type BindingCursor<TParts extends CssPartSelectors = CssPartSelectors> = CssCursor<TParts>;
 
-// @public
-export type BindingPartSelectors = ComponentParts;
+// @public @deprecated (undocumented)
+export type BindingPartSelectors = CssPartSelectors;
 
-// @public
-export type BindingPartSelectorsFor<TStructure extends Structure> = {
-    readonly [K in StructurePartId<TStructure>]: string;
-};
+// @public @deprecated (undocumented)
+export type BindingPartSelectorsFor<TStructure extends Structure> = CssPartSelectorsFor<TStructure>;
 
 // @public
 export const black: Color_2;
@@ -218,32 +211,34 @@ export interface CompileContext {
 export function compileStyleRulesToCss(sheet: CompileStyleSheet, context: CompileContext): string;
 
 // @public
-export interface CompileStyleSheet<T extends ComponentConditions = ComponentConditions, K extends ComponentParts = ComponentParts> {
-    // (undocumented)
-    readonly anatomy: ComponentAnatomy<T, K>;
+export interface CompileStyleSheet {
     // (undocumented)
     readonly rules: StyleRules;
+    // (undocumented)
+    readonly selectors: CssSelectors;
+    // (undocumented)
+    readonly structure: Structure;
 }
 
 // @public
 export type CompileWarn = (message: string) => void;
 
-// @public
+// @public @deprecated
 export interface ComponentAnatomy<TConditions extends ComponentConditions, TParts extends ComponentParts> {
     conditions: TConditions;
     context?: string;
-    cursor?: CursorDefinition | false;
+    cursor?: CssCursor<TParts> | false;
     focus?: FocusDefinition<TParts>;
     interactivity?: InteractivityDefinition;
     name?: string;
     parts: TParts;
 }
 
-// @public
-export type ComponentConditions = Record<string, Condition>;
+// @public @deprecated
+export type ComponentConditions = CssConditionSelectors;
 
-// @public
-export type ComponentParts = Record<string, string>;
+// @public @deprecated
+export type ComponentParts = CssPartSelectors;
 
 // @public
 export type Condition = BooleanCondition | StringCondition;
@@ -255,14 +250,14 @@ export function conditionalColorSet(set: InteractiveColorSet, condition: boolean
 export const conditionalSwatchSet: typeof conditionalColorSet;
 
 // @public
-export type ConditionSelectorFor<TProperty> = TProperty extends {
-    readonly kind: "enum";
-    readonly enumValues: readonly (infer TValue extends {
-        readonly id: string;
-    })[];
-} ? {
-    readonly [K in TValue["id"]]: string;
-} : string;
+export type ConditionMatch<TContract extends Contract = Contract> = {
+    readonly [TProperty in ContractConditionProperties<TContract> as TProperty["id"]]?: TProperty extends {
+        readonly kind: "enum";
+        readonly enumValues: readonly (infer TValue extends {
+            readonly id: string;
+        })[];
+    } ? TValue["id"] : boolean;
+};
 
 // @public
 export interface ConfiguredExpression {
@@ -344,9 +339,6 @@ export interface ContractProperty {
 }
 
 // @public
-export type ContractPropertyId<TContract extends Contract> = ContractProperties<TContract>["id"];
-
-// @public
 export const ContractPropertyKind: {
     readonly boolean: "boolean";
     readonly string: "string";
@@ -402,6 +394,49 @@ export function createPalette(source: Color_2, swatches: ReadonlyArray<Color_2>)
 export function createPaletteOkhsl(source: Color_2 | string, options?: Partial<PaletteOkhslOptions>): Palette;
 
 // @public
+export type CssConditionSelector = string | Record<string, string>;
+
+// @public
+export type CssConditionSelectorFor<TProperty> = TProperty extends {
+    readonly kind: "enum";
+    readonly enumValues: readonly (infer TValue extends {
+        readonly id: string;
+    })[];
+} ? {
+    readonly [K in TValue["id"]]: string;
+} : string;
+
+// @public
+export type CssConditionSelectors = Record<string, CssConditionSelector>;
+
+// @public
+export type CssConditionSelectorsFor<TContract extends Contract> = {
+    readonly [TProperty in ContractConditionProperties<TContract> as TProperty["id"]]: CssConditionSelectorFor<TProperty>;
+};
+
+// @public
+export interface CssCursor<TParts extends CssPartSelectors = CssPartSelectors> {
+    readonly cursorType?: string;
+    readonly part?: keyof TParts & string;
+}
+
+// @public
+export interface CssFocusTarget<TPart extends string = string> {
+    readonly focus?: string;
+    readonly ignoreInteractivity?: boolean;
+    readonly part?: TPart;
+    readonly stateOnContext?: boolean;
+}
+
+// @public
+export type CssPartSelectors = Record<string, string>;
+
+// @public
+export type CssPartSelectorsFor<TStructure extends Structure> = {
+    readonly [K in StructurePartId<TStructure>]: string;
+};
+
+// @public
 export interface CssRule {
     // (undocumented)
     readonly declarations: Readonly<Record<string, string>>;
@@ -410,13 +445,29 @@ export interface CssRule {
 }
 
 // @public
-export interface CursorDefinition {
-    cursorType?: string;
-    part?: string;
+export interface CssSelectors<TConditions extends CssConditionSelectors = CssConditionSelectors, TParts extends CssPartSelectors = CssPartSelectors> {
+    readonly conditionSelectors: TConditions;
+    readonly contextSelector?: string;
+    readonly cursor?: CssCursor<TParts> | false;
+    readonly focus?: FocusDefinition<TParts>;
+    readonly interactivity?: InteractivityDefinition;
+    readonly partSelectors: TParts;
 }
 
 // @public
+export type CssSelectorsDocumentation = IdentitySection & {
+    readonly structure: Structure;
+    readonly contract: Contract;
+};
+
+// @public
+export type CssSelectorsFor<TDoc extends CssSelectorsDocumentation> = CssSelectors<CssConditionSelectorsFor<TDoc["contract"]>, CssPartSelectorsFor<TDoc["structure"]>>;
+
+// @public
 export function defineDocumentation<const T extends Documentation>(documentation: T): T;
+
+// @public
+export function defineStyleRules<TStructure extends Structure, TContract extends Contract>(structure: TStructure, contract: TContract, rules: StyleRules<StructurePartId<TStructure>, TContract>): StyleRules<StructurePartId<TStructure>, TContract>;
 
 // @public
 export function deltaColor(palette: Palette, reference: Paint, delta: number, direction?: PaletteDirection): Color_2;
@@ -473,7 +524,7 @@ export interface DensityUnits {
     verticalPadding: number;
 }
 
-// @beta
+// @beta @deprecated
 export function deserializeOnFill(value: SerializableOnFill & {
     readonly fill: string;
 }): OnFillWithFill;
@@ -536,17 +587,8 @@ export type DocStatus = (typeof DocStatus)[keyof typeof DocStatus];
 // @public
 export type Documentation = IdentitySection & GovernanceSection & DisambiguationSection & StructureSection & ContractSection & AccessibilitySection & CapabilitiesSection & UsageSection & KnownIssuesSection & ChangelogSection;
 
-// @public
-export type DocumentationForAnatomy = DocumentationForBinding;
-
-// @public
-export type DocumentationForBinding = IdentitySection & {
-    readonly structure: Structure;
-    readonly contract: Contract;
-};
-
-// @public
-export function documentationToComponentAnatomy<TConditions extends BindingConditionSelectors, TParts extends BindingPartSelectors>(documentation: DocumentationForAnatomy, binding: PlatformBinding<TConditions, TParts>, options?: StructureToComponentAnatomyOptions): ComponentAnatomy<TConditions, TParts>;
+// @public @deprecated (undocumented)
+export type DocumentationForBinding = CssSelectorsDocumentation;
 
 // @public
 export type DtcgGradient = DesignToken.Values.Readonly.Gradient;
@@ -574,15 +616,15 @@ export const extensionKey = "adaptive-ui";
 // @public
 export const Focus: {
     readonly contextFocused: () => FocusDefinition<any>;
-    readonly contextChildFocused: <TParts>(indicatorPart: keyof TParts & string) => FocusDefinition<TParts>;
-    readonly partFocused: <TParts>(part: keyof TParts & string) => FocusDefinition<TParts>;
-    readonly partWithin: <TParts>(indicatorPart: keyof TParts & string, focusablePart: keyof TParts & string) => FocusDefinition<TParts>;
+    readonly contextChildFocused: <TParts extends Record<string, unknown>>(indicatorPart: keyof TParts & string) => FocusDefinition;
+    readonly partFocused: <TParts extends Record<string, unknown>>(part: keyof TParts & string) => FocusDefinition;
+    readonly partWithin: <TParts extends Record<string, unknown>>(indicatorPart: keyof TParts & string, focusablePart: keyof TParts & string) => FocusDefinition;
 };
 
 // @public
-export interface FocusDefinition<TParts> {
-    focusTarget: StyleRuleTarget;
-    resetTarget?: StyleRuleTarget;
+export interface FocusDefinition<TParts extends CssPartSelectors = CssPartSelectors> {
+    readonly focusTarget: CssFocusTarget<keyof TParts & string>;
+    readonly resetTarget?: CssFocusTarget<keyof TParts & string>;
 }
 
 // @public
@@ -828,7 +870,7 @@ export function isTreatmentRef(library: Library.Library<any>, ref: Library.Ref<u
 
 // Warning: (ae-incompatible-release-tags) The symbol "jsonToStyleSheet" is marked as @public, but its signature references "SerializableAnatomy" which is marked as @beta
 //
-// @public
+// @public @deprecated
 export function jsonToStyleSheet(obj: SerializableAnatomy, context: CompileContext, warn?: CompileWarn): CompileStyleSheet;
 
 // Warning: (ae-internal-missing-underscore) The name "kebabName" should be prefixed with an underscore because the declaration is marked as @internal
@@ -841,7 +883,7 @@ export const KnownDocChangeKind: {
     readonly guidance: "guidance";
     readonly structure: "structure";
     readonly behavior: "behavior";
-    readonly binding: "binding";
+    readonly selectors: "selectors";
     readonly deprecation: "deprecation";
     readonly removal: "removal";
     readonly governance: "governance";
@@ -1015,18 +1057,11 @@ export interface PartDefinition {
     readonly parts?: Record<string, PartDefinition>;
 }
 
-// @public
-export interface PlatformBinding<TConditions extends BindingConditionSelectors = BindingConditionSelectors, TParts extends BindingPartSelectors = BindingPartSelectors> {
-    readonly conditionSelectors: TConditions;
-    readonly contextSelector?: string;
-    readonly cursor?: BindingCursor<TParts> | false;
-    readonly focus?: FocusDefinition<TParts>;
-    readonly interactivity?: InteractivityDefinition;
-    readonly partSelectors: TParts;
-}
+// @public @deprecated (undocumented)
+export type PlatformBinding<TConditions extends CssConditionSelectors = CssConditionSelectors, TParts extends CssPartSelectors = CssPartSelectors> = CssSelectors<TConditions, TParts>;
 
-// @public
-export type PlatformBindingFor<TDoc extends DocumentationForBinding> = PlatformBinding<BindingConditionSelectorsFor<TDoc["contract"]>, BindingPartSelectorsFor<TDoc["structure"]>>;
+// @public @deprecated (undocumented)
+export type PlatformBindingFor<TDoc extends CssSelectorsDocumentation> = CssSelectorsFor<TDoc>;
 
 // @public
 export const pow: (...args: ConfiguredOperand[]) => ConfiguredExpression;
@@ -1109,16 +1144,23 @@ export const RuleStance: {
 export type RuleStance = (typeof RuleStance)[keyof typeof RuleStance];
 
 // @public
-export type SelectorParameters = StyleRuleTarget & InteractivityDefinition;
+export interface SelectorParameters extends InteractivityDefinition {
+    readonly context?: string;
+    readonly contextCondition?: string;
+    readonly ignoreInteractivity?: boolean;
+    readonly part?: string;
+    readonly partCondition?: string;
+    readonly stateOnContext?: boolean;
+}
 
-// @beta (undocumented)
+// @beta @deprecated (undocumented)
 export interface SerializableAnatomy {
     // (undocumented)
     conditions: Record<string, SerializableCondition>;
     // (undocumented)
     context: string;
     // (undocumented)
-    cursor?: CursorDefinition | false;
+    cursor?: CssCursor | false;
     // (undocumented)
     focus?: FocusDefinition<any>;
     // (undocumented)
@@ -1131,29 +1173,29 @@ export interface SerializableAnatomy {
     styleRules: SerializableStyleRule[];
 }
 
-// @beta (undocumented)
+// @beta @deprecated (undocumented)
 export interface SerializableAnatomyWithImports extends SerializableAnatomy {
     // (undocumented)
     imports?: string[];
 }
 
-// @beta (undocumented)
+// @beta @deprecated (undocumented)
 export type SerializableBooleanCondition = string;
 
-// @beta (undocumented)
+// @beta @deprecated (undocumented)
 export type SerializableCondition = SerializableBooleanCondition | SerializableStringCondition;
 
-// @beta
+// @beta @deprecated
 export interface SerializableOnFill {
     readonly activeFollowsRest?: boolean;
     readonly fill?: string;
     readonly token: string;
 }
 
-// @beta (undocumented)
+// @beta @deprecated (undocumented)
 export type SerializableStringCondition = Record<string, string>;
 
-// @beta (undocumented)
+// @beta @deprecated (undocumented)
 export interface SerializableStyleRule {
     // (undocumented)
     contextCondition?: Record<string, string | boolean>;
@@ -1168,7 +1210,7 @@ export interface SerializableStyleRule {
     treatments?: string[];
 }
 
-// @beta
+// @beta @deprecated
 export function serializeOnFill(value: OnFillWithFill): SerializableOnFill & {
     readonly fill: string;
 };
@@ -1221,14 +1263,6 @@ export type StructureSection<TStructure extends Structure = Structure> = {
 };
 
 // @public
-export function structureToComponentAnatomy<TConditions extends BindingConditionSelectors, TParts extends BindingPartSelectors>(structure: Structure, binding: PlatformBinding<TConditions, TParts>, name?: string, options?: StructureToComponentAnatomyOptions): ComponentAnatomy<TConditions, TParts>;
-
-// @public
-export interface StructureToComponentAnatomyOptions {
-    readonly validate?: boolean;
-}
-
-// @public
 export type StyleKey = StyleProperty | StylePropertyShorthand | (string & Record<never, never>);
 
 // @public @deprecated (undocumented)
@@ -1238,14 +1272,10 @@ export type StyleModuleEvaluateParameters = SelectorParameters;
 export type StyleModuleTarget = StyleRuleTarget;
 
 // @public
-export interface StyleProfile<TConditions extends BindingConditionSelectors = BindingConditionSelectors, TParts extends BindingPartSelectors = BindingPartSelectors> {
-    readonly binding: PlatformBinding<TConditions, TParts>;
+export interface StyleProfile {
     readonly rules?: StyleRules;
     readonly structure: Structure;
 }
-
-// @public
-export function styleProfileToComponentAnatomy<TConditions extends BindingConditionSelectors, TParts extends BindingPartSelectors>(profile: StyleProfile<TConditions, TParts>, name: string, options?: StructureToComponentAnatomyOptions): ComponentAnatomy<TConditions, TParts>;
 
 // @public
 export type StyleProperties = Partial<Record<StyleKey, StyleValues>>;
@@ -1327,38 +1357,46 @@ export const StylePropertyShorthand: {
 export type StylePropertyShorthand = keyof typeof StylePropertyShorthand;
 
 // @public
-export interface StyleRule {
+export interface StyleRule<TPart extends string = string, TContract extends Contract = Contract> {
     readonly properties?: StyleProperties;
     // @deprecated (undocumented)
     readonly styles?: Treatment | readonly Treatment[];
-    readonly target?: StyleRuleTarget;
+    readonly target?: StyleRuleTarget<TPart, TContract>;
     readonly treatments?: readonly (TreatmentRef | Treatment)[];
 }
 
 // @public
-export type StyleRules = readonly StyleRule[];
+export type StyleRules<TPart extends string = string, TContract extends Contract = Contract> = readonly StyleRule<TPart, TContract>[];
 
 // @public
-export function styleRulesOnFills(styleRules: StyleRules, options: Pick<StyleRulesOptions, "treatments" | "anatomy" | "anatomyTreatments">): OnFillWithFill[];
+export type StyleRulesFor<TDoc extends {
+    readonly structure: Structure;
+    readonly contract: Contract;
+}> = StyleRules<StructurePartId<TDoc["structure"]>, TDoc["contract"]>;
+
+// @public
+export function styleRulesOnFills(styleRules: StyleRules, options: Pick<StyleRulesOptions, "treatments" | "structure" | "selectors" | "anatomyTreatments">): OnFillWithFill[];
 
 // @public
 export interface StyleRulesOptions {
-    readonly anatomy?: ComponentAnatomy<any, any>;
     // @beta
     readonly anatomyTreatments?: AnatomyTreatments;
+    readonly selectors?: CssSelectors;
+    readonly structure?: Structure;
     readonly tokens: TokenPropertiesResolver;
     readonly treatments: TreatmentResolver;
 }
 
 // @public
-export interface StyleRuleTarget {
-    context?: string;
-    contextCondition?: string;
+export interface StyleRuleTarget<TPart extends string = string, TContract extends Contract = Contract> {
+    readonly conditions?: ConditionMatch<TContract>;
     // @beta
-    ignoreInteractivity?: boolean;
-    part?: string;
-    partCondition?: string;
-    stateOnContext?: boolean;
+    readonly ignoreInteractivity?: boolean;
+    readonly interactive?: boolean;
+    readonly part?: TPart | "*";
+    readonly partConditions?: ConditionMatch<TContract>;
+    readonly partState?: InteractiveState;
+    readonly stateOnContext?: boolean;
 }
 
 // @public @deprecated (undocumented)

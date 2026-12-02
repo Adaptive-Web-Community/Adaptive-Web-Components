@@ -194,11 +194,6 @@ const capabilities: Capability[] = [
         includes: [".stress-selectors { opacity: 1; }"],
     },
     {
-        name: "supports a different context for a single rule",
-        file: "code/stress-selectors.css",
-        includes: [".other-context.other-condition { background: var(--color-neutral-fill-subtle); }"],
-    },
-    {
         name: "ignores the interactive condition when requested for the target",
         file: "code/stress-selectors.css",
         includes: [".stress-selectors .content.is-hovered { background: var(--color-neutral-fill-subtle-hover); }"],

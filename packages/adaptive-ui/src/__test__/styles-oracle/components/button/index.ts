@@ -1,31 +1,44 @@
 import { refs } from "design-token-library";
-import { ComponentAnatomy, Focus, Interactivity, StyleRules } from "../../../../core/styles/index.js";
+import { ContractPropertyKind, defineDocumentation } from "../../../../core/documentation/index.js";
+import { CssSelectorsFor, Focus, Interactivity, StyleRulesFor } from "../../../../core/styles/index.js";
 import { ReferenceLibraryTokens } from "../../../../reference/library.js";
 
 const tokens = refs<ReferenceLibraryTokens>();
 
 // Adapted from the Adaptive Web Components `button`.
 
-export const ButtonConditions = {
-    iconOnly: ".icon-only",
-};
+const buttonDocumentation = defineDocumentation({
+    id: "button",
+    structure: {
+        parts: {
+            control: {},
+            content: {},
+        },
+    },
+    contract: {
+        properties: [{ id: "iconOnly", kind: ContractPropertyKind.boolean }],
+        slots: [],
+    },
+});
 
-export const ButtonParts = {
-    control: "control",
-    content: "content",
-};
+export const buttonStructure = buttonDocumentation.structure;
 
-export const ButtonAnatomy: ComponentAnatomy<typeof ButtonConditions, typeof ButtonParts> = {
+export const ButtonSelectors = {
     interactivity: Interactivity.disabledAttribute,
-    conditions: ButtonConditions,
-    parts: ButtonParts,
+    conditionSelectors: {
+        iconOnly: ".icon-only",
+    },
+    partSelectors: {
+        control: "control",
+        content: "content",
+    },
     focus: Focus.partFocused("control"),
-};
+} satisfies CssSelectorsFor<typeof buttonDocumentation>;
 
-export const buttonStyleRules: StyleRules = [
+export const buttonStyleRules: StyleRulesFor<typeof buttonDocumentation> = [
     {
         target: {
-            part: ButtonAnatomy.parts.control,
+            part: "control",
         },
         treatments: [tokens.treatments.actionControl],
     },
