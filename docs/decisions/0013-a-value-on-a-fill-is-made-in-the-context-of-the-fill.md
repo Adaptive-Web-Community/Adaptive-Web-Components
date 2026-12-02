@@ -1,6 +1,6 @@
 # 0013. A value on a fill is made in the context of the fill, for the pairs the treatments have
 
-- Status: Accepted
+- Status: Accepted. The value on a fill that a treatment says (`onFill`), `activeFollowsRest`, and black or white as tokens are superseded by [0030](0030-a-fill-is-the-context-of-its-content.md)
 - Date: 2026-10-29
 - Package: adaptive-ui
 - Supersedes: the pairs of a fill and its foreground in [0012](0012-a-treatment-is-a-named-set-of-style-properties.md)

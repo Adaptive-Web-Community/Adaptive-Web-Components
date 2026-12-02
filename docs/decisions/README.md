@@ -33,7 +33,7 @@ reason with the code.
 | [0010](0010-a-control-is-its-host-element.md) | A control is its host element, made a form control through ElementInternals | Accepted |
 | [0011](0011-styles-render-to-css-without-fast.md) | Styles render to rules of CSS, without FAST, and refer to tokens by ref | Accepted |
 | [0012](0012-a-treatment-is-a-named-set-of-style-properties.md) | A treatment is a named set of style properties, as plain data | Accepted, its pairs superseded by 0013, its names by 0015 |
-| [0013](0013-a-value-on-a-fill-is-made-in-the-context-of-the-fill.md) | A value on a fill is made in the context of the fill, for the pairs the treatments have | Accepted |
+| [0013](0013-a-value-on-a-fill-is-made-in-the-context-of-the-fill.md) | A value on a fill is made in the context of the fill, for the pairs the treatments have | Accepted, its explicit pairs superseded by 0028 |
 | [0014](0014-a-names-history-is-kept-with-what-it-names.md) | A name's history is kept with what it names | Accepted |
 | [0015](0015-a-treatment-is-a-token.md) | A treatment is a token, named in the group it styles | Accepted |
 | [0016](0016-a-control-is-labelled-as-its-native-element-is.md) | A control is labelled as its native element is | Accepted |
@@ -48,3 +48,4 @@ reason with the code.
 | [0027](0027-a-shared-contract-lives-in-base.md) | A shared contract lives in `base`, and a component lives with the others | Accepted |
 | [0028](0028-a-part-is-present-when-a-contract-property-says-so.md) | A part is present when a contract property says so | Accepted |
 | [0029](0029-a-structure-places-slots-and-a-component-part-is-its-own.md) | A structure places slots, and a part that is a component is its own | Accepted |
+| [0030](0030-a-fill-is-the-context-of-its-content.md) | A fill is the color context of what is on it, found as the styles are rendered | Accepted |
