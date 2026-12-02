@@ -1,4 +1,4 @@
-import { type ComponentAnatomy, type ComponentConditions, type ComponentParts, Interactivity, type TreatmentRef } from "@adaptive-web/adaptive-ui";
+import { Interactivity, type TreatmentRef } from "@adaptive-web/adaptive-ui";
 import { AdaptiveDesignSystem, componentBaseStyles } from "@adaptive-web/components-fast";
 import {
     attr,
@@ -37,9 +37,10 @@ const styles = css`
 `;
 
 // An element that has the states of a treatment, and is disabled by its attribute.
-const anatomy: ComponentAnatomy<ComponentConditions, ComponentParts> = {
-    conditions: {},
-    parts: {},
+const structure = { parts: {} };
+const selectors = {
+    conditionSelectors: {},
+    partSelectors: {},
     interactivity: Interactivity.disabledAttribute,
 };
 
@@ -61,7 +62,7 @@ export class AdaptiveComponent extends FASTElement {
         if (this._addedStyles) {
             this.$fastController.removeStyles(this._addedStyles);
         }
-        this._addedStyles = next ? AdaptiveDesignSystem.assembleStyles([], anatomy, { styleRules: [{ treatments: [next] }] }) : undefined;
+        this._addedStyles = next ? AdaptiveDesignSystem.assembleStyles([], structure, selectors, { styleRules: [{ treatments: [next] }] }) : undefined;
         this.$fastController.addStyles(this._addedStyles);
     }
 

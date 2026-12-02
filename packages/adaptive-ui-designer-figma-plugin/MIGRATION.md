@@ -22,18 +22,6 @@ in this order: inherited, ref, local. `color.context` is set from the parent's f
 - The designer overrides the *given* tokens, those that are configured and not computed (decision 0024). An override is a string, parsed by the token's `$type` in `src/ui/tokens/values.ts`.
 - Messages between the UI and the Figma sandbox are plain JSON (a DTCG color, `{value, unit}` dimensions, DTCG shadow layers). The sandbox converts them in `src/figma/values.ts`.
 
-## Code generation
-
-`CodeGen` is created with a token name index and writes from `SerializableAnatomy` (`anatomyOf` in designer-figma):
-
-```ts
-const codeGen = new CodeGen(names);
-codeGen.generateAnatomyCode(anatomy);
-codeGen.generateStylesCode(anatomy);
-```
-
-Treatments and tokens are written as `tokens.<path>`, a value on a fill as `onFill(...)`, and a condition as an `Anatomy.conditions` selector. A treatment that isn't known is written as a comment.
-
 ## Known differences
 
 - The `appearance` attribute of `adaptive-button` has no styles in 1.0, so the plugin's buttons use the default treatment.

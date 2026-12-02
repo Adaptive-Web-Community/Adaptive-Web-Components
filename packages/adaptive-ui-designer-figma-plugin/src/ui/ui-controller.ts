@@ -3,7 +3,6 @@ import { StyleProperty } from "@adaptive-web/adaptive-ui";
 import { getLogger, type PluginUINodeData } from "@adaptive-web/adaptive-ui-designer-core";
 import type { PluginMessage } from "../core/messages.js";
 import { evaluateNodes } from "./tokens/evaluator.js";
-import { CodeController } from './ui-controller-code.js';
 import { StatesController } from './ui-controller-states.js';
 import { StylesController } from "./ui-controller-styles.js";
 import { DesignTokenController } from "./ui-controller-tokens.js";
@@ -36,11 +35,6 @@ export class UIController {
      */
     public readonly states: StatesController;
 
-    /**
-     * A sub-controller for code generation.
-     */
-    public readonly code: CodeController;
-
     private _selectedNodes: PluginUINodeData[] = [];
 
     /**
@@ -66,7 +60,6 @@ export class UIController {
         this.designTokens = new DesignTokenController(this);
         this.styles = new StylesController(this);
         this.states = new StatesController(this);
-        this.code = new CodeController(this);
     }
 
     /**
@@ -87,7 +80,6 @@ export class UIController {
         }
 
         this.designTokens.selectedNodesChanged();
-        this.code.selectedNodesChanged();
     }
 
     /**
