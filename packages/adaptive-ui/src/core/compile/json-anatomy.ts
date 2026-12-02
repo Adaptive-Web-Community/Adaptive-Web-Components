@@ -2,7 +2,6 @@ import {
     type SerializableAnatomy,
 } from "../styles/anatomy.js";
 import { InteractiveState } from "../interactive.js";
-import { deserializeOnFill, isSerializableOnFill, type OnFill, type SerializableOnFill } from "../styles/on-fill.js";
 import { type StyleProperties, type StyleValues } from "../styles/properties.js";
 import { type StyleRule, type StyleRuleTarget } from "../styles/rule.js";
 import { isTreatmentRef, type TreatmentRef } from "../styles/treatment-token.js";
@@ -64,23 +63,6 @@ export function jsonToStyleSheet(
         return isTreatmentRef(context.library, ref) ? ref : undefined;
     };
 
-    const onFillValue = (value: SerializableOnFill, property: string): OnFill | undefined => {
-        const pathOf = (name: string): string | undefined => {
-            const found = tokenOf(name);
-            if (found === undefined || found.state !== undefined) {
-                report(`Unknown token "${name}" in the value on a fill of ${property}, skipping.`);
-                return undefined;
-            }
-            return found.path.join(".");
-        };
-        const token = pathOf(value.token);
-        const fill = value.fill === undefined ? undefined : pathOf(value.fill);
-        if (token === undefined || (value.fill !== undefined && fill === undefined)) {
-            return undefined;
-        }
-        return deserializeOnFill({ ...value, token, ...(fill !== undefined && { fill }) });
-    };
-
     const warnUnknownPart = (partName: string, partContext: string): void => {
         report(`Unknown part "${partName}" in ${partContext}, skipping.`);
     };
@@ -138,7 +120,11 @@ export function jsonToStyleSheet(
             const properties: StyleProperties = {};
             if (style.properties) {
                 for (const [target, value] of Object.entries(style.properties)) {
-                    properties[target] = isSerializableOnFill(value) ? onFillValue(value, target) : propertyValue(value);
+                    if (typeof value !== "string") {
+                        report(`The value of ${target} isn't a name of a token or a value of CSS, skipping. A value on a fill is the name of its token.`);
+                        continue;
+                    }
+                    properties[target] = propertyValue(value);
                 }
             }
 

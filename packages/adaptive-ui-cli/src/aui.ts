@@ -19,8 +19,8 @@ import {
     jsonToStyleSheet,
     type SerializableAnatomy,
     type SerializableAnatomyWithImports,
-    type SerializableOnFill,
-    serializeOnFill,
+    type SerializableTokenOnFill,
+    serializeTokenOnFill,
 } from "@adaptive-web/adaptive-ui";
 import { referenceCompileContext } from "@adaptive-web/adaptive-ui/reference";
 
@@ -73,7 +73,7 @@ program.command("compile-styles <glob>")
     .action(async (globPath, args: { c: string; structure: string; s: string; components?: string; e: string; onFills?: string }) => {
         const paths = await glob(globPath, { absolute: true });
         const components = args.components === undefined ? undefined : await loadComponents(args.components);
-        const onFills: SerializableOnFill[] = [];
+        const onFills: SerializableTokenOnFill[] = [];
 
         await Promise.all(paths.map(async (inFilePath) => {
             ensureFileExists(inFilePath);
@@ -183,14 +183,14 @@ async function compileStylesheet(
     styles: CompileStyleSheet,
     inFilePath: string,
     outFilePath: string,
-): Promise<{ css: string; onFills: SerializableOnFill[] }> {
+): Promise<{ css: string; onFills: SerializableTokenOnFill[] }> {
     const compiled = compileStyleRules(styles, context);
     const formatted = customPropertiesOnOneLine(await prettier.format(compiled.css, { filepath: outFilePath }));
     const minified = await mergeCSSRules(formatted);
 
     return {
         css: createGeneratedStylesheetHeader(inFilePath, outFilePath) + minified,
-        onFills: compiled.onFills.map(value => serializeOnFill(value)),
+        onFills: compiled.onFills.map(value => serializeTokenOnFill(value)),
     };
 }
 
@@ -213,7 +213,7 @@ async function compileFile(
     structureName: string,
     components: Record<string, unknown> | undefined,
     outFilePath?: string,
-): Promise<{ css: string; anatomyName: string; onFills: SerializableOnFill[] }> {
+): Promise<{ css: string; anatomyName: string; onFills: SerializableTokenOnFill[] }> {
     ensureFileExists(inFilePath);
 
     const { dir, name } = path.parse(inFilePath);
@@ -271,7 +271,7 @@ async function compileFile(
     return { css, anatomyName: resolvedAnatomyName, onFills };
 }
 
-function writeOnFillsFile(onFills: SerializableOnFill[], outFilePath: string | undefined, report = true) {
+function writeOnFillsFile(onFills: SerializableTokenOnFill[], outFilePath: string | undefined, report = true) {
     if (outFilePath === undefined) {
         return;
     }

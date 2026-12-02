@@ -5,7 +5,6 @@ import type { Structure } from "../../documentation/structure.js";
 import { InteractiveState } from "../../interactive.js";
 import { AdaptiveDesignToken, InteractiveToken } from "../../token-types.js";
 import { Focus, Interactivity, type CssSelectors } from "./selectors.js";
-import { onFill } from "../on-fill.js";
 import { StyleRules } from "../rule.js";
 import { Treatment } from "../treatment.js";
 import { libraryTreatments, treatment, TreatmentToken } from "../treatment-token.js";
@@ -20,9 +19,7 @@ interface Tokens {
         disabled: TreatmentToken;
         focusIndicator: TreatmentToken;
         focusStates: TreatmentToken;
-        focusOnFill: TreatmentToken;
         focusReset: TreatmentToken;
-        disabledOnFill: TreatmentToken;
         shape: { $root: TreatmentToken; round: TreatmentToken };
     };
 }
@@ -35,9 +32,7 @@ const library = Library.create<Tokens>({
         disabled: treatment({ properties: { cursor: "not-allowed" } }),
         focusIndicator: treatment({ properties: { outlineColor: tokens.focus, outlineStyle: "solid" } }),
         focusStates: treatment({ properties: { backgroundFill: tokens.fill, outlineStyle: { rest: "none" }, opacity: { focus: 1 } } }),
-        focusOnFill: treatment({ properties: { foregroundFill: onFill(tokens.focus, { fill: tokens.fill }) } }),
         focusReset: treatment({ properties: { outlineStyle: "none" } }),
-        disabledOnFill: treatment({ properties: { backgroundFill: tokens.fill, foregroundFill: onFill(tokens.focus) } }),
         shape: {
             $root: treatment({ properties: { cornerRadius: "4px" } }),
             round: treatment({ properties: { cornerRadius: "999px" } }),
@@ -168,14 +163,6 @@ describe("renderStyleRules", () => {
             expect(render([], selectors({ interactivity: Interactivity.never, focus: Focus.contextFocused() }), { focusIndicator: indicator })).to.deep.equal([
                 ":host(:focus-visible) { background: var(--fill-focus); opacity: 1; }",
             ]);
-        });
-
-        it("should not take a value on a fill, which has no focus of its own", () => {
-            const indicator = tokens.treatments.focusOnFill;
-
-            expect(() => render([], selectors({ interactivity: Interactivity.never, focus: Focus.contextFocused() }), { focusIndicator: indicator })).to.throw(
-                "The foregroundFill of a treatment of the focus is a value on a fill"
-            );
         });
 
         it("should apply the focus reset to the reset target", () => {

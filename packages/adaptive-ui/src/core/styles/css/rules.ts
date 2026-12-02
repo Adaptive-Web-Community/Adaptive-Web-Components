@@ -4,7 +4,7 @@ import { atName, formatValue, propertyResolver } from "../../token-css.js";
 import { AdaptiveDesignToken } from "../../token-types.js";
 import { refAt } from "../../token-ref.js";
 import { isGradient, isPaint } from "../../color/paint.js";
-import { contextualTokensOf, isOnFill, OnFill, OnFillContext, resolveOnFills, TokenOnFill, valueOnFill } from "../on-fill.js";
+import { contextualTokensOf, OnFillContext, TokenOnFill, valueOnFill } from "../on-fill.js";
 import { contentStyleProperties, StyleProperty, StyleValue, StyleValues } from "../properties.js";
 import { stylePropertyToCssProperty } from "./css.js";
 import { makeSelector, SelectorAbove, SelectorParameters } from "./selector.js";
@@ -221,14 +221,8 @@ function formatRuleValue(value: StyleValue, state: InteractiveState, fill: Libra
 // The CSS of a value for each state that it has.
 function valuesByState(value: StyleValues, fill: Library.Ref<unknown, never> | undefined, render: Render): Map<InteractiveState, string> {
     const values = new Map<InteractiveState, string>();
-    if (isRef(value) || isOnFill(value)) {
-        let properties: TokenProperties;
-        if (isRef(value)) {
-            properties = propertiesOf(value, fill, render);
-        } else {
-            render.onFills.push({ token: value.token, fill: fillOf(value) });
-            properties = render.tokens(pathOf(value.token), pathOf(fillOf(value)));
-        }
+    if (isRef(value)) {
+        const properties = propertiesOf(value, fill, render);
         for (const state of properties.states ?? [InteractiveState.rest]) {
             values.set(state, `var(${stateProperty(properties, state)})`);
         }
@@ -244,13 +238,6 @@ function valuesByState(value: StyleValues, fill: Library.Ref<unknown, never> | u
         values.set(InteractiveState.rest, formatValue(value));
     }
     return values;
-}
-
-function fillOf(value: OnFill): Library.Ref<unknown, never> {
-    if (value.fill === undefined) {
-        throw new Error("A value on a fill has its fill once the properties are resolved");
-    }
-    return value.fill;
 }
 
 // A state other than the rest has a rule only where the element has that state.
@@ -439,8 +426,7 @@ export function uniqueOnFills(onFills: Iterable<TokenOnFill>): TokenOnFill[] {
  *
  * The background fill of the element is the color context of its content: a foreground that depends on the color context is made on it, as
  * `--<token>-on-<fill>`, when the background fill is a token that can be the context. What is on the box of the element, like its borders,
- * is on the context of its parent, which only {@link renderStyleRules} knows, so it is the token itself here. A value on a fill that doesn't
- * say its fill is on the background fill of the properties, see {@link resolveOnFills}.
+ * is on the context of its parent, which only {@link renderStyleRules} knows, so it is the token itself here.
  *
  * @param properties - The style properties and their values
  * @param params - The target of the style and the interactivity of the element, which make the selectors
@@ -454,8 +440,8 @@ export function renderRules(
     params: SelectorParameters,
     tokens: TokenPropertiesResolver
 ): RenderedRules {
-    const resolved = resolveOnFills(properties);
-    return renderElementRules(resolved, params, tokens, { content: contextFillOf(resolved, tokens) });
+    const own = new Map(properties);
+    return renderElementRules(own, params, tokens, { content: contextFillOf(own, tokens) });
 }
 
 /**

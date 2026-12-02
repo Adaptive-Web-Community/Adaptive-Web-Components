@@ -7,7 +7,6 @@ import { shadow } from "../../shadow/shadow.js";
 import { adaptiveConverters } from "../../token-css.js";
 import { AdaptiveDesignToken, InteractiveToken } from "../../token-types.js";
 import { StyleValues } from "../properties.js";
-import { onFill } from "../on-fill.js";
 import { CssRule, formatRules, libraryTokenProperties, onFillCSS, renderRules } from "./rules.js";
 import { Interactivity } from "./selectors.js";
 import { SelectorParameters } from "./selector.js";
@@ -237,35 +236,32 @@ describe("values on a fill", () => {
     const renderOnFill = (properties: Record<string, StyleValues>): string[] =>
         formatRules(renderRules(Object.entries(properties), Interactivity.disabledAttribute, onFills).rules).split("\n");
 
-    it("should write a value on a fill as the var() of its custom property in each state that it has", () => {
-        expect(renderOnFill({ foregroundFill: onFill(t.contrast, { fill: t.fill }) })).to.deep.equal([
-            ":host { color: var(--contrast-on-fill); fill: currentcolor; }",
-            ":host(:not([disabled]):hover) { color: var(--contrast-on-fill-hover); }",
-            ":host([disabled]) { color: var(--contrast-on-fill-disabled); }",
+    it("should write the foreground on the background fill as the var() of its custom property, in each state of the fill", () => {
+        expect(renderOnFill({ backgroundFill: t.fill, foregroundFill: t.contrast })).to.deep.equal([
+            ":host { background: var(--fill); color: var(--contrast-on-fill); fill: currentcolor; }",
+            ":host(:not([disabled]):hover) { background: var(--fill-hover); color: var(--contrast-on-fill-hover); }",
+            ":host([disabled]) { background: var(--fill-disabled); color: var(--contrast-on-fill-disabled); }",
+        ]);
+        expect(renderRules([["backgroundFill", t.other], ["foregroundFill", t.contrast]], {}, onFills).onFills).to.deep.equal([
+            { token: t.contrast, fill: t.other },
         ]);
     });
 
-    it("should put a value on a fill on the background fill when it doesn't say its fill", () => {
-        expect(renderOnFill({ backgroundFill: t.other, foregroundFill: onFill(t.contrast) })).to.deep.equal([
-            ":host { background: var(--other); color: var(--contrast-on-other); fill: currentcolor; }",
+    it("should be the token itself without a background fill, and for the box, which is on the context of the parent", () => {
+        expect(renderOnFill({ foregroundFill: t.contrast })).to.deep.equal([":host { color: var(--contrast); fill: currentcolor; }"]);
+        expect(renderOnFill({ backgroundFill: t.other, borderFillTop: t.contrast })).to.deep.equal([
+            ":host { background: var(--other); border-top-color: var(--contrast); }",
         ]);
     });
 
-    it("should be the token itself without a background fill", () => {
-        expect(renderOnFill({ foregroundFill: onFill(t.contrast) })).to.deep.equal([":host { color: var(--contrast); fill: currentcolor; }"]);
-    });
-
-    it("should need the tokens of the color context and of its states", () => {
+    it("should be the token itself without the tokens of the color context, which a value on a fill needs", () => {
         const withoutContext = libraryTokenProperties(fills);
         const withoutStates = libraryTokenProperties(fills, { context: t.context });
 
-        expect(() => renderRules([["foregroundFill", onFill(t.contrast, { fill: t.fill })]], {}, withoutContext)).to.throw(
-            "needs the tokens of the color context and of its states"
+        expect(formatRules(renderRules([["backgroundFill", t.other], ["foregroundFill", t.contrast]], {}, withoutContext).rules)).to.equal(
+            ":host { background: var(--other); color: var(--contrast); fill: currentcolor; }"
         );
-        expect(() => renderRules([["foregroundFill", onFill(t.contrast, { fill: t.fill })]], {}, withoutStates)).to.throw(
-            "needs the tokens of the color context and of its states"
-        );
-        expect(() => renderRules([["foregroundFill", t.contrast]], {}, withoutContext)).not.to.throw();
+        expect(() => withoutStates(["contrast"], ["fill"])).to.throw("needs the tokens of the color context and of its states");
     });
 
     describe("onFillCSS", () => {

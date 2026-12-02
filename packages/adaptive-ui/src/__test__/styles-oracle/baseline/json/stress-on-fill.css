@@ -75,6 +75,21 @@
 .stress-on-fill[disabled] .badge {
   color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable-disabled);
 }
+.stress-on-fill .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle);
+}
+.stress-on-fill:not([disabled]):focus-visible .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-focus);
+}
+.stress-on-fill:not([disabled]):hover .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-hover);
+}
+.stress-on-fill:not([disabled]):active .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-active);
+}
+.stress-on-fill[disabled] .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-disabled);
+}
 .stress-on-fill .icon {
   color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle);
   fill: currentcolor;

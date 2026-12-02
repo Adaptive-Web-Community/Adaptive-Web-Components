@@ -19,7 +19,6 @@ describe("core index", () => {
             "InteractiveState",
             "mapStates",
             "renderStyleRules",
-            "onFill",
             "contrastColor",
             "blackOrWhiteByContrast",
         ].forEach(name => {

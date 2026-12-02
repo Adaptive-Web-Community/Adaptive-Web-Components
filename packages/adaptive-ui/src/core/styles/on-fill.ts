@@ -1,47 +1,19 @@
-import { isRef, Library, ownTokensOf, pathOf } from "design-token-library";
+import { Library, ownTokensOf, pathOf } from "design-token-library";
 import { InteractiveSet, InteractiveState, isInteractiveSet } from "../interactive.js";
 import { atName } from "../token-css.js";
 import { refAt } from "../token-ref.js";
 import { isGradient, isPaint } from "../color/paint.js";
-import { StyleProperty, type StyleValues } from "./properties.js";
-
-/**
- * A value on a fill: a token made in the context of each state of the fill, like the foreground of a button on its background.
- *
- * @remarks
- * A token that is relative to the color context, like a stroke or black or white, is made again with each state of the fill as the
- * context, so it keeps its contrast with the fill as the fill changes with the state. It is how a treatment pairs a foreground with a
- * background: the pairing isn't a token of the library, it is made for the combinations that the treatments have, whatever they are.
- *
- * Without a `fill`, the value is on the background fill of the rule it is in, so a treatment of a foreground follows the fill of the
- * treatment it is composed with. In a rule that has no background fill, it is the token itself, in the color context.
- *
- * Why a pair isn't a token: `docs/decisions/0013-a-value-on-a-fill-is-made-in-the-context-of-the-fill.md`.
- *
- * @public
- */
-export interface OnFill {
-    /**
-     * The token, a ref to a token that is relative to the color context.
-     */
-    readonly token: Library.Ref<unknown, never>;
-
-    /**
-     * The fill, a ref to a color or an interactive token. The background fill of the rule, if it isn't given.
-     */
-    readonly fill?: Library.Ref<unknown, never>;
-}
-
-/**
- * A value on a fill that has its fill.
- *
- * @public
- */
-export type OnFillWithFill = OnFill & { readonly fill: Library.Ref<unknown, never> };
 
 /**
  * A token on a fill, made in the context of the fill: a pair of refs, which the CSS of the tokens has a custom property of,
  * `--<token>-on-<fill>`.
+ *
+ * @remarks
+ * A token that is relative to the color context, like a stroke or the end of a palette, is made again with each state of the fill as the
+ * context, so it keeps its contrast with the fill as the fill changes with the state. The pairs aren't tokens of the library: rendering
+ * the style rules finds the fill that each value is on, and returns the pairs that the rules refer to.
+ *
+ * Why a pair isn't a token: `docs/decisions/0013-a-value-on-a-fill-is-made-in-the-context-of-the-fill.md`.
  *
  * @public
  */
@@ -58,134 +30,46 @@ export interface TokenOnFill {
 }
 
 /**
- * Creates a value on a fill, a token made in the context of each state of the fill.
- *
- * @example
- * ```ts
- * // On the background fill of the rule:
- * foregroundFill: onFill(color.critical.stroke.readable),
- * // On another fill:
- * foregroundFill: onFill(color.critical.stroke.readable, { fill: color.accent.fill.subtle }),
- * ```
- *
- * @param token - The token, a ref to a token that is relative to the color context
- * @param options - The fill, see {@link OnFill}
- * @returns The value on a fill
- *
- * @public
- */
-export function onFill(token: Library.Ref<unknown, never>, options: Omit<OnFill, "token"> = {}): OnFill {
-    return { token, ...options };
-}
-
-/**
- * Tests whether a value of a style property is a value on a fill.
- *
- * @public
- */
-export function isOnFill(value: unknown): value is OnFill {
-    return typeof value === "object" && value !== null && !isRef(value) && isRef(Reflect.get(value, "token"));
-}
-
-/**
- * A value on a fill written as data, like in an anatomy written as JSON: the names of its token and its fill, the paths of their refs.
+ * A token on a fill written as data, like the list that the CLI writes: the names of its token and its fill, the paths of their refs.
  *
  * @example
  * ```json
- * "foregroundFill": { "token": "color.critical.stroke.readable", "fill": "color.accent.fill.subtle" }
+ * { "token": "color.critical.stroke.readable", "fill": "color.accent.fill.subtle" }
  * ```
  *
- * @deprecated OnFill stays. This shape exists to write an anatomy as JSON.
- * @beta
+ * @public
  */
-export interface SerializableOnFill {
+export interface SerializableTokenOnFill {
     /**
      * The name of the token, like `color.critical.stroke.readable`.
      */
     readonly token: string;
 
     /**
-     * The name of the fill. The background fill of the rule, if it isn't given.
+     * The name of the fill, like `color.accent.fill.subtle`.
      */
-    readonly fill?: string;
+    readonly fill: string;
 }
 
 /**
- * Writes a value on a fill as data, with the names of its token and its fill.
- *
- * @deprecated OnFill stays. This writes an anatomy as JSON.
- * @beta
- */
-export function serializeOnFill(value: OnFillWithFill): SerializableOnFill & { readonly fill: string };
-/**
- * @beta
- */
-export function serializeOnFill(value: OnFill): SerializableOnFill;
-export function serializeOnFill(value: OnFill): SerializableOnFill {
-    const { token, fill } = value;
-    return {
-        token: pathOf(token).join("."),
-        ...(fill !== undefined && { fill: pathOf(fill).join(".") }),
-    };
-}
-
-/**
- * Reads a value on a fill written as data, with refs to the tokens it names.
- *
- * @remarks
- * The names aren't checked: a name that isn't a token of the library is an error when the value is made or rendered.
- *
- * @deprecated OnFill stays. This reads an anatomy written as JSON.
- * @beta
- */
-export function deserializeOnFill(value: SerializableOnFill & { readonly fill: string }): OnFillWithFill;
-/**
- * @beta
- */
-export function deserializeOnFill(value: SerializableOnFill): OnFill;
-export function deserializeOnFill(value: SerializableOnFill): OnFill {
-    const { token, fill } = value;
-    return {
-        token: refAt(token.split(".")),
-        ...(fill !== undefined && { fill: refAt(fill.split(".")) }),
-    };
-}
-
-/**
- * Tests whether data is a value on a fill written as data.
- *
- * @beta
- */
-export function isSerializableOnFill(value: unknown): value is SerializableOnFill {
-    return typeof value === "object" && value !== null && typeof Reflect.get(value, "token") === "string";
-}
-
-/**
- * Gives each value on a fill that has no fill the background fill of the same properties, or makes it the token itself where they have no
- * background fill.
- *
- * @param properties - The properties of a rule, with those of its treatments
- * @returns The properties, where each value on a fill has its fill
- * @throws An error for a value on a fill, without a fill, where the background fill is not a ref to a token
+ * Writes a token on a fill as data, with the names of its token and its fill.
  *
  * @public
  */
-export function resolveOnFills(properties: Iterable<readonly [string, StyleValues]>): Map<string, StyleValues> {
-    const resolved = new Map(properties);
-    const background = resolved.get(StyleProperty.backgroundFill);
-    for (const [key, value] of resolved) {
-        if (!isOnFill(value) || value.fill !== undefined) {
-            continue;
-        }
-        if (background === undefined) {
-            resolved.set(key, value.token);
-        } else if (isRef(background)) {
-            resolved.set(key, { ...value, fill: background });
-        } else {
-            throw new Error(`The ${key} is on the background fill, which isn't a token`);
-        }
-    }
-    return resolved;
+export function serializeTokenOnFill(value: TokenOnFill): SerializableTokenOnFill {
+    return { token: pathOf(value.token).join("."), fill: pathOf(value.fill).join(".") };
+}
+
+/**
+ * Reads a token on a fill written as data, with refs to the tokens it names.
+ *
+ * @remarks
+ * The names aren't checked: a name that isn't a token of the library is an error when the value is made.
+ *
+ * @public
+ */
+export function deserializeTokenOnFill(value: SerializableTokenOnFill): TokenOnFill {
+    return { token: refAt(value.token.split(".")), fill: refAt(value.fill.split(".")) };
 }
 
 // A library extended for each library and context, whose context is set to the color of each fill before a value on it is read. One
@@ -267,7 +151,7 @@ export interface OnFillContext {
  * A state that the fill doesn't have, the value doesn't have either, and a state that the fill clears (`null`) the value clears too.
  *
  * @param library - The library of the tokens
- * @param value - The value on a fill, with its fill
+ * @param value - The token and the fill
  * @param context - The tokens of the color context, like `color.context` and `color.contextStates` of the reference system
  * @returns The value in each state of the fill
  * @throws An error for a state of the fill that is a gradient, which the color context can't be

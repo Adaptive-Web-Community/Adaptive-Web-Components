@@ -11,7 +11,7 @@
 .stress-renamed .inner {
   font-size: var(--typography-ramp-default-fontSize-base);
   line-height: var(--typography-ramp-default-lineHeight-base);
+  outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle);
   color: var(--color-neutral-stroke-strong-on-color-neutral-fill-subtle);
   fill: currentcolor;
-  outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle);
 }

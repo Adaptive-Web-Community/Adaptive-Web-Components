@@ -3,7 +3,6 @@ import { pathOf, refs } from "design-token-library";
 import { Focus, Interactivity } from "../core/styles/css/selectors.js";
 import { formatRules, libraryTokenProperties, onFillCSS, renderRules } from "../core/styles/css/rules.js";
 import { renderStyleRules } from "../core/styles/css/style-rules.js";
-import { onFill } from "../core/styles/on-fill.js";
 import { Treatment, treatmentProperties } from "../core/styles/treatment.js";
 import { libraryTreatments, treatmentAt } from "../core/styles/treatment-token.js";
 import { resolveTokenName, tokenNames } from "../core/token-names.js";
@@ -109,7 +108,7 @@ describe("the reference treatments", () => {
     });
 
     it("should make a foreground of one palette on the fill of another, a pair that no treatment has", () => {
-        const criticalForeground: Treatment = { properties: { foregroundFill: onFill(color.critical.stroke.readable) } };
+        const criticalForeground: Treatment = { properties: { foregroundFill: color.critical.stroke.readable } };
         const rules = renderRules(treatmentProperties({ treatments: [treatments(t.color.accent.treatments.fillSubtleControl), criticalForeground] }), {}, tokens).rules;
 
         expect(rules[0].declarations.color).to.equal("var(--color-critical-stroke-readable-on-color-accent-fill-subtle)");

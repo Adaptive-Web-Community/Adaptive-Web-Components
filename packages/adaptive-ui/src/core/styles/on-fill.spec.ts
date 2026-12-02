@@ -5,16 +5,7 @@ import { Color, formatColor } from "../color/color.js";
 import { linearGradient } from "../color/gradient.js";
 import { InteractiveSet } from "../interactive.js";
 import { AdaptiveDesignToken, InteractiveToken } from "../token-types.js";
-import {
-    deserializeOnFill,
-    isOnFill,
-    isSerializableOnFill,
-    onFill,
-    resolveOnFills,
-    serializeOnFill,
-    valueOnFill,
-} from "./on-fill.js";
-import { StyleValues } from "./properties.js";
+import { deserializeTokenOnFill, serializeTokenOnFill, valueOnFill } from "./on-fill.js";
 
 interface Tokens {
     context: DesignToken.Color;
@@ -66,101 +57,13 @@ const context = { context: tokens.context, contextStates: tokens.contextStates }
 const formatSet = (set: InteractiveSet<unknown>) =>
     Object.fromEntries(Object.entries(set).map(([state, color]) => [state, color === null ? null : formatColor(color as Color)]));
 
-describe("onFill", () => {
-    it("should be the token and the fill as plain data", () => {
-        expect(onFill(tokens.contrast)).to.deep.equal({ token: tokens.contrast });
-        expect(onFill(tokens.contrast, { fill: tokens.fill.$root })).to.deep.equal({ token: tokens.contrast, fill: tokens.fill.$root });
-    });
+describe("serializeTokenOnFill", () => {
+    it("should be the names of the token and the fill, which deserializeTokenOnFill reads back as refs", () => {
+        const value = { token: tokens.contrast, fill: tokens.fill.interactive };
 
-    it("should be told from the other values of a style property", () => {
-        expect(isOnFill(onFill(tokens.contrast))).to.be.true;
-        expect(isOnFill(tokens.contrast)).to.be.false;
-        expect(isOnFill({ rest: tokens.contrast })).to.be.false;
-        expect(isOnFill(hex("#000000"))).to.be.false;
-        expect(isOnFill({ token: "contrast" })).to.be.false;
-        expect(isOnFill("red")).to.be.false;
-    });
-});
-
-describe("a value on a fill written as data", () => {
-    it("should have the names of the token and the fill", () => {
-        expect(serializeOnFill(onFill(tokens.contrast))).to.deep.equal({ token: "contrast" });
-        expect(serializeOnFill(onFill(tokens.contrast, { fill: tokens.fill.$root }))).to.deep.equal({ token: "contrast", fill: "fill.$root" });
-    });
-
-    it("should be read as refs to the tokens it names", () => {
-        const value = deserializeOnFill({ token: "fill.interactive", fill: "fill.$root" });
-
-        expect(pathOf(value.token)).to.deep.equal(["fill", "interactive"]);
-        expect(pathOf(value.fill)).to.deep.equal(["fill", "$root"]);
-        expect(deserializeOnFill({ token: "contrast" })).to.have.keys("token");
-    });
-
-    it("should make the same value when it is read back", () => {
-        const value = deserializeOnFill(serializeOnFill({ token: tokens.contrast, fill: tokens.fill.interactive }));
-
-        expect(formatSet(valueOnFill(create(), value, context))).to.deep.equal(
-            formatSet(valueOnFill(create(), { token: tokens.contrast, fill: tokens.fill.interactive }, context))
-        );
-    });
-
-    it("should be told from a name and the other values written as data", () => {
-        expect(isSerializableOnFill({ token: "contrast" })).to.be.true;
-        expect(isSerializableOnFill("contrast")).to.be.false;
-        expect(isSerializableOnFill({ token: tokens.contrast })).to.be.false;
-        expect(isSerializableOnFill(null)).to.be.false;
-    });
-});
-
-describe("resolveOnFills", () => {
-    it("should put a value on a fill on the background fill", () => {
-        const properties = resolveOnFills([
-            ["backgroundFill", tokens.fill.interactive],
-            ["foregroundFill", onFill(tokens.contrast)],
-        ]);
-
-        expect(properties.get("foregroundFill")).to.deep.equal({ token: tokens.contrast, fill: tokens.fill.interactive });
-    });
-
-    it("should put a value on a fill on the background fill that comes after it", () => {
-        const properties = resolveOnFills([
-            ["foregroundFill", onFill(tokens.contrast)],
-            ["backgroundFill", tokens.fill.$root],
-        ]);
-
-        expect(properties.get("foregroundFill")).to.deep.equal({ token: tokens.contrast, fill: tokens.fill.$root });
-    });
-
-    it("should keep a fill that is given", () => {
-        const value = onFill(tokens.contrast, { fill: tokens.fill.$root });
-        const properties = resolveOnFills([
-            ["backgroundFill", tokens.fill.interactive],
-            ["foregroundFill", value],
-        ]);
-
-        expect(properties.get("foregroundFill")).to.equal(value);
-    });
-
-    it("should be the token itself, in the context, without a background fill", () => {
-        const properties = resolveOnFills([["foregroundFill", onFill(tokens.contrast)]]);
-
-        expect(properties.get("foregroundFill")).to.equal(tokens.contrast);
-    });
-
-    it("should not pair a value with a background fill that isn't a token", () => {
-        expect(() => resolveOnFills([["backgroundFill", "red"], ["foregroundFill", onFill(tokens.contrast)]])).to.throw(
-            "The foregroundFill is on the background fill, which isn't a token"
-        );
-        expect(() => resolveOnFills([["backgroundFill", { rest: tokens.fill.$root }], ["foregroundFill", onFill(tokens.contrast)]])).to.throw();
-    });
-
-    it("should keep the other values", () => {
-        const values: [string, StyleValues][] = [
-            ["backgroundFill", tokens.fill.interactive],
-            ["opacity", 0.5],
-        ];
-
-        expect([...resolveOnFills(values)]).to.deep.equal(values);
+        expect(serializeTokenOnFill(value)).to.deep.equal({ token: "contrast", fill: "fill.interactive" });
+        const read = deserializeTokenOnFill(serializeTokenOnFill(value));
+        expect([pathOf(read.token), pathOf(read.fill)]).to.deep.equal([["contrast"], ["fill", "interactive"]]);
     });
 });
 

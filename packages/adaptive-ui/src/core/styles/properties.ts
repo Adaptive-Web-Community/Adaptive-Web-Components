@@ -1,7 +1,6 @@
 import type { DesignToken, Library } from "design-token-library";
 import type { Paint } from "../color/paint.js";
 import type { InteractiveSet } from "../interactive.js";
-import type { OnFill } from "./on-fill.js";
 
 /**
  * Supported style properties for design-to-code with Adaptive UI.
@@ -183,7 +182,7 @@ export type StyleValue =
  *
  * @public
  */
-export type StyleValues = StyleValue | InteractiveSet<StyleValue> | OnFill;
+export type StyleValues = StyleValue | InteractiveSet<StyleValue>;
 
 /**
  * The style properties of a treatment or a rule, where the key is the {@link (StyleKey:type)} and the value is a value or a ref to a token.

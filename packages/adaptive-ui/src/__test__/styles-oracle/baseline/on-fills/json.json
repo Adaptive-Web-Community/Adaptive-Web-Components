@@ -1,5 +1,9 @@
 [
   {
+    "token": "color.accent.fill.readable",
+    "fill": "color.accent.fill.subtle"
+  },
+  {
     "token": "color.accent.fill.subtle",
     "fill": "color.accent.fill.subtle"
   },
