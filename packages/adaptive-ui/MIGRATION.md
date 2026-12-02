@@ -236,7 +236,8 @@ type. None of them is CSS, as in 0.14, since only a recipe reads them.
 | `strokeStrongMinContrast` | `color.wcagContrast.minContrast.strong` |
 | `neutralAsOverlay` | `color.neutral.asOverlay`, a token of the `boolean` type |
 | `focusStrokePalette`, `focusStrokeMinContrast` | `color.focusStroke.palette`, `color.focusStroke.minContrast` |
-| `focusStroke`, `focusStrokeOuter`, `focusStrokeInner` | `color.focusStroke.$root` (CSS `--color-focusStroke`), `color.focusStroke.outer`, `color.focusStroke.inner` |
+| `focusStroke` | `color.focusStroke.$root` (CSS `--color-focusStroke`) |
+| `focusStrokeOuter`, `focusStrokeInner` | not tokens of the library: black or white for the readable contrast with the color context, and the inner with the outer. Use the end of a palette, like `color.neutral.foreground.end.readable`. The deprecated exports are tokens of a library that extends the reference one with the two, made by the deprecated recipe |
 | `blackOrWhiteDiscernibleRecipe`, `blackOrWhiteReadableRecipe` (a recipe that a style module composed with a background) | `color.<palette>.foreground.end.discernible` and `.readable`, the end of the palette for the color context with the contrast of the level, the light end first (`endDeltaColorSet`). It moves by `color.deltas.foreground.end` in each state (`0` by default) and by the shared stroke delta when disabled, where black or white was 30% opacity, and it reads the context in each state (`color.contextStates`), so the active keeps the end of the rest. A treatment refers to it, and it is made on the fill it is on, see the treatments |
 | `WcagContrastLevel` | `WcagContrastLevel`, with `WcagContrastLevelToken` |
 
@@ -244,7 +245,11 @@ type. None of them is CSS, as in 0.14, since only a recipe reads them.
 
 The sets (`accentFillStealth` and the other 83), the deltas (`fillStealthRestDelta` and the other 54), `wcagContrastLevel`, `minContrastSafety`..`minContrastReadable`,
 `strokeStrongMinContrast`, `neutralAsOverlay`, `focusStrokePalette`, `focusStrokeMinContrast`, `focusStroke`, `focusStrokeOuter`, and `focusStrokeInner` are exported from
-`reference/deprecated.ts`, each the token of the table above in the library that Adaptive UI creates. What a token is has changed, see the typography tokens.
+`reference/deprecated.ts`, each the token of the table above in the library that Adaptive UI creates, which is extended with the outer and inner focus strokes of 0.14.
+What a token is has changed, see the typography tokens.
+
+`blackOrWhiteByContrast` and `blackOrWhiteByContrastSet`, and the recipes of `colorRecipes` that call them, are deprecated: use the end of a palette (`endDeltaColorSet`),
+which reads the context in each state.
 
 Not exported, with what to use: the token of a state of a set (`accentFillStealthRest`, `Hover`, and so on: use `accentFillStealth.$value.rest`, or the property `--<name>-<state>` in CSS), and the recipes
 (`accentFillStealthRecipe` and the others, `blackOrWhiteDiscernibleRecipe`, `blackOrWhiteReadableRecipe`, and `createTokenColorRecipeAccent` and the others).

@@ -6,11 +6,35 @@
  * doesn't have `withDefault`, `getValueFor`, or `setValueFor`, see MIGRATION.md. The name of the token in the library is
  * the same as the name it had. Why: `docs/decisions/0002-deprecated-names-for-the-beta.md`.
  */
+import { DesignToken, refs } from "design-token-library";
+import { StylePropertyShorthand } from "../core/styles/properties.js";
 import { treatmentAt } from "../core/styles/treatment-token.js";
-import { createReferenceLibrary } from "./library.js";
+import { intendedFor } from "../core/token-metadata.js";
+import { colorRecipes } from "./color.js";
+import { createReferenceLibrary, ReferenceLibraryTokens } from "./library.js";
 
-// The library for the tokens that are exported here, the reference system.
-const library = createReferenceLibrary();
+type LegacyTokens = ReferenceLibraryTokens & { color: { focusStroke: { outer: DesignToken.Color; inner: DesignToken.Color } } };
+
+const reference = refs<LegacyTokens>().color;
+
+// The library for the tokens that are exported here, the reference system, with the outer and inner focus strokes of 0.14, which aren't
+// tokens of it: black or white for the readable contrast with the color context, and with the outer.
+const library = createReferenceLibrary().extend({
+    color: {
+        focusStroke: {
+            outer: {
+                $type: DesignToken.Type.Color,
+                $value: colorRecipes.blackOrWhiteByContrast(reference.context, reference.wcagContrast.minContrast.readable, true),
+                $extensions: intendedFor(...StylePropertyShorthand.borderFill),
+            },
+            inner: {
+                $type: DesignToken.Type.Color,
+                $value: colorRecipes.blackOrWhiteByContrast(reference.focusStroke.outer, reference.wcagContrast.minContrast.readable, false),
+                $extensions: intendedFor(...StylePropertyShorthand.borderFill),
+            },
+        },
+    },
+});
 
 const { color, elevation, global, shape, density: densities } = library.tokens;
 
@@ -1199,13 +1223,14 @@ export const focusStrokeMinContrast = color.focusStroke.minContrast;
 export const focusStroke = color.focusStroke.$root;
 
 /**
- * @deprecated Use the token `color.focusStroke.outer` of a library.
+ * @deprecated Black or white for the readable contrast with the color context, which isn't a token of the library. Use the end of a
+ * palette, like `color.neutral.foreground.end.readable`.
  * @public
  */
 export const focusStrokeOuter = color.focusStroke.outer;
 
 /**
- * @deprecated Use the token `color.focusStroke.inner` of a library.
+ * @deprecated Black or white for the readable contrast with {@link focusStrokeOuter}, which isn't a token of the library.
  * @public
  */
 export const focusStrokeInner = color.focusStroke.inner;

@@ -5,10 +5,11 @@
  * Everything here is deprecated and will be removed before 1.0. See MIGRATION.md for what to use, and for what has
  * no replacement because it was an instance method of a class, or a token. Why: `docs/decisions/0002-deprecated-names-for-the-beta.md`.
  */
+import { InteractiveState, mapStates } from "../interactive.js";
 import { Color as ColorValue, isTransparent, parseColor, rgbColor, withAlpha } from "./color.js";
 import type { ConicGradient as ConicGradientValue, LinearGradient as LinearGradientValue, RadialGradient as RadialGradientValue } from "./gradient.js";
 import { conicGradient, GradientStop, linearGradient, radialGradient } from "./gradient.js";
-import { InteractiveColorSet } from "./interactive-set.js";
+import { InteractiveColorSet, InteractivePaintSet } from "./interactive-set.js";
 import { createPaletteOkhsl } from "./palette-okhsl.js";
 import { Palette, PaletteDirection } from "./palette.js";
 import { Paint } from "./paint.js";
@@ -21,6 +22,7 @@ import { black, transparent as transparentColor, white } from "./utilities/color
 import { conditionalColorSet } from "./utilities/conditional.js";
 import { directionByIsDark } from "./utilities/direction-by-is-dark.js";
 import { luminanceColor } from "./utilities/luminance-color.js";
+import { contrast, relativeLuminance } from "./utilities/relative-luminance.js";
 import { asOverlay, colorAsOverlay, colorSetAsOverlay } from "./utilities/opacity.js";
 
 type Direction = PaletteDirection | (() => PaletteDirection);
@@ -294,3 +296,73 @@ export const LinearGradient = function (stops: GradientStop[], angle?: number) {
 export const RadialGradient = function (stops: GradientStop[]) {
     return radialGradient(stops);
 } as unknown as new (stops: GradientStop[]) => RadialGradientValue;
+
+/**
+ * Gets a black or white Color based on the reference color and minimum contrast.
+ *
+ * @remarks
+ * If neither black nor white meet the requested contrast the highest contrasting color is returned.
+ *
+ * @param reference - The reference color
+ * @param minContrast - The minimum contrast required for black or white from `reference`
+ * @param defaultBlack - True to default to black if both black and white meet contrast
+ * @returns A black or white Color
+ *
+ * @deprecated Use the end of a palette, `endDeltaColorSet`, which reads the context in each state.
+ * @public
+ */
+export function blackOrWhiteByContrast(reference: Paint, minContrast: number, defaultBlack: boolean): ColorValue {
+    const defaultColor = defaultBlack ? black : white;
+    const otherColor = defaultBlack ? white : black;
+    const defaultContrast = contrast(reference, defaultColor);
+    const otherContrast = contrast(reference, otherColor);
+    return defaultContrast >= minContrast
+        ? defaultColor
+        : otherContrast >= minContrast
+        ? otherColor
+        : defaultContrast > otherContrast
+        ? defaultColor
+        : otherColor;
+}
+
+/**
+ * Gets an interactive set of black or white Colors based on the reference color for each state and minimum contrast.
+ *
+ * This is commonly used for something like foreground color on an accent-filled Button.
+ *
+ * This algorithm ignores the contrast check for active state if rest and hover produce the same color, and uses that
+ * color directly. This is because many times something like a Button has slight luminance variation between rest, hover,
+ * and active states, but generally flipping the text color produces a flash and is more unexpected.
+ *
+ * @param set - The reference color for each state
+ * @param minContrast - The minimum contrast required for black or white from each reference color
+ * @param defaultBlack - True to default to black if both black or white meet contrast
+ * @returns The interactive set of black or white Colors.
+ *
+ * @deprecated Use the end of a palette, `endDeltaColorSet`, which reads the context in each state.
+ * @public
+ */
+export function blackOrWhiteByContrastSet(
+    set: InteractivePaintSet,
+    minContrast: number,
+    defaultBlack: boolean
+): InteractiveColorSet {
+    const defaultRule = (reference: Paint): ColorValue => blackOrWhiteByContrast(reference, minContrast, defaultBlack);
+
+    // Active does not have contrast requirements, so if rest and hover use the same color, use that for active
+    // even if it would not have passed the contrast check.
+    const restForeground = set.rest ? defaultRule(set.rest) : undefined;
+    const hoverForeground = set.hover ? defaultRule(set.hover) : undefined;
+    const activeFollowsRest =
+        restForeground && hoverForeground && relativeLuminance(restForeground) === relativeLuminance(hoverForeground);
+
+    return mapStates(set, (reference, state) => {
+        if (state === InteractiveState.active && activeFollowsRest) {
+            return restForeground;
+        }
+        const foreground = defaultRule(reference);
+        // TODO: Reasonable disabled opacity, but not configurable.
+        // Considering replacing these recipes anyway.
+        return state === InteractiveState.disabled ? withAlpha(foreground, 0.3) : foreground;
+    });
+}

@@ -1,8 +1,7 @@
 import { DesignToken, Library, recipes, refs } from "design-token-library";
 import { adaptiveTokenTypes } from "../core/token-equality.js";
 import { Color } from "../core/color/color.js";
-import { blackOrWhiteByContrastSet } from "../core/color/recipes/black-or-white-by-contrast-set.js";
-import { blackOrWhiteByContrast } from "../core/color/recipes/black-or-white-by-contrast.js";
+import { blackOrWhiteByContrast, blackOrWhiteByContrastSet } from "../core/color/deprecated.js";
 import { contrastAndDeltaColorSet } from "../core/color/recipes/contrast-and-delta-color-set.js";
 import { contrastColor } from "../core/color/recipes/contrast-color.js";
 import { deltaColorSet } from "../core/color/recipes/delta-color-set.js";
@@ -214,14 +213,6 @@ export interface FocusStrokeTokens {
      * The minimum contrast of the focus stroke, which is the discernible minimum contrast until it is set.
      */
     minContrast: ContrastRatioToken;
-    /**
-     * The outer color of a focus stroke that has two, black or white for the readable contrast with the color context.
-     */
-    outer: DesignToken.Color;
-    /**
-     * The inner color of a focus stroke that has two, black or white for the readable contrast with the `outer` color.
-     */
-    inner: DesignToken.Color;
 }
 
 /**
@@ -283,7 +274,13 @@ export const colorRecipes = recipes({
     contrastAndDeltaColorSet,
     idealColorDeltaSet,
     contrastColor,
+    /**
+     * @deprecated Use `endDeltaColorSet`, the end of a palette.
+     */
     blackOrWhiteByContrast,
+    /**
+     * @deprecated Use `endDeltaColorSet`, the end of a palette.
+     */
     blackOrWhiteByContrastSet,
     endDeltaColorSet,
     colorSetAsOverlay,
@@ -493,16 +490,6 @@ const focusStroke: Library.Config<FocusStrokeTokens, ColorLibraryTokens> = {
     },
     palette: { $type: AdaptiveDesignToken.palette, $value: tokens.accent.palette },
     minContrast: { $type: AdaptiveDesignToken.contrastRatio, $value: tokens.wcagContrast.minContrast.discernible },
-    outer: {
-        $type: DesignToken.Type.Color,
-        $value: colorRecipes.blackOrWhiteByContrast(tokens.context, tokens.wcagContrast.minContrast.readable, true),
-        $extensions: intendedFor(...StylePropertyShorthand.borderFill),
-    },
-    inner: {
-        $type: DesignToken.Type.Color,
-        $value: colorRecipes.blackOrWhiteByContrast(tokens.focusStroke.outer, tokens.wcagContrast.minContrast.readable, false),
-        $extensions: intendedFor(...StylePropertyShorthand.borderFill),
-    },
 };
 
 // The sets of a palette of the system.

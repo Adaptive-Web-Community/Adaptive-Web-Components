@@ -1,5 +1,3 @@
-export * from "./black-or-white-by-contrast-set.js";
-export * from "./black-or-white-by-contrast.js";
 export * from "./contrast-and-delta-color-set.js";
 export * from "./contrast-color.js";
 export * from "./delta-color-set.js";

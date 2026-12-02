@@ -45,6 +45,7 @@ import {
     fillSubtleDisabledDelta,
     focusStroke,
     focusStrokeInner,
+    focusStrokeOuter,
     infoFillSubtleInverse,
     minContrastReadable,
     neutralAsOverlay,
@@ -65,6 +66,7 @@ import {
 import { treatmentAt } from "../core/styles/treatment-token.js";
 import { createReferenceLibrary } from "./library.js";
 import { formatColor } from "../core/color/color.js";
+import { blackOrWhiteByContrast } from "../core/color/deprecated.js";
 import { createColorLibrary } from "./color.js";
 import { createElevationLibrary } from "./elevation.js";
 import { createLayerLibrary } from "./layer.js";
@@ -150,6 +152,14 @@ describe("deprecated color set tokens", () => {
         expect(fillSubtleDisabledDelta.$value).to.equal(color.deltas.fill.subtle.disabled.$value);
         expect(minContrastReadable.$value).to.equal(4.5);
         expect(neutralAsOverlay.$value).to.equal(false);
+    });
+
+    it("should have the outer and inner focus strokes, which aren't tokens of a library, black or white by the deprecated recipe", () => {
+        const outer = blackOrWhiteByContrast(color.context.$value, color.wcagContrast.minContrast.readable.$value, true);
+
+        expect(formatColor(focusStrokeOuter.$value)).to.equal(formatColor(outer));
+        expect(formatColor(focusStrokeInner.$value)).to.equal(formatColor(blackOrWhiteByContrast(outer, 4.5, false)));
+        expect(createColorLibrary().tokens.color.focusStroke).not.to.have.property("outer");
     });
 });
 

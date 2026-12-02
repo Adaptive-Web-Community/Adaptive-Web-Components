@@ -7,7 +7,7 @@ import { DesignToken, hex, Library, recipes, refs, toCSS } from "design-token-li
 import { Color, formatColor } from "../core/color/color.js";
 import { createPaletteOkhsl } from "../core/color/palette-okhsl.js";
 import { closestSwatchIndex, swatchAt } from "../core/color/palette.js";
-import { blackOrWhiteByContrastSet } from "../core/color/recipes/black-or-white-by-contrast-set.js";
+import { blackOrWhiteByContrast, blackOrWhiteByContrastSet } from "../core/color/deprecated.js";
 import { contrastAndDeltaColorSet } from "../core/color/recipes/contrast-and-delta-color-set.js";
 import { directionByIsDark } from "../core/color/utilities/direction-by-is-dark.js";
 import { asOverlay } from "../core/color/utilities/opacity.js";
@@ -70,8 +70,11 @@ describe("color sets", () => {
 
                 const { focusStroke } = library.tokens.color;
                 expect(formatColor(focusStroke.$root.$value), "focus stroke").to.equal(scenario.recipes["color.focusStroke.recipe"]);
-                expect(formatColor(focusStroke.outer.$value), "outer").to.equal(scenario.recipes["color.focusStroke.outer.recipe"]);
-                expect(formatColor(focusStroke.inner.$value), "inner").to.equal(scenario.recipes["color.focusStroke.inner.recipe"]);
+                // The outer and inner of 0.14 aren't tokens: the deprecated recipe that makes them still has its values.
+                const readable = library.tokens.color.wcagContrast.minContrast.readable.$value;
+                const outer = blackOrWhiteByContrast(library.tokens.color.context.$value, readable, true);
+                expect(formatColor(outer), "outer").to.equal(scenario.recipes["color.focusStroke.outer.recipe"]);
+                expect(formatColor(blackOrWhiteByContrast(outer, readable, false)), "inner").to.equal(scenario.recipes["color.focusStroke.inner.recipe"]);
 
                 const { color } = library.tokens;
                 families.forEach(family => {
@@ -267,9 +270,7 @@ describe("color sets", () => {
 
             expect(focusStroke.$root.name).to.equal("color.focusStroke.$root");
             expect(focusStroke.palette.name).to.equal("color.focusStroke.palette");
-            expect(focusStroke.outer.name).to.equal("color.focusStroke.outer");
             expect(getIntendedFor(focusStroke.$root)).to.deep.equal([...StylePropertyShorthand.borderFill, StyleProperty.outlineColor]);
-            expect(getIntendedFor(focusStroke.inner)).to.deep.equal([...StylePropertyShorthand.borderFill]);
         });
     });
 
