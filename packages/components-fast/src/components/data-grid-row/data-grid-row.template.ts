@@ -1,20 +1,8 @@
 import { children, elements, type ElementViewTemplate, html, repeat, slotted } from "@microsoft/fast-element";
-import {
-    DataGridCellType,
-    dataGridCellTypeAttribute,
-    dataGridRowDocumentation,
-    DataGridRowType,
-    dataGridRowWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { DataGridCellType, dataGridCellTypeAttribute, DataGridRowType } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { ColumnDefinition } from "../data-grid/column-definition.js";
 import type { DataGridRow } from "./data-grid-row.js";
-
-/**
- * @public
- */
-export const DataGridRowAnatomy = documentationToComponentAnatomy(dataGridRowDocumentation, dataGridRowWebBinding);
 
 /**
  * Default Data Grid Row template: a cell for each column of a generated row, and the slot.

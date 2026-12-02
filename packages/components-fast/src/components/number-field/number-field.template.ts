@@ -1,12 +1,5 @@
 import { elements, type ElementViewTemplate, html, ref, slotted } from "@microsoft/fast-element";
-import {
-    numberFieldDocumentation,
-    NumberFieldParts,
-    NumberFieldSlots,
-    numberFieldWebBinding,
-    type ValuesOf,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { NumberFieldParts, NumberFieldSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { NumberField } from "./number-field.js";
@@ -25,11 +18,6 @@ export const NumberFieldStatics = {
  * @public
  */
 export type NumberFieldStatics = ValuesOf<typeof NumberFieldStatics>;
-
-/**
- * @public
- */
-export const NumberFieldAnatomy = documentationToComponentAnatomy(numberFieldDocumentation, numberFieldWebBinding);
 
 /**
  * Default Number Field template: the label, the native `<input type="number">`, whose attributes the element's controller writes, and the

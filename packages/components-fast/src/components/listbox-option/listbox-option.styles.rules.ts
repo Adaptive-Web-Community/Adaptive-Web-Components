@@ -1,21 +1,19 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { listboxOptionDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { ListboxOptionAnatomy } from "./listbox-option.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof listboxOptionDocumentation> = [
     {
         treatments: [tokens.treatments.itemControl],
     },
     {
         target : {
-            contextCondition: ListboxOptionAnatomy.conditions.selected,
+            conditions: { selected: true },
         },
         treatments: [tokens.treatments.selectableControlSelected],
     },

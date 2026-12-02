@@ -1,16 +1,16 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { dividerDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { DividerAnatomy } from "./divider.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof dividerDocumentation> = [
     {
         target : {
-            contextCondition: DividerAnatomy.conditions.orientation.horizontal,
+            conditions: { orientation: "horizontal" },
         },
         properties: {
             borderFillTop: { rest: tokens.color.neutral.stroke.subtle },
@@ -20,7 +20,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            contextCondition: DividerAnatomy.conditions.orientation.vertical,
+            conditions: { orientation: "vertical" },
         },
         properties: {
             borderFillLeft: { rest: tokens.color.neutral.stroke.subtle },

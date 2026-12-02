@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { accordionItemDocumentation, accordionItemSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from "../../styles/styles.js";
 import { AccordionItem } from "./accordion-item.js";
 import { aestheticStyles, templateStyles } from "./accordion-item.styles.js";
-import { AccordionItemAnatomy, AccordionItemStatics, template } from "./accordion-item.template.js";
+import { AccordionItemStatics, template } from "./accordion-item.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -30,7 +31,7 @@ export function composeAccordionItem(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, AccordionItemAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, accordionItemDocumentation.structure, accordionItemSelectors, options);
 
     return FASTElementDefinition.compose(AccordionItem, {
         name: `${ds.prefix}-accordion-item`,

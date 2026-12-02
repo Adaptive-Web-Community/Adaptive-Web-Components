@@ -1,13 +1,13 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { switchDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { SwitchAnatomy } from "./switch.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof switchDocumentation> = [
     {
         properties: {
             gap: tokens.density.control.horizontal.gap,
@@ -15,13 +15,13 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: SwitchAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textPlain],
     },
     {
         target : {
-            part: SwitchAnatomy.parts.switch,
+            part: "switch",
         },
         treatments: [
             tokens.treatments.selectableControlUnselected,
@@ -30,8 +30,8 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            contextCondition: SwitchAnatomy.conditions.checked,
-            part: SwitchAnatomy.parts.switch,
+            conditions: { checked: true },
+            part: "switch",
         },
         treatments: [
             tokens.treatments.selectableControlSelected,
@@ -40,7 +40,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: SwitchAnatomy.parts.thumb,
+            part: "thumb",
         },
         treatments: [tokens.shape.treatments.round],
     },

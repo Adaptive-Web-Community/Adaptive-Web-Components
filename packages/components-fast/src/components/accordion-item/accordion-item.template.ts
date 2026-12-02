@@ -1,12 +1,5 @@
 import { type ElementViewTemplate, html, ref } from "@microsoft/fast-element";
-import {
-    accordionItemDocumentation,
-    AccordionItemParts,
-    AccordionItemSlots,
-    accordionItemWebBinding,
-    type ValuesOf,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { AccordionItemParts, AccordionItemSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { AccordionItem } from "./accordion-item.js";
@@ -25,11 +18,6 @@ export const AccordionItemStatics = {
  * @public
  */
 export type AccordionItemStatics = ValuesOf<typeof AccordionItemStatics>;
-
-/**
- * @public
- */
-export const AccordionItemAnatomy = documentationToComponentAnatomy(accordionItemDocumentation, accordionItemWebBinding);
 
 /**
  * The template of an {@link AccordionItem}, with the parts of {@link @adaptive-web/components-foundation#AccordionItemParts}, and the icons of the design

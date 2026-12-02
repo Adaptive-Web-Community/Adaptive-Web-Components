@@ -1,18 +1,7 @@
 import { type ElementViewTemplate, html } from "@microsoft/fast-element";
-import {
-    tabDocumentation,
-    TabParts,
-    TabSlots,
-    tabWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { TabParts, TabSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Tab } from "./tab.js";
-
-/**
- * @public
- */
-export const TabAnatomy = documentationToComponentAnatomy(tabDocumentation, tabWebBinding);
 
 /**
  * Default Tab template.

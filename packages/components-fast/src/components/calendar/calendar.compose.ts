@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { calendarDocumentation, calendarSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from "../../styles/styles.js";
 import { Calendar } from "./calendar.js";
 import { aestheticStyles, templateStyles } from "./calendar.styles.js";
-import { CalendarAnatomy, CalendarStatics, template } from "./calendar.template.js";
+import { CalendarStatics, template } from "./calendar.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -22,7 +23,7 @@ export function composeCalendar(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, CalendarAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, calendarDocumentation.structure, calendarSelectors, options);
 
     return FASTElementDefinition.compose(Calendar, {
         name: `${ds.prefix}-calendar`,

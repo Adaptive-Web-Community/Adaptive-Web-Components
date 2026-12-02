@@ -4,120 +4,161 @@
 
 ```ts
 
+import { accordionDocumentation } from '@adaptive-web/components-foundation';
 import { AccordionElement } from '@adaptive-web/components-foundation';
 import { AccordionExpandMode } from '@adaptive-web/components-foundation';
+import { accordionItemDocumentation } from '@adaptive-web/components-foundation';
 import { AccordionItemElement } from '@adaptive-web/components-foundation';
 import { AccordionItemParts } from '@adaptive-web/components-foundation';
 import { AccordionItemSlots } from '@adaptive-web/components-foundation';
 import { AnatomyTreatments } from '@adaptive-web/adaptive-ui';
+import { anchorDocumentation } from '@adaptive-web/components-foundation';
 import { AnchorElement } from '@adaptive-web/components-foundation';
 import { AnchorParts } from '@adaptive-web/components-foundation';
 import { AnchorSlots } from '@adaptive-web/components-foundation';
+import { avatarDocumentation } from '@adaptive-web/components-foundation';
 import { AvatarElement } from '@adaptive-web/components-foundation';
 import { AvatarParts } from '@adaptive-web/components-foundation';
 import { AvatarSlots } from '@adaptive-web/components-foundation';
+import { badgeDocumentation } from '@adaptive-web/components-foundation';
 import { BadgeParts } from '@adaptive-web/components-foundation';
 import { BadgeSlots } from '@adaptive-web/components-foundation';
-import { BindingPartSelectorsFor } from '@adaptive-web/adaptive-ui';
+import { breadcrumbDocumentation } from '@adaptive-web/components-foundation';
 import { BreadcrumbElement } from '@adaptive-web/components-foundation';
+import { breadcrumbItemDocumentation } from '@adaptive-web/components-foundation';
 import { BreadcrumbItemElement } from '@adaptive-web/components-foundation';
 import { BreadcrumbItemParts } from '@adaptive-web/components-foundation';
 import { BreadcrumbItemSlots } from '@adaptive-web/components-foundation';
 import { BreadcrumbParts } from '@adaptive-web/components-foundation';
 import { BreadcrumbSlots } from '@adaptive-web/components-foundation';
+import { buttonDocumentation } from '@adaptive-web/components-foundation';
 import { ButtonElement } from '@adaptive-web/components-foundation';
 import { ButtonType } from '@adaptive-web/components-foundation';
+import { calendarDocumentation } from '@adaptive-web/components-foundation';
 import { CalendarElement } from '@adaptive-web/components-foundation';
 import { CaptureType } from '@microsoft/fast-element';
+import { cardDocumentation } from '@adaptive-web/components-foundation';
 import type { CheckableController } from '@adaptive-web/components-foundation';
 import type { CheckableElement } from '@adaptive-web/components-foundation';
 import { CheckboxController } from '@adaptive-web/components-foundation';
+import { checkboxDocumentation } from '@adaptive-web/components-foundation';
 import { CheckboxElement } from '@adaptive-web/components-foundation';
-import { ComponentAnatomy } from '@adaptive-web/adaptive-ui';
 import { ComposableStyles } from '@microsoft/fast-element';
 import { CSSDirective } from '@microsoft/fast-element';
-import { CursorDefinition } from '@adaptive-web/adaptive-ui';
+import { CssSelectors } from '@adaptive-web/adaptive-ui';
+import { dataGridCellDocumentation } from '@adaptive-web/components-foundation';
 import { DataGridCellElement } from '@adaptive-web/components-foundation';
 import { DataGridCellType } from '@adaptive-web/components-foundation';
+import { dataGridDocumentation } from '@adaptive-web/components-foundation';
 import { DataGridElement } from '@adaptive-web/components-foundation';
+import { dataGridRowDocumentation } from '@adaptive-web/components-foundation';
 import { DataGridRowElement } from '@adaptive-web/components-foundation';
 import { DataGridRowType } from '@adaptive-web/components-foundation';
 import { DataGridSelectionMode } from '@adaptive-web/components-foundation';
 import { DialogClosedBy } from '@adaptive-web/components-foundation';
+import { dialogDocumentation } from '@adaptive-web/components-foundation';
 import { DialogElement } from '@adaptive-web/components-foundation';
+import { dividerDocumentation } from '@adaptive-web/components-foundation';
 import { DividerElement } from '@adaptive-web/components-foundation';
 import { ElementStyles } from '@microsoft/fast-element';
 import { ElementViewTemplate } from '@microsoft/fast-element';
 import { FASTElement } from '@microsoft/fast-element';
 import { FASTElementDefinition } from '@microsoft/fast-element';
-import { FocusDefinition } from '@adaptive-web/adaptive-ui';
 import type { FormControlElement } from '@adaptive-web/components-foundation';
 import { HeadingLevel } from '@adaptive-web/components-foundation';
 import { HTMLDirective } from '@microsoft/fast-element';
-import { InteractivityDefinition } from '@adaptive-web/adaptive-ui';
 import { Library } from 'design-token-library';
+import { listboxDocumentation } from '@adaptive-web/components-foundation';
 import { ListboxElement } from '@adaptive-web/components-foundation';
+import { listboxOptionDocumentation } from '@adaptive-web/components-foundation';
 import { ListboxOptionElement } from '@adaptive-web/components-foundation';
+import { listDocumentation } from '@adaptive-web/components-foundation';
 import { ListElement } from '@adaptive-web/components-foundation';
+import { listItemDocumentation } from '@adaptive-web/components-foundation';
 import { ListItemElement } from '@adaptive-web/components-foundation';
 import { ListItemSlots } from '@adaptive-web/components-foundation';
 import { ListSlots } from '@adaptive-web/components-foundation';
+import { menuDocumentation } from '@adaptive-web/components-foundation';
 import { MenuElement } from '@adaptive-web/components-foundation';
+import { menuItemDocumentation } from '@adaptive-web/components-foundation';
 import { MenuItemElement } from '@adaptive-web/components-foundation';
 import { MenuItemParts } from '@adaptive-web/components-foundation';
 import { MenuItemSlots } from '@adaptive-web/components-foundation';
 import { MenuItemStartColumns } from '@adaptive-web/components-foundation';
 import { MenuItemType } from '@adaptive-web/components-foundation';
 import { NumberFieldController } from '@adaptive-web/components-foundation';
+import { numberFieldDocumentation } from '@adaptive-web/components-foundation';
 import { NumberFieldElement } from '@adaptive-web/components-foundation';
 import { Orientation } from '@adaptive-web/components-foundation';
+import { pickerDocumentation } from '@adaptive-web/components-foundation';
 import { PickerElement } from '@adaptive-web/components-foundation';
+import { progressDocumentation } from '@adaptive-web/components-foundation';
 import { ProgressElement } from '@adaptive-web/components-foundation';
 import { ProgressParts } from '@adaptive-web/components-foundation';
+import { progressRingDocumentation } from '@adaptive-web/components-foundation';
 import { ProgressRingParts } from '@adaptive-web/components-foundation';
 import { ProgressRingSlots } from '@adaptive-web/components-foundation';
 import { ProgressSlots } from '@adaptive-web/components-foundation';
 import { RadioController } from '@adaptive-web/components-foundation';
+import { radioDocumentation } from '@adaptive-web/components-foundation';
 import { RadioElement } from '@adaptive-web/components-foundation';
+import { radioGroupDocumentation } from '@adaptive-web/components-foundation';
 import { RadioGroupElement } from '@adaptive-web/components-foundation';
 import { SearchController } from '@adaptive-web/components-foundation';
+import { searchDocumentation } from '@adaptive-web/components-foundation';
 import { SearchElement } from '@adaptive-web/components-foundation';
+import { selectDocumentation } from '@adaptive-web/components-foundation';
 import { SelectElement } from '@adaptive-web/components-foundation';
 import { ShadowRootOptions } from '@microsoft/fast-element';
+import { skeletonDocumentation } from '@adaptive-web/components-foundation';
 import { SkeletonElement } from '@adaptive-web/components-foundation';
 import { SkeletonParts } from '@adaptive-web/components-foundation';
 import { SkeletonShape } from '@adaptive-web/components-foundation';
+import { sliderDocumentation } from '@adaptive-web/components-foundation';
 import { SliderElement } from '@adaptive-web/components-foundation';
+import { sliderLabelDocumentation } from '@adaptive-web/components-foundation';
 import { SliderLabelElement } from '@adaptive-web/components-foundation';
 import { SliderLabelParts } from '@adaptive-web/components-foundation';
 import { SliderParts } from '@adaptive-web/components-foundation';
 import { SliderSlots } from '@adaptive-web/components-foundation';
+import { Structure } from '@adaptive-web/adaptive-ui';
 import { StyleRules } from '@adaptive-web/adaptive-ui';
+import { StyleRulesFor } from '@adaptive-web/adaptive-ui';
 import { SwitchController } from '@adaptive-web/components-foundation';
+import { switchDocumentation } from '@adaptive-web/components-foundation';
 import { SwitchElement } from '@adaptive-web/components-foundation';
 import { SyntheticViewTemplate } from '@microsoft/fast-element';
+import { tabDocumentation } from '@adaptive-web/components-foundation';
 import { TabElement } from '@adaptive-web/components-foundation';
+import { tablistDocumentation } from '@adaptive-web/components-foundation';
 import { TablistElement } from '@adaptive-web/components-foundation';
 import { TablistSlots } from '@adaptive-web/components-foundation';
+import { tabPanelDocumentation } from '@adaptive-web/components-foundation';
 import { TabPanelElement } from '@adaptive-web/components-foundation';
 import { TabPanelSlots } from '@adaptive-web/components-foundation';
 import { TabParts } from '@adaptive-web/components-foundation';
 import { TabSlots } from '@adaptive-web/components-foundation';
 import { TextAreaController } from '@adaptive-web/components-foundation';
+import { textAreaDocumentation } from '@adaptive-web/components-foundation';
 import { TextAreaElement } from '@adaptive-web/components-foundation';
 import { TextAreaResize } from '@adaptive-web/components-foundation';
 import type { TextControl } from '@adaptive-web/components-foundation';
 import { TextFieldController } from '@adaptive-web/components-foundation';
+import { textFieldDocumentation } from '@adaptive-web/components-foundation';
 import { TextFieldElement } from '@adaptive-web/components-foundation';
 import { TextFieldType } from '@adaptive-web/components-foundation';
 import type { TextInputController } from '@adaptive-web/components-foundation';
 import type { TextInputElement } from '@adaptive-web/components-foundation';
+import { toolbarDocumentation } from '@adaptive-web/components-foundation';
 import { ToolbarElement } from '@adaptive-web/components-foundation';
 import { ToolbarParts } from '@adaptive-web/components-foundation';
 import { ToolbarSlots } from '@adaptive-web/components-foundation';
+import { tooltipDocumentation } from '@adaptive-web/components-foundation';
 import { TooltipElement } from '@adaptive-web/components-foundation';
 import { TooltipPlacement } from '@adaptive-web/components-foundation';
+import { treeItemDocumentation } from '@adaptive-web/components-foundation';
 import { TreeItemElement } from '@adaptive-web/components-foundation';
+import { treeViewDocumentation } from '@adaptive-web/components-foundation';
 import { TreeViewElement } from '@adaptive-web/components-foundation';
 import { ValuesOf } from '@adaptive-web/components-foundation';
 import { ViewTemplate } from '@microsoft/fast-element';
@@ -140,14 +181,6 @@ export class Accordion extends FASTElement implements AccordionElement {
 // @public
 export const accordionAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const AccordionAnatomy: ComponentAnatomy<    {
-expandMode: {
-single: string;
-multi: string;
-};
-}, {}>;
-
 // @public
 export class AccordionItem extends FASTElement implements AccordionItemElement {
     collapsible: boolean;
@@ -164,19 +197,6 @@ export class AccordionItem extends FASTElement implements AccordionItemElement {
 // @public
 export const accordionItemAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const AccordionItemAnatomy: ComponentAnatomy<    {
-expanded: string;
-disabled: string;
-collapsible: string;
-}, {
-heading: string;
-button: string;
-headingContent: string;
-icon: string;
-panel: string;
-}>;
-
 export { AccordionItemParts }
 
 export { AccordionItemSlots }
@@ -191,7 +211,7 @@ export const AccordionItemStatics: {
 export type AccordionItemStatics = ValuesOf<typeof AccordionItemStatics>;
 
 // @public
-export const accordionItemStyleRules: StyleRules;
+export const accordionItemStyleRules: StyleRulesFor<typeof accordionItemDocumentation>;
 
 // @public
 export const accordionItemTemplate: (ds: DesignSystem) => ElementViewTemplate<AccordionItem>;
@@ -200,7 +220,7 @@ export const accordionItemTemplate: (ds: DesignSystem) => ElementViewTemplate<Ac
 export const accordionItemTemplateStyles: ElementStyles;
 
 // @public
-export const accordionStyleRules: StyleRules;
+export const accordionStyleRules: StyleRulesFor<typeof accordionDocumentation>;
 
 // @public
 export const accordionTemplate: (ds: DesignSystem) => ElementViewTemplate<Accordion>;
@@ -235,54 +255,12 @@ export class Anchor extends FASTElement implements AnchorElement {
 // @public
 export const anchorAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const AnchorAnatomy: {
-    conditions: {
-        noHref: string;
-        hideLabel: string;
-    };
-    name?: string;
-    context?: string;
-    parts: BindingPartSelectorsFor<    {
-    readonly description: "The native link is the `control` part; default slot content is the label inside it.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly control: {
-    readonly description: "The native `<a>`; receives focus and link styling.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    };
-    readonly content: {
-    readonly description: "The default slot label between optional `start` and `end` slots.";
-    };
-    };
-    }>;
-    interactivity?: InteractivityDefinition;
-    focus?: FocusDefinition<BindingPartSelectorsFor<    {
-    readonly description: "The native link is the `control` part; default slot content is the label inside it.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly control: {
-    readonly description: "The native `<a>`; receives focus and link styling.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    };
-    readonly content: {
-    readonly description: "The default slot label between optional `start` and `end` slots.";
-    };
-    };
-    }>> | undefined;
-    cursor?: CursorDefinition | false;
-};
-
 export { AnchorParts }
 
 export { AnchorSlots }
 
 // @public
-export const anchorStyleRules: StyleRules;
+export const anchorStyleRules: StyleRulesFor<typeof anchorDocumentation>;
 
 // @public
 export const anchorTemplate: (ds: DesignSystem) => ElementViewTemplate<Anchor>;
@@ -300,17 +278,12 @@ export class Avatar extends FASTElement implements AvatarElement {
 // @public
 export const avatarAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const AvatarAnatomy: ComponentAnatomy<    {}, {
-backplate: string;
-}>;
-
 export { AvatarParts }
 
 export { AvatarSlots }
 
 // @public
-export const avatarStyleRules: StyleRules;
+export const avatarStyleRules: StyleRulesFor<typeof avatarDocumentation>;
 
 // @public
 export const avatarTemplate: (ds: DesignSystem) => ElementViewTemplate<Avatar>;
@@ -325,17 +298,12 @@ export class Badge extends FASTElement {
 // @public
 export const badgeAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const BadgeAnatomy: ComponentAnatomy<    {}, {
-content: string;
-}>;
-
 export { BadgeParts }
 
 export { BadgeSlots }
 
 // @public
-export const badgeStyleRules: StyleRules;
+export const badgeStyleRules: StyleRulesFor<typeof badgeDocumentation>;
 
 // @public
 export const badgeTemplate: (ds: DesignSystem) => ElementViewTemplate<Badge>;
@@ -462,11 +430,6 @@ export class Breadcrumb extends FASTElement implements BreadcrumbElement {
 // @public
 export const breadcrumbAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const BreadcrumbAnatomy: ComponentAnatomy<    {}, {
-list: string;
-}>;
-
 // @public
 export class BreadcrumbItem extends Anchor implements BreadcrumbItemElement {
     constructor();
@@ -475,55 +438,6 @@ export class BreadcrumbItem extends Anchor implements BreadcrumbItemElement {
 
 // @public
 export const breadcrumbItemAestheticStyles: ElementStyles;
-
-// @public (undocumented)
-export const BreadcrumbItemAnatomy: {
-    conditions: {
-        noHref: string;
-        current: string;
-        hideLabel: string;
-    };
-    name?: string;
-    context?: string;
-    parts: BindingPartSelectorsFor<    {
-    readonly description: "Like an anchor, with a `separator` part after the link.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly control: {
-    readonly description: "The native `<a>`.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    };
-    readonly content: {
-    readonly description: "The link label between optional `start` and `end` slots.";
-    };
-    readonly separator: {
-    readonly description: "The separator after the link, hidden for the current item.";
-    };
-    };
-    }>;
-    interactivity?: InteractivityDefinition;
-    focus?: FocusDefinition<BindingPartSelectorsFor<    {
-    readonly description: "Like an anchor, with a `separator` part after the link.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    readonly parts: {
-    readonly control: {
-    readonly description: "The native `<a>`.";
-    readonly interactive: true;
-    readonly indicatesFocus: true;
-    };
-    readonly content: {
-    readonly description: "The link label between optional `start` and `end` slots.";
-    };
-    readonly separator: {
-    readonly description: "The separator after the link, hidden for the current item.";
-    };
-    };
-    }>> | undefined;
-    cursor?: CursorDefinition | false;
-};
 
 export { BreadcrumbItemParts }
 
@@ -538,7 +452,7 @@ export const BreadcrumbItemStatics: {
 export type BreadcrumbItemStatics = ValuesOf<typeof BreadcrumbItemStatics>;
 
 // @public
-export const breadcrumbItemStyleRules: StyleRules;
+export const breadcrumbItemStyleRules: StyleRulesFor<typeof breadcrumbItemDocumentation>;
 
 // @public
 export const breadcrumbItemTemplate: (ds: DesignSystem) => ElementViewTemplate<BreadcrumbItem>;
@@ -551,7 +465,7 @@ export { BreadcrumbParts }
 export { BreadcrumbSlots }
 
 // @public
-export const breadcrumbStyleRules: StyleRules;
+export const breadcrumbStyleRules: StyleRulesFor<typeof breadcrumbDocumentation>;
 
 // @public
 export const breadcrumbTemplate: (ds: DesignSystem) => ElementViewTemplate<Breadcrumb>;
@@ -586,21 +500,8 @@ export class Button extends FASTElement implements ButtonElement {
 // @public
 export const buttonAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const ButtonAnatomy: ComponentAnatomy<    {
-disabled: string;
-type: {
-button: string;
-submit: string;
-reset: string;
-};
-hideLabel: string;
-}, {
-content: string;
-}>;
-
 // @public
-export const buttonStyleRules: StyleRules;
+export const buttonStyleRules: StyleRulesFor<typeof buttonDocumentation>;
 
 // @public
 export const buttonTemplate: (ds: DesignSystem) => ElementViewTemplate<Button>;
@@ -672,26 +573,6 @@ export class Calendar extends BaseFormControl implements CalendarElement {
 // @public
 export const calendarAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const CalendarAnatomy: ComponentAnatomy<    {
-disabled: string;
-readOnly: string;
-multiple: string;
-hideLabel: string;
-}, {
-label: string;
-header: string;
-previousMonth: string;
-title: string;
-nextMonth: string;
-days: string;
-weekDays: string;
-weekDay: string;
-week: string;
-day: string;
-date: string;
-}>;
-
 // @public
 export const CalendarStatics: {
     readonly previous: "calendar-previous-month-icon";
@@ -702,7 +583,7 @@ export const CalendarStatics: {
 export type CalendarStatics = ValuesOf<typeof CalendarStatics>;
 
 // @public
-export const calendarStyleRules: StyleRules;
+export const calendarStyleRules: StyleRulesFor<typeof calendarDocumentation>;
 
 // @public
 export const calendarTemplate: (ds: DesignSystem) => ElementViewTemplate<Calendar>;
@@ -717,11 +598,8 @@ export class Card extends FASTElement {
 // @public
 export const cardAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const CardAnatomy: ComponentAnatomy<    {}, {}>;
-
 // @public
-export const cardStyleRules: StyleRules;
+export const cardStyleRules: StyleRulesFor<typeof cardDocumentation>;
 
 // @public
 export const cardTemplate: (ds: DesignSystem) => ElementViewTemplate<Card>;
@@ -747,16 +625,6 @@ export class Checkbox extends BaseCheckable<CheckboxController> implements Check
 // @public
 export const checkboxAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const CheckboxAnatomy: ComponentAnatomy<    {
-indeterminate: string;
-readOnly: string;
-required: string;
-hideLabel: string;
-checked: string;
-disabled: string;
-}, any>;
-
 // @public
 export const CheckboxStatics: {
     readonly checked: "checkbox-checked-indicator";
@@ -767,7 +635,7 @@ export const CheckboxStatics: {
 export type CheckboxStatics = ValuesOf<typeof CheckboxStatics>;
 
 // @public
-export const checkboxStyleRules: StyleRules;
+export const checkboxStyleRules: StyleRulesFor<typeof checkboxDocumentation>;
 
 // @public
 export const checkboxTemplate: (ds: DesignSystem) => ElementViewTemplate<Checkbox>;
@@ -963,17 +831,6 @@ export class DataGrid extends FASTElement implements DataGridElement {
 // @public
 export const dataGridAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const DataGridAnatomy: ComponentAnatomy<    {
-selectionMode: {
-none: string;
-singleRow: string;
-multiRow: string;
-};
-}, {
-rows: string;
-}>;
-
 // @public
 export class DataGridCell extends FASTElement implements DataGridCellElement {
     cellType: DataGridCellType;
@@ -988,17 +845,8 @@ export class DataGridCell extends FASTElement implements DataGridCellElement {
 // @public
 export const dataGridCellAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const DataGridCellAnatomy: ComponentAnatomy<    {
-cellType: {
-default: string;
-columnHeader: string;
-rowHeader: string;
-};
-}, any>;
-
 // @public
-export const dataGridCellStyleRules: StyleRules;
+export const dataGridCellStyleRules: StyleRulesFor<typeof dataGridCellDocumentation>;
 
 // @public
 export const dataGridCellTemplate: (ds: DesignSystem) => ElementViewTemplate<DataGridCell>;
@@ -1035,18 +883,8 @@ export class DataGridRow extends FASTElement implements DataGridRowElement {
 // @public
 export const dataGridRowAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const DataGridRowAnatomy: ComponentAnatomy<    {
-rowType: {
-default: string;
-header: string;
-stickyHeader: string;
-};
-selected: string;
-}, {}>;
-
 // @public
-export const dataGridRowStyleRules: StyleRules;
+export const dataGridRowStyleRules: StyleRulesFor<typeof dataGridRowDocumentation>;
 
 // @public
 export const dataGridRowTemplate: (ds: DesignSystem) => ElementViewTemplate<DataGridRow>;
@@ -1055,7 +893,7 @@ export const dataGridRowTemplate: (ds: DesignSystem) => ElementViewTemplate<Data
 export const dataGridRowTemplateStyles: ElementStyles;
 
 // @public
-export const dataGridStyleRules: StyleRules;
+export const dataGridStyleRules: StyleRulesFor<typeof dataGridDocumentation>;
 
 // @public
 export const dataGridTemplate: (ds: DesignSystem) => ElementViewTemplate<DataGrid>;
@@ -1073,7 +911,7 @@ export class DesignSystem {
     constructor(_prefix: string, _registry?: CustomElementRegistry, _statics?: ElementStaticMap, _library?: Library.Library<any>, _anatomyTreatments?: AnatomyTreatments);
     adoptTokenStyles(target?: Document | ShadowRoot, scope?: Library.Library<any>): void;
     get anatomyTreatments(): AnatomyTreatments;
-    assembleStyles(defaultStyles: ComposableStyles[], anatomy?: ComponentAnatomy<any, any>, options?: ComposeOptions<any>): ElementStyles;
+    assembleStyles(defaultStyles: ComposableStyles[], structure?: Structure, selectors?: CssSelectors, options?: ComposeOptions<any>): ElementStyles;
     configure(options: PartialDesignSystem): this;
     defineComponents(components: Record<string, ComponentDefinition>): Promise<void>;
     get library(): Library.Library<any, any>;
@@ -1109,21 +947,8 @@ export class Dialog extends FASTElement implements DialogElement {
 // @public
 export const dialogAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const DialogAnatomy: ComponentAnatomy<    {
-modal: string;
-open: string;
-closedBy: {
-any: string;
-closeRequest: string;
-none: string;
-};
-}, {
-control: string;
-}>;
-
 // @public
-export const dialogStyleRules: StyleRules;
+export const dialogStyleRules: StyleRulesFor<typeof dialogDocumentation>;
 
 // @public
 export const dialogTemplate: (ds: DesignSystem) => ElementViewTemplate<Dialog>;
@@ -1141,16 +966,8 @@ export class Divider extends FASTElement implements DividerElement {
 // @public
 export const dividerAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const DividerAnatomy: ComponentAnatomy<    {
-orientation: {
-horizontal: string;
-vertical: string;
-};
-}, {}>;
-
 // @public
-export const dividerStyleRules: StyleRules;
+export const dividerStyleRules: StyleRulesFor<typeof dividerDocumentation>;
 
 // @public
 export const dividerTemplate: (ds: DesignSystem) => ElementViewTemplate<Divider>;
@@ -1187,14 +1004,6 @@ export class List extends FASTElement implements ListElement {
 
 // @public
 export const listAestheticStyles: ElementStyles;
-
-// @public (undocumented)
-export const ListAnatomy: ComponentAnatomy<    {
-orientation: {
-horizontal: string;
-vertical: string;
-};
-}, {}>;
 
 // @public
 export class Listbox extends BaseFormControl implements ListboxElement {
@@ -1239,29 +1048,6 @@ export class Listbox extends BaseFormControl implements ListboxElement {
 // @public
 export const listboxAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const ListboxAnatomy: ComponentAnatomy<    {
-hideLabel: string;
-multiple: string;
-readOnly: string;
-disabled: string;
-required: string;
-}, BindingPartSelectorsFor<    {
-readonly description: "The host is the listbox; the options part contains the default slot.";
-readonly interactive: true;
-readonly indicatesFocus: true;
-readonly parts: {
-readonly label: {
-readonly description: "The `label` slot or `label` attribute text that names the listbox, hidden from assistive technology so it isn't read twice.";
-};
-readonly options: {
-readonly description: "The box of the options, which scrolls.";
-readonly interactive: true;
-readonly indicatesFocus: true;
-};
-};
-}>>;
-
 // @public
 export class ListboxOption extends FASTElement implements ListboxOptionElement {
     active: boolean;
@@ -1284,17 +1070,8 @@ export class ListboxOption extends FASTElement implements ListboxOptionElement {
 // @public
 export const listboxOptionAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const ListboxOptionAnatomy: ComponentAnatomy<    {
-selected: string;
-active: string;
-disabled: string;
-}, {
-content: string;
-}>;
-
 // @public
-export const listboxOptionStyleRules: StyleRules;
+export const listboxOptionStyleRules: StyleRulesFor<typeof listboxOptionDocumentation>;
 
 // @public
 export const listboxOptionTemplate: (ds: DesignSystem) => ElementViewTemplate<ListboxOption>;
@@ -1303,7 +1080,7 @@ export const listboxOptionTemplate: (ds: DesignSystem) => ElementViewTemplate<Li
 export const listboxOptionTemplateStyles: ElementStyles;
 
 // @public
-export const listboxStyleRules: StyleRules;
+export const listboxStyleRules: StyleRulesFor<typeof listboxDocumentation>;
 
 // @public
 export const listboxTemplate: (ds: DesignSystem) => ElementViewTemplate<Listbox>;
@@ -1319,13 +1096,10 @@ export class ListItem extends FASTElement implements ListItemElement {
 // @public
 export const listItemAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const ListItemAnatomy: ComponentAnatomy<    {}, {}>;
-
 export { ListItemSlots }
 
 // @public
-export const listItemStyleRules: StyleRules;
+export const listItemStyleRules: StyleRulesFor<typeof listItemDocumentation>;
 
 // @public
 export const listItemTemplate: (ds: DesignSystem) => ElementViewTemplate<ListItem>;
@@ -1336,7 +1110,7 @@ export const listItemTemplateStyles: ElementStyles;
 export { ListSlots }
 
 // @public
-export const listStyleRules: StyleRules;
+export const listStyleRules: StyleRulesFor<typeof listDocumentation>;
 
 // @public
 export const listTemplate: (ds: DesignSystem) => ElementViewTemplate<List>;
@@ -1358,11 +1132,6 @@ export class Menu extends FASTElement implements MenuElement {
 
 // @public
 export const menuAestheticStyles: ElementStyles;
-
-// @public (undocumented)
-export const MenuAnatomy: ComponentAnatomy<    {
-submenu: string;
-}, {}>;
 
 // @public
 export class MenuItem extends FASTElement implements MenuItemElement {
@@ -1395,18 +1164,6 @@ export class MenuItem extends FASTElement implements MenuItemElement {
 // @public
 export const menuItemAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const MenuItemAnatomy: ComponentAnatomy<    {
-type: {
-item: string;
-checkbox: string;
-radio: string;
-};
-checked: string;
-disabled: string;
-expanded: string;
-}, any>;
-
 export { MenuItemParts }
 
 export { MenuItemSlots }
@@ -1422,7 +1179,7 @@ export const MenuItemStatics: {
 export type MenuItemStatics = ValuesOf<typeof MenuItemStatics>;
 
 // @public
-export const menuItemStyleRules: StyleRules;
+export const menuItemStyleRules: StyleRulesFor<typeof menuItemDocumentation>;
 
 // @public
 export const menuItemTemplate: (ds: DesignSystem) => ElementViewTemplate<MenuItem>;
@@ -1431,7 +1188,7 @@ export const menuItemTemplate: (ds: DesignSystem) => ElementViewTemplate<MenuIte
 export const menuItemTemplateStyles: ElementStyles;
 
 // @public
-export const menuStyleRules: StyleRules;
+export const menuStyleRules: StyleRulesFor<typeof menuDocumentation>;
 
 // @public
 export const menuTemplate: (ds: DesignSystem) => ElementViewTemplate<Menu>;
@@ -1460,15 +1217,6 @@ export class NumberField extends BaseTextInput<NumberFieldController> implements
 // @public
 export const numberFieldAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const NumberFieldAnatomy: ComponentAnatomy<    {
-hideStep: string;
-hideLabel: string;
-disabled: string;
-readOnly: string;
-required: string;
-}, Record<"label" | "control" | "root" | "controls" | "stepUp" | "stepDown", string>>;
-
 // @public
 export const NumberFieldStatics: {
     readonly stepDown: "number-field-step-down-icon";
@@ -1479,7 +1227,7 @@ export const NumberFieldStatics: {
 export type NumberFieldStatics = ValuesOf<typeof NumberFieldStatics>;
 
 // @public
-export const numberFieldStyleRules: StyleRules;
+export const numberFieldStyleRules: StyleRulesFor<typeof numberFieldDocumentation>;
 
 // @public
 export const numberFieldTemplate: (ds: DesignSystem) => ElementViewTemplate<NumberField>;
@@ -1557,60 +1305,6 @@ export class Picker extends BaseFormControl implements PickerElement {
 // @public
 export const pickerAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const PickerAnatomy: ComponentAnatomy<    {
-open: string;
-multiple: string;
-freeform: string;
-loading: string;
-readOnly: string;
-disabled: string;
-required: string;
-hideLabel: string;
-}, BindingPartSelectorsFor<    {
-readonly parts: {
-readonly label: {
-readonly description: "The `label` slot or `label` attribute text in a `<label for>` that names the control.";
-};
-readonly root: {
-readonly description: "The box of the field, around the values and the input.";
-readonly interactive: true;
-readonly indicatesFocus: true;
-readonly parts: {
-readonly values: {
-readonly description: "The list of the values (`role=\"list\"`), before the input, in multiple selection.";
-};
-readonly value: {
-readonly description: "A value in the list (`role=\"listitem\"`).";
-};
-readonly valueLabel: {
-readonly description: "The label of a value.";
-};
-readonly valueRemove: {
-readonly description: "The button that removes a value, for the pointer.";
-};
-readonly control: {
-readonly description: "The native input (`role=\"combobox\"`), which has the focus.";
-};
-readonly indicator: {
-readonly description: "The indicator that it opens.";
-};
-};
-};
-readonly popup: {
-readonly description: "The popup, a popover anchored to the root, with the listbox and the status.";
-readonly parts: {
-readonly listbox: {
-readonly description: "The list of the options (`role=\"listbox\"`).";
-};
-readonly status: {
-readonly description: "The status of the popup (`role=\"status\"`): loading or no results.";
-};
-};
-};
-};
-}>>;
-
 // @public
 export const PickerStatics: {
     readonly indicator: "picker-indicator";
@@ -1621,7 +1315,7 @@ export const PickerStatics: {
 export type PickerStatics = ValuesOf<typeof PickerStatics>;
 
 // @public
-export const pickerStyleRules: StyleRules;
+export const pickerStyleRules: StyleRulesFor<typeof pickerDocumentation>;
 
 // @public
 export const pickerTemplate: (ds: DesignSystem) => ElementViewTemplate<Picker>;
@@ -1636,13 +1330,6 @@ export class Progress extends BaseProgress {
 // @public
 export const progressAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const ProgressAnatomy: ComponentAnatomy<    {}, {
-determinate: string;
-indeterminate: string;
-indicator: string;
-}>;
-
 export { ProgressParts }
 
 // @public
@@ -1652,20 +1339,12 @@ export class ProgressRing extends BaseProgress {
 // @public
 export const progressRingAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const ProgressRingAnatomy: ComponentAnatomy<    {}, {
-determinate: string;
-indeterminate: string;
-indicator: string;
-background: string;
-}>;
-
 export { ProgressRingParts }
 
 export { ProgressRingSlots }
 
 // @public
-export const progressRingStyleRules: StyleRules;
+export const progressRingStyleRules: StyleRulesFor<typeof progressRingDocumentation>;
 
 // @public
 export const progressRingTemplate: (ds: DesignSystem) => ElementViewTemplate<ProgressRing>;
@@ -1676,7 +1355,7 @@ export const progressRingTemplateStyles: ElementStyles;
 export { ProgressSlots }
 
 // @public
-export const progressStyleRules: StyleRules;
+export const progressStyleRules: StyleRulesFor<typeof progressDocumentation>;
 
 // @public
 export const progressTemplate: (ds: DesignSystem) => ElementViewTemplate<Progress>;
@@ -1698,15 +1377,6 @@ export class Radio extends BaseCheckable<RadioController> implements RadioElemen
 
 // @public
 export const radioAestheticStyles: ElementStyles;
-
-// @public (undocumented)
-export const RadioAnatomy: ComponentAnatomy<    {
-groupReadOnly: string;
-groupDisabled: string;
-hideLabel: string;
-checked: string;
-disabled: string;
-}, any>;
 
 // @public
 export class RadioGroup extends BaseFormControl implements RadioGroupElement {
@@ -1748,23 +1418,8 @@ export class RadioGroup extends BaseFormControl implements RadioGroupElement {
 // @public
 export const radioGroupAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const RadioGroupAnatomy: ComponentAnatomy<    {
-hideLabel: string;
-orientation: {
-horizontal: string;
-vertical: string;
-};
-readOnly: string;
-disabled: string;
-required: string;
-}, {
-label: string;
-positioningRegion: string;
-}>;
-
 // @public
-export const radioGroupStyleRules: StyleRules;
+export const radioGroupStyleRules: StyleRulesFor<typeof radioGroupDocumentation>;
 
 // @public
 export const radioGroupTemplate: (ds: DesignSystem) => ElementViewTemplate<RadioGroup>;
@@ -1781,7 +1436,7 @@ export const RadioStatics: {
 export type RadioStatics = ValuesOf<typeof RadioStatics>;
 
 // @public
-export const radioStyleRules: StyleRules;
+export const radioStyleRules: StyleRulesFor<typeof radioDocumentation>;
 
 // @public
 export const radioTemplate: (ds: DesignSystem) => ElementViewTemplate<Radio>;
@@ -1802,16 +1457,8 @@ export class Search extends BaseTextInput<SearchController> implements SearchEle
 // @public
 export const searchAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const SearchAnatomy: ComponentAnatomy<    {
-hideLabel: string;
-disabled: string;
-readOnly: string;
-required: string;
-}, Record<"label" | "control" | "root" | "inputWrapper" | "clearButton", string>>;
-
 // @public
-export const searchStyleRules: StyleRules;
+export const searchStyleRules: StyleRulesFor<typeof searchDocumentation>;
 
 // @public
 export const searchTemplate: (ds: DesignSystem) => ElementViewTemplate<Search>;
@@ -1861,37 +1508,6 @@ export class Select extends BaseFormControl implements SelectElement {
 // @public
 export const selectAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const SelectAnatomy: ComponentAnatomy<    {
-open: string;
-readOnly: string;
-disabled: string;
-required: string;
-hideLabel: string;
-}, BindingPartSelectorsFor<    {
-readonly parts: {
-readonly label: {
-readonly description: "The `label` slot or `label` attribute text that names the select.";
-};
-readonly control: {
-readonly description: "The combobox, which has the focus and shows the selected option.";
-readonly interactive: true;
-readonly indicatesFocus: true;
-readonly parts: {
-readonly selectedValue: {
-readonly description: "The text of the selected option, in the control.";
-};
-readonly indicator: {
-readonly description: "The indicator that it opens, in the control.";
-};
-};
-};
-readonly listbox: {
-readonly description: "The popup of the options (`role=\"listbox\"`), a popover anchored to the control.";
-};
-};
-}>>;
-
 // @public
 export const SelectStatics: {
     readonly indicator: "select-indicator";
@@ -1901,7 +1517,7 @@ export const SelectStatics: {
 export type SelectStatics = ValuesOf<typeof SelectStatics>;
 
 // @public
-export const selectStyleRules: StyleRules;
+export const selectStyleRules: StyleRulesFor<typeof selectDocumentation>;
 
 // @public
 export const selectTemplate: (ds: DesignSystem) => ElementViewTemplate<Select>;
@@ -1920,22 +1536,10 @@ export class Skeleton extends FASTElement implements SkeletonElement {
 // @public
 export const skeletonAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const SkeletonAnatomy: ComponentAnatomy<    {
-shape: {
-rect: string;
-circle: string;
-};
-shimmer: string;
-}, {
-shimmer: string;
-pattern: string;
-}>;
-
 export { SkeletonParts }
 
 // @public
-export const skeletonStyleRules: StyleRules;
+export const skeletonStyleRules: StyleRulesFor<typeof skeletonDocumentation>;
 
 // @public
 export const skeletonTemplate: (ds: DesignSystem) => ElementViewTemplate<Skeleton>;
@@ -2004,17 +1608,6 @@ export class Slider extends BaseFormControl implements SliderElement {
 // @public
 export const sliderAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const SliderAnatomy: ComponentAnatomy<    {
-orientation: {
-horizontal: string;
-vertical: string;
-};
-readOnly: string;
-disabled: string;
-hideLabel: string;
-}, any>;
-
 // @public
 export class SliderLabel extends FASTElement implements SliderLabelElement {
     hideMark: boolean;
@@ -2028,23 +1621,10 @@ export class SliderLabel extends FASTElement implements SliderLabelElement {
 // @public
 export const sliderLabelAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const SliderLabelAnatomy: ComponentAnatomy<    {
-orientation: {
-horizontal: string;
-vertical: string;
-};
-hideMark: string;
-}, {
-container: string;
-mark: string;
-content: string;
-}>;
-
 export { SliderLabelParts }
 
 // @public
-export const sliderLabelStyleRules: StyleRules;
+export const sliderLabelStyleRules: StyleRulesFor<typeof sliderLabelDocumentation>;
 
 // @public
 export const sliderLabelTemplate: (ds: DesignSystem) => ElementViewTemplate<SliderLabel>;
@@ -2057,7 +1637,7 @@ export { SliderParts }
 export { SliderSlots }
 
 // @public
-export const sliderStyleRules: StyleRules;
+export const sliderStyleRules: StyleRulesFor<typeof sliderDocumentation>;
 
 // @public
 export const sliderTemplate: (ds: DesignSystem) => ElementViewTemplate<Slider>;
@@ -2089,17 +1669,8 @@ export class Switch extends BaseCheckable<SwitchController> implements SwitchEle
 // @public
 export const switchAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const SwitchAnatomy: ComponentAnatomy<    {
-readOnly: string;
-required: string;
-hideLabel: string;
-checked: string;
-disabled: string;
-}, any>;
-
 // @public
-export const switchStyleRules: StyleRules;
+export const switchStyleRules: StyleRulesFor<typeof switchDocumentation>;
 
 // @public
 export const switchTemplate: (ds: DesignSystem) => ElementViewTemplate<Switch>;
@@ -2125,12 +1696,6 @@ export class Tab extends FASTElement implements TabElement {
 // @public
 export const tabAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const TabAnatomy: ComponentAnatomy<    {
-selected: string;
-disabled: string;
-}, any>;
-
 // @public
 export class Tablist extends FASTElement implements TablistElement {
     // (undocumented)
@@ -2154,18 +1719,10 @@ export class Tablist extends FASTElement implements TablistElement {
 // @public
 export const tablistAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const TablistAnatomy: ComponentAnatomy<    {
-orientation: {
-horizontal: string;
-vertical: string;
-};
-}, {}>;
-
 export { TablistSlots }
 
 // @public
-export const tablistStyleRules: StyleRules;
+export const tablistStyleRules: StyleRulesFor<typeof tablistDocumentation>;
 
 // @public
 export const tablistTemplate: (ds: DesignSystem) => ElementViewTemplate<Tablist>;
@@ -2183,13 +1740,10 @@ export class TabPanel extends FASTElement implements TabPanelElement {
 // @public
 export const tabPanelAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const TabPanelAnatomy: ComponentAnatomy<    {}, {}>;
-
 export { TabPanelSlots }
 
 // @public
-export const tabPanelStyleRules: StyleRules;
+export const tabPanelStyleRules: StyleRulesFor<typeof tabPanelDocumentation>;
 
 // @public
 export const tabPanelTemplate: (ds: DesignSystem) => ElementViewTemplate<TabPanel>;
@@ -2202,7 +1756,7 @@ export { TabParts }
 export { TabSlots }
 
 // @public
-export const tabStyleRules: StyleRules;
+export const tabStyleRules: StyleRulesFor<typeof tabDocumentation>;
 
 // @public
 export const tabTemplate: (ds: DesignSystem) => ElementViewTemplate<Tab>;
@@ -2226,22 +1780,8 @@ export class TextArea extends BaseTextInput<TextAreaController> implements TextA
 // @public
 export const textAreaAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const TextAreaAnatomy: ComponentAnatomy<    {
-resize: {
-none: string;
-both: string;
-horizontal: string;
-vertical: string;
-};
-hideLabel: string;
-disabled: string;
-readOnly: string;
-required: string;
-}, Record<"label" | "control", string>>;
-
 // @public
-export const textAreaStyleRules: StyleRules;
+export const textAreaStyleRules: StyleRulesFor<typeof textAreaDocumentation>;
 
 // @public
 export const textAreaTemplate: (ds: DesignSystem) => ElementViewTemplate<TextArea>;
@@ -2264,23 +1804,8 @@ export class TextField extends BaseTextInput<TextFieldController> implements Tex
 // @public
 export const textFieldAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const TextFieldAnatomy: ComponentAnatomy<    {
-type: {
-text: string;
-email: string;
-password: string;
-tel: string;
-url: string;
-};
-hideLabel: string;
-disabled: string;
-readOnly: string;
-required: string;
-}, Record<"label" | "control" | "root", string>>;
-
 // @public
-export const textFieldStyleRules: StyleRules;
+export const textFieldStyleRules: StyleRulesFor<typeof textFieldDocumentation>;
 
 // @public
 export const textFieldTemplate: (ds: DesignSystem) => ElementViewTemplate<TextField>;
@@ -2318,22 +1843,12 @@ export class Toolbar extends FASTElement implements ToolbarElement {
 // @public
 export const toolbarAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const ToolbarAnatomy: ComponentAnatomy<    {
-orientation: {
-horizontal: string;
-vertical: string;
-};
-}, {
-positioningRegion: string;
-}>;
-
 export { ToolbarParts }
 
 export { ToolbarSlots }
 
 // @public
-export const toolbarStyleRules: StyleRules;
+export const toolbarStyleRules: StyleRulesFor<typeof toolbarDocumentation>;
 
 // @public
 export const toolbarTemplate: (ds: DesignSystem) => ElementViewTemplate<Toolbar>;
@@ -2361,27 +1876,8 @@ export class Tooltip extends FASTElement implements TooltipElement {
 // @public
 export const tooltipAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const TooltipAnatomy: ComponentAnatomy<    {
-open: string;
-placement: {
-above: string;
-aboveStart: string;
-aboveEnd: string;
-below: string;
-belowStart: string;
-belowEnd: string;
-before: string;
-beforeTop: string;
-beforeBottom: string;
-after: string;
-afterTop: string;
-afterBottom: string;
-};
-}, {}>;
-
 // @public
-export const tooltipStyleRules: StyleRules;
+export const tooltipStyleRules: StyleRulesFor<typeof tooltipDocumentation>;
 
 // @public
 export const tooltipTemplate: (ds: DesignSystem) => ElementViewTemplate<Tooltip>;
@@ -2419,34 +1915,6 @@ export class TreeItem extends FASTElement implements TreeItemElement {
 // @public
 export const treeItemAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const TreeItemAnatomy: ComponentAnatomy<    {
-expanded: string;
-selected: string;
-disabled: string;
-nested: string;
-}, BindingPartSelectorsFor<    {
-readonly description: "The row is the `control` part; child items live in the `items` group.";
-readonly parts: {
-readonly control: {
-readonly description: "The row: expand button, optional `start` and `end`, and the label.";
-readonly interactive: true;
-readonly indicatesFocus: true;
-readonly parts: {
-readonly expandCollapseButton: {
-readonly description: "Expands or collapses an item that has children; hidden when it has none.";
-};
-readonly content: {
-readonly description: "The default slot label.";
-};
-};
-};
-readonly items: {
-readonly description: "The child items (`role=\"group\"`), hidden while collapsed.";
-};
-};
-}>>;
-
 // @public
 export const TreeItemStatics: {
     readonly expandCollapse: "tree-item-expand-collapse-icon";
@@ -2456,7 +1924,7 @@ export const TreeItemStatics: {
 export type TreeItemStatics = ValuesOf<typeof TreeItemStatics>;
 
 // @public
-export const treeItemStyleRules: StyleRules;
+export const treeItemStyleRules: StyleRulesFor<typeof treeItemDocumentation>;
 
 // @public
 export const treeItemTemplate: (ds: DesignSystem) => ElementViewTemplate<TreeItem>;
@@ -2479,11 +1947,8 @@ export class TreeView extends FASTElement implements TreeViewElement {
 // @public
 export const treeViewAestheticStyles: ElementStyles;
 
-// @public (undocumented)
-export const TreeViewAnatomy: ComponentAnatomy<    {}, {}>;
-
 // @public
-export const treeViewStyleRules: StyleRules;
+export const treeViewStyleRules: StyleRulesFor<typeof treeViewDocumentation>;
 
 // @public
 export const treeViewTemplate: (ds: DesignSystem) => ElementViewTemplate<TreeView>;

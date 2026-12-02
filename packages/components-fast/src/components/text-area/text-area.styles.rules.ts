@@ -1,13 +1,13 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { textAreaDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { TextAreaAnatomy } from "./text-area.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof textAreaDocumentation> = [
     {
         treatments: [tokens.typography.ramp.default.treatments.base],
         properties: {
@@ -16,13 +16,13 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: TextAreaAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textLabel],
     },
     {
         target : {
-            part: TextAreaAnatomy.parts.control,
+            part: "control",
         },
         treatments: [tokens.treatments.inputControl],
     },

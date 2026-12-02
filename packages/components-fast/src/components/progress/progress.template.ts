@@ -1,19 +1,7 @@
 import { type ElementViewTemplate, html, when } from "@microsoft/fast-element";
-import {
-    progressDocumentation,
-    ProgressParts,
-    progressPercent,
-    ProgressSlots,
-    progressWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { ProgressParts, progressPercent, ProgressSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Progress } from "./progress.js";
-
-/**
- * @public
- */
-export const ProgressAnatomy = documentationToComponentAnatomy(progressDocumentation, progressWebBinding);
 
 /**
  * Default Progress template. The percent complete is the `--percent-complete` custom property of the `determinate` part, for the styles.

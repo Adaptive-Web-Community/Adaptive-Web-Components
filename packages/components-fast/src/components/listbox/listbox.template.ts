@@ -1,13 +1,7 @@
 import { elements, type ElementViewTemplate, html, slotted } from "@microsoft/fast-element";
-import { listboxDocumentation, ListboxParts, ListboxSlots, listboxWebBinding } from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { ListboxParts, ListboxSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Listbox } from "./listbox.js";
-
-/**
- * @public
- */
-export const ListboxAnatomy = documentationToComponentAnatomy(listboxDocumentation, listboxWebBinding);
 
 /**
  * Default Listbox template: the label, which names the listbox through its `ElementInternals`, and the box of the options.

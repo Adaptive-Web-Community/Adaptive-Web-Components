@@ -1,21 +1,19 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { breadcrumbItemDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { BreadcrumbItemAnatomy } from "./breadcrumb-item.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof breadcrumbItemDocumentation> = [
     {
         treatments: [tokens.treatments.textPlain],
     },
     {
         target : {
-            part: BreadcrumbItemAnatomy.parts.control,
+            part: "control",
         },
         treatments: [
             tokens.shape.treatments.control,
@@ -24,23 +22,23 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            contextCondition: BreadcrumbItemAnatomy.conditions.noHref,
-            part: BreadcrumbItemAnatomy.parts.control,
+            interactive: false,
+            part: "control",
         },
         treatments: [tokens.color.neutral.treatments.foregroundStrongElement],
     },
     {
         target : {
-            contextCondition: BreadcrumbItemAnatomy.interactivity?.interactive,
-            part: BreadcrumbItemAnatomy.parts.control,
-            partCondition: BreadcrumbItemAnatomy.conditions.current,
+            interactive: true,
+            part: "control",
+            partConditions: { current: true },
         },
         treatments: [tokens.color.neutral.treatments.foregroundStrongElement],
     },
     {
         target : {
-            contextCondition: BreadcrumbItemAnatomy.interactivity?.interactive,
-            part: BreadcrumbItemAnatomy.parts.control,
+            interactive: true,
+            part: "control",
         },
         treatments: [tokens.color.accent.treatments.foregroundReadableControl],
     },

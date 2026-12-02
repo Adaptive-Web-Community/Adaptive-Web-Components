@@ -2,9 +2,7 @@ export { Search } from "./search.js";
 export { composeSearch } from "./search.compose.js";
 export {
     templateStyles as searchTemplateStyles,
-    aestheticStyles as searchAestheticStyles,
-} from "./search.styles.js";
+    aestheticStyles as searchAestheticStyles } from "./search.styles.js";
 export {
-    styleRules as searchStyleRules,
-} from "./search.styles.rules.js";
-export { template as searchTemplate, SearchAnatomy } from "./search.template.js";
+    styleRules as searchStyleRules } from "./search.styles.rules.js";
+export { template as searchTemplate } from "./search.template.js";

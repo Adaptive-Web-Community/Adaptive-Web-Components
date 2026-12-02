@@ -1,12 +1,5 @@
 import { elements, type ElementViewTemplate, html, slotted } from "@microsoft/fast-element";
-import {
-    checkboxDocumentation,
-    CheckboxParts,
-    CheckboxSlots,
-    checkboxWebBinding,
-    type ValuesOf,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { CheckboxParts, CheckboxSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { Checkbox } from "./checkbox.js";
@@ -25,11 +18,6 @@ export const CheckboxStatics = {
  * @public
  */
 export type CheckboxStatics = ValuesOf<typeof CheckboxStatics>;
-
-/**
- * @public
- */
-export const CheckboxAnatomy = documentationToComponentAnatomy(checkboxDocumentation, checkboxWebBinding);
 
 /**
  * Default Checkbox template. The element is the checkbox, and its label names it.

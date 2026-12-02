@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { sliderDocumentation, sliderSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles } from "../../styles/styles.js";
 import { Slider } from "./slider.js";
 import { aestheticStyles, templateStyles } from "./slider.styles.js";
-import { SliderAnatomy, template } from "./slider.template.js";
+import { template } from "./slider.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, aestheticStyles];
 
@@ -14,7 +15,7 @@ export function composeSlider(
     ds: DesignSystem,
     options?: ComposeOptions<Slider>
 ): Promise<FASTElementDefinition<typeof Slider>> {
-    const styles = ds.assembleStyles(defaultStyles, SliderAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, sliderDocumentation.structure, sliderSelectors, options);
 
     return FASTElementDefinition.compose(Slider, {
         name: `${ds.prefix}-slider`,

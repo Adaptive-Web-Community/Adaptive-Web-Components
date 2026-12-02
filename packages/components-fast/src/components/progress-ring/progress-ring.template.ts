@@ -1,19 +1,11 @@
 import { type ElementViewTemplate, html, when } from "@microsoft/fast-element";
-import {
-    progressPercent,
-    progressRingDocumentation,
-    ProgressRingParts,
-    ProgressRingSlots,
-    progressRingWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { progressPercent, ProgressRingParts, ProgressRingSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { ProgressRing } from "./progress-ring.js";
 
 /**
  * @public
  */
-export const ProgressRingAnatomy = documentationToComponentAnatomy(progressRingDocumentation, progressRingWebBinding);
 
 const indicator = html<ProgressRing>`
     <svg viewBox="0 0 16 16" class="progress">

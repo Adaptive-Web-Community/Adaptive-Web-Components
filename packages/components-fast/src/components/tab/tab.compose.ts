@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { tabDocumentation, tabSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles } from "../../styles/styles.js";
 import { Tab } from "./tab.js";
 import { aestheticStyles, templateStyles } from "./tab.styles.js";
-import { TabAnatomy, template } from "./tab.template.js";
+import { template } from "./tab.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, aestheticStyles];
 
@@ -14,7 +15,7 @@ export function composeTab(
     ds: DesignSystem,
     options?: ComposeOptions<Tab>
 ): Promise<FASTElementDefinition<typeof Tab>> {
-    const styles = ds.assembleStyles(defaultStyles, TabAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, tabDocumentation.structure, tabSelectors, options);
 
     return FASTElementDefinition.compose(Tab, {
         name: `${ds.prefix}-tab`,

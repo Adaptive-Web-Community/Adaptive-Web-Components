@@ -1,17 +1,7 @@
 import { type ElementViewTemplate, html, when } from "@microsoft/fast-element";
-import {
-    skeletonDocumentation,
-    SkeletonParts,
-    skeletonWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { SkeletonParts } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Skeleton } from "./skeleton.js";
-
-/**
- * @public
- */
-export const SkeletonAnatomy = documentationToComponentAnatomy(skeletonDocumentation, skeletonWebBinding);
 
 /**
  * Default Skeleton template.

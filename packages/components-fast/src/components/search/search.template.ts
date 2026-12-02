@@ -1,13 +1,7 @@
 import { elements, type ElementViewTemplate, html, ref, slotted } from "@microsoft/fast-element";
-import { searchDocumentation, SearchParts, SearchSlots, searchWebBinding } from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { SearchParts, SearchSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Search } from "./search.js";
-
-/**
- * @public
- */
-export const SearchAnatomy = documentationToComponentAnatomy(searchDocumentation, searchWebBinding);
 
 /**
  * Default Search template: the label, the native `<input type="search">`, whose attributes the element's controller writes, and the clear

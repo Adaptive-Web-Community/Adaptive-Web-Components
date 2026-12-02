@@ -1,26 +1,7 @@
 import { type ElementViewTemplate, html, ref } from "@microsoft/fast-element";
-import {
-    anchorDocumentation,
-    AnchorParts,
-    AnchorSlots,
-    anchorWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { AnchorParts, AnchorSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Anchor } from "./anchor.js";
-
-const anchorAnatomyBase = documentationToComponentAnatomy(anchorDocumentation, anchorWebBinding);
-
-/**
- * @public
- */
-export const AnchorAnatomy = {
-    ...anchorAnatomyBase,
-    conditions: {
-        ...anchorAnatomyBase.conditions,
-        noHref: ":not([href])",
-    },
-};
 
 /**
  * Default Anchor template: a native link, which has the element's link attributes and, through the

@@ -1,12 +1,5 @@
 import { elements, type ElementViewTemplate, html, ref, slotted } from "@microsoft/fast-element";
-import {
-    pickerDocumentation,
-    PickerParts,
-    PickerSlots,
-    pickerWebBinding,
-    type ValuesOf,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { PickerParts, PickerSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { Picker } from "./picker.js";
@@ -25,11 +18,6 @@ export const PickerStatics = {
  * @public
  */
 export type PickerStatics = ValuesOf<typeof PickerStatics>;
-
-/**
- * @public
- */
-export const PickerAnatomy = documentationToComponentAnatomy(pickerDocumentation, pickerWebBinding);
 
 /**
  * Default Picker template: the label, a native label of the input; the field, with the values, which the element's controller renders, and the native input, whose state the

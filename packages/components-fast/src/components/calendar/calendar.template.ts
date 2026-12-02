@@ -1,6 +1,5 @@
 import { elements, type ElementViewTemplate, html, ref, slotted } from "@microsoft/fast-element";
-import { calendarDocumentation, CalendarParts, CalendarSlots, calendarWebBinding, type ValuesOf } from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { CalendarParts, CalendarSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { Calendar } from "./calendar.js";
@@ -19,11 +18,6 @@ export const CalendarStatics = {
  * @public
  */
 export type CalendarStatics = ValuesOf<typeof CalendarStatics>;
-
-/**
- * @public
- */
-export const CalendarAnatomy = documentationToComponentAnatomy(calendarDocumentation, calendarWebBinding);
 
 /**
  * Default Calendar template: the label; the buttons and the title; and the grid of the days, which the element's controller renders, named

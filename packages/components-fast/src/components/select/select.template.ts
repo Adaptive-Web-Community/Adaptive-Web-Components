@@ -1,12 +1,5 @@
 import { elements, type ElementViewTemplate, html, ref, slotted } from "@microsoft/fast-element";
-import {
-    selectDocumentation,
-    SelectParts,
-    SelectSlots,
-    selectWebBinding,
-    type ValuesOf,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { SelectParts, SelectSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { Select } from "./select.js";
@@ -24,11 +17,6 @@ export const SelectStatics = {
  * @public
  */
 export type SelectStatics = ValuesOf<typeof SelectStatics>;
-
-/**
- * @public
- */
-export const SelectAnatomy = documentationToComponentAnatomy(selectDocumentation, selectWebBinding);
 
 /**
  * Default Select template: the combobox, which shows the selected option, and the popup of the options next to it. The element's controller

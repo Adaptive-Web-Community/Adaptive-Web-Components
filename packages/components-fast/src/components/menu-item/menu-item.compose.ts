@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { menuItemDocumentation, menuItemSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from '../../styles/styles.js';
 import { MenuItem } from "./menu-item.js";
 import { aestheticStyles, templateStyles } from "./menu-item.styles.js";
-import { MenuItemAnatomy, MenuItemStatics, template } from "./menu-item.template.js";
+import { MenuItemStatics, template } from "./menu-item.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -37,7 +38,7 @@ export function composeMenuItem(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, MenuItemAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, menuItemDocumentation.structure, menuItemSelectors, options);
 
     return FASTElementDefinition.compose(MenuItem, {
         name: `${ds.prefix}-menu-item`,

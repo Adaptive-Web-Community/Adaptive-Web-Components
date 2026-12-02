@@ -1,19 +1,7 @@
 import { elements, type ElementViewTemplate, html, ref, slotted } from "@microsoft/fast-element";
-import {
-    sliderDocumentation,
-    SliderParts,
-    sliderPercent,
-    SliderSlots,
-    sliderWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { SliderParts, sliderPercent, SliderSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Slider } from "./slider.js";
-
-/**
- * @public
- */
-export const SliderAnatomy = documentationToComponentAnatomy(sliderDocumentation, sliderWebBinding);
 
 /**
  * Default Slider template: the label, which names the slider through its `ElementInternals`, and the track, the slider labels, and the

@@ -1,17 +1,7 @@
 import { type ElementViewTemplate, html } from "@microsoft/fast-element";
-import {
-    sliderLabelDocumentation,
-    SliderLabelParts,
-    sliderLabelWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { SliderLabelParts } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { SliderLabel } from "./slider-label.js";
-
-/**
- * @public
- */
-export const SliderLabelAnatomy = documentationToComponentAnatomy(sliderLabelDocumentation, sliderLabelWebBinding);
 
 /**
  * Default Slider Label template: the mark and the content, placed by the `--slider-label-position` custom property.

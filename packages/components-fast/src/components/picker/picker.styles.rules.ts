@@ -1,15 +1,13 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { pickerDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { PickerAnatomy } from "./picker.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof pickerDocumentation> = [
     {
         properties: {
             gap: tokens.density.control.vertical.gap,
@@ -17,31 +15,31 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: PickerAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textLabel],
     },
     {
         target : {
-            part: PickerAnatomy.parts.root,
+            part: "root",
         },
         treatments: [tokens.treatments.inputControl],
     },
     {
         target : {
-            part: PickerAnatomy.parts.popup,
+            part: "popup",
         },
         treatments: [tokens.treatments.flyout],
     },
     {
         target : {
-            part: PickerAnatomy.parts.listbox,
+            part: "listbox",
         },
         treatments: [tokens.density.controlList.treatment],
     },
     {
         target : {
-            part: PickerAnatomy.parts.status,
+            part: "status",
         },
         treatments: [tokens.density.controlList.treatment],
     },

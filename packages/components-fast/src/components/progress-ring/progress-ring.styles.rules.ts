@@ -1,15 +1,13 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { progressRingDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { ProgressRingAnatomy } from "./progress-ring.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof progressRingDocumentation> = [
     {
         properties: {
             foregroundFill: { rest: tokens.color.neutral.fill.subtle }
@@ -17,7 +15,7 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: ProgressRingAnatomy.parts.indicator,
+            part: "indicator",
         },
         properties: {
             foregroundFill: { rest: tokens.color.accent.fill.readable }

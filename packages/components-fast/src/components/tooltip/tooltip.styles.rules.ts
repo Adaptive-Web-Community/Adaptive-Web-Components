@@ -1,6 +1,5 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { tooltipDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
 
 /**
@@ -8,7 +7,7 @@ import { tokens } from "../../styles/tokens.js";
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof tooltipDocumentation> = [
     {
         treatments: [
             tokens.shape.treatments.control,

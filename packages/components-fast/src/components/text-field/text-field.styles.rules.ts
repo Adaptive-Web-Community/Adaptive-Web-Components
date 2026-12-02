@@ -1,13 +1,13 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { textFieldDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { TextFieldAnatomy } from "./text-field.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof textFieldDocumentation> = [
     {
         treatments: [tokens.typography.ramp.default.treatments.base],
         properties: {
@@ -16,19 +16,19 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: TextFieldAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textLabel],
     },
     {
         target : {
-            part: TextFieldAnatomy.parts.root,
+            part: "root",
         },
         treatments: [tokens.treatments.inputAutofillControl],
     },
     {
         target : {
-            part: TextFieldAnatomy.parts.control,
+            part: "control",
         },
         treatments: [tokens.density.control.treatment.autofillInner],
     },

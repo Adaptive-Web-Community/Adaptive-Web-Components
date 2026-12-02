@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { selectDocumentation, selectSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles, svgIconStyles } from '../../styles/styles.js';
 import { Select } from "./select.js";
 import { aestheticStyles, templateStyles } from "./select.styles.js";
-import { SelectAnatomy, SelectStatics, template } from "./select.template.js";
+import { SelectStatics, template } from "./select.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, svgIconStyles, aestheticStyles];
 
@@ -23,7 +24,7 @@ export function composeSelect(
         }
     }
 
-    const styles = ds.assembleStyles(defaultStyles, SelectAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, selectDocumentation.structure, selectSelectors, options);
 
     return FASTElementDefinition.compose(Select, {
         name: `${ds.prefix}-select`,

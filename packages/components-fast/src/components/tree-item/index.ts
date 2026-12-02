@@ -2,9 +2,7 @@ export { TreeItem } from "./tree-item.js";
 export { composeTreeItem } from "./tree-item.compose.js";
 export {
     templateStyles as treeItemTemplateStyles,
-    aestheticStyles as treeItemAestheticStyles,
-} from "./tree-item.styles.js";
+    aestheticStyles as treeItemAestheticStyles } from "./tree-item.styles.js";
 export {
-    styleRules as treeItemStyleRules,
-} from "./tree-item.styles.rules.js";
-export { template as treeItemTemplate, TreeItemAnatomy, TreeItemStatics } from "./tree-item.template.js";
+    styleRules as treeItemStyleRules } from "./tree-item.styles.rules.js";
+export { template as treeItemTemplate, TreeItemStatics } from "./tree-item.template.js";

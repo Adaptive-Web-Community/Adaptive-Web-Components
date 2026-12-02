@@ -1,6 +1,5 @@
 import { children, elements, type ElementViewTemplate, html } from "@microsoft/fast-element";
-import { treeItemDocumentation, TreeItemParts, TreeItemSlots, treeItemWebBinding, type ValuesOf } from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { TreeItemParts, TreeItemSlots, type ValuesOf } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import { staticallyCompose } from "../../utilities/template-helpers.js";
 import type { TreeItem } from "./tree-item.js";
@@ -18,11 +17,6 @@ export const TreeItemStatics = {
  * @public
  */
 export type TreeItemStatics = ValuesOf<typeof TreeItemStatics>;
-
-/**
- * @public
- */
-export const TreeItemAnatomy = documentationToComponentAnatomy(treeItemDocumentation, treeItemWebBinding);
 
 /**
  * Default Tree Item template: the row, with the button that expands and collapses it when it has items, and the group of its items.

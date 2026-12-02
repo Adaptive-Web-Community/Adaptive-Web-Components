@@ -1,18 +1,7 @@
 import { elements, type ElementViewTemplate, html, slotted } from "@microsoft/fast-element";
-import {
-    toolbarDocumentation,
-    ToolbarParts,
-    ToolbarSlots,
-    toolbarWebBinding,
-} from "@adaptive-web/components-foundation";
-import { documentationToComponentAnatomy } from "@adaptive-web/adaptive-ui";
+import { ToolbarParts, ToolbarSlots } from "@adaptive-web/components-foundation";
 import { DesignSystem } from "../../design-system.js";
 import type { Toolbar } from "./toolbar.js";
-
-/**
- * @public
- */
-export const ToolbarAnatomy = documentationToComponentAnatomy(toolbarDocumentation, toolbarWebBinding);
 
 /**
  * Default Toolbar template.

@@ -1,9 +1,10 @@
 import { FASTElementDefinition } from "@microsoft/fast-element";
+import { cardDocumentation, cardSelectors } from "@adaptive-web/components-foundation";
 import { ComposeOptions, DesignSystem } from "../../design-system.js";
 import { componentBaseStyles } from "../../styles/styles.js";
 import { Card } from "./card.js";
 import { aestheticStyles, templateStyles } from "./card.styles.js";
-import { CardAnatomy, template } from "./card.template.js";
+import { template } from "./card.template.js";
 
 const defaultStyles = [componentBaseStyles, templateStyles, aestheticStyles];
 
@@ -14,7 +15,7 @@ export function composeCard(
     ds: DesignSystem,
     options?: ComposeOptions<Card>
 ): Promise<FASTElementDefinition<typeof Card>> {
-    const styles = ds.assembleStyles(defaultStyles, CardAnatomy, options);
+    const styles = ds.assembleStyles(defaultStyles, cardDocumentation.structure, cardSelectors, options);
 
     return FASTElementDefinition.compose(Card, {
         name: `${ds.prefix}-card`,

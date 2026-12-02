@@ -1,15 +1,13 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { listboxDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { ListboxAnatomy } from "./listbox.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof listboxDocumentation> = [
     {
         properties: {
             gap: tokens.density.control.vertical.gap,
@@ -17,13 +15,13 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: ListboxAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textLabel],
     },
     {
         target : {
-            part: ListboxAnatomy.parts.options,
+            part: "options",
         },
         treatments: [
             tokens.shape.treatments.control,

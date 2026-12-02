@@ -1,15 +1,13 @@
-import {
-    StyleRules,
-} from "@adaptive-web/adaptive-ui";
+import { searchDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens } from "../../styles/tokens.js";
-import { SearchAnatomy } from "./search.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof searchDocumentation> = [
     {
         treatments: [tokens.typography.ramp.default.treatments.base],
         properties: {
@@ -18,19 +16,19 @@ export const styleRules: StyleRules = [
     },
     {
         target : {
-            part: SearchAnatomy.parts.label,
+            part: "label",
         },
         treatments: [tokens.treatments.textLabel],
     },
     {
         target : {
-            part: SearchAnatomy.parts.root,
+            part: "root",
         },
         treatments: [tokens.treatments.inputControl],
     },
     {
         target : {
-            part: SearchAnatomy.parts.clearButton,
+            part: "clearButton",
         },
         treatments: [
             tokens.shape.treatments.control,

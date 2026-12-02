@@ -1,19 +1,19 @@
-import { StyleRules } from "@adaptive-web/adaptive-ui";
+import { sliderLabelDocumentation } from "@adaptive-web/components-foundation";
+import { type StyleRulesFor } from "@adaptive-web/adaptive-ui";
 import { tokens, tokenVar } from "../../styles/tokens.js";
-import { SliderLabelAnatomy } from "./slider-label.template.js";
 
 /**
  * Visual styles composed by style rules.
  * 
  * @public
  */
-export const styleRules: StyleRules = [
+export const styleRules: StyleRulesFor<typeof sliderLabelDocumentation> = [
     {
         treatments: [tokens.typography.ramp.default.treatments.minus1],
     },
     {
         target : {
-            part: SliderLabelAnatomy.parts.mark,
+            part: "mark",
         },
         properties: {
             backgroundFill: { rest: tokens.color.neutral.stroke.subtle },
