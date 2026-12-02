@@ -1,6 +1,6 @@
-import { CSSNameOptions, isRef, Library, pathOf } from "design-token-library";
+import { convert, CSSNameOptions, DesignToken, isRef, Library, pathOf } from "design-token-library";
 import { InteractiveSet, InteractiveState, isInteractiveSet } from "../../interactive.js";
-import { atName, formatValue, propertyResolver } from "../../token-css.js";
+import { adaptiveConverters, atName, formatValue, propertyResolver } from "../../token-css.js";
 import { AdaptiveDesignToken } from "../../token-types.js";
 import { refAt } from "../../token-ref.js";
 import { isGradient, isPaint } from "../../color/paint.js";
@@ -153,7 +153,8 @@ function isContextValue(value: unknown): boolean {
  * @remarks
  * A value on a fill isn't a token of the library: it is made for the combinations that the treatments have, so the CSS of the tokens
  * has a custom property only for those that are given. Each is `--<token>-on-<fill>` at rest and `--<token>-on-<fill>-<state>` in the
- * other states that it has. A value that is given more than once is written once.
+ * other states that it has, written as the library writes a value of the type of the token. A value that is given more than once is
+ * written once.
  *
  * @param library - The library of the tokens, for the scope
  * @param values - The values on a fill, like the ones that the style rules of the components refer to, see {@link RenderedRules}
@@ -168,20 +169,36 @@ export function onFillCSS(
     options: TokenPropertiesOptions & OnFillContext
 ): string {
     const property = propertyResolver(library, options);
+    const converters = adaptiveConverters(library, options);
     const written = new Set<string>();
     let css = "";
     for (const value of values) {
-        const base = onFillProperty(property, pathOf(value.token).join("."), pathOf(value.fill).join("."));
+        const tokenName = pathOf(value.token).join(".");
+        const base = onFillProperty(property, tokenName, pathOf(value.fill).join("."));
         if (written.has(base)) {
             continue;
         }
         written.add(base);
         const set = valueOnFill(library, value, options);
+        const format = formatterOf(atName<Library.Token<DesignToken.Shape, any>>(library.tokens, tokenName), converters);
         for (const state of statesOf(set)) {
-            css += `${state === InteractiveState.rest ? base : `${base}-${state}`}:${formatValue(set[state])};`;
+            css += `${state === InteractiveState.rest ? base : `${base}-${state}`}:${format(set[state])};`;
         }
     }
     return css;
+}
+
+// Writes a value of a token in a state as the library writes a value of the type of the token: the converter of its custom type, or of
+// the standard type. A member of an interactive token is written as the converter of interactive tokens writes it.
+function formatterOf(token: Library.Token<DesignToken.Shape, any>, converters: ReturnType<typeof adaptiveConverters>): (value: unknown) => string {
+    if (token.$type === AdaptiveDesignToken.interactive) {
+        return value => converters.interactive({ rest: value })[""];
+    }
+    const converter: unknown = Reflect.get(converters, token.$type);
+    if (typeof converter === "function") {
+        return value => String(converter(value, token));
+    }
+    return value => convert(token.$type as keyof DesignToken.ReadonlyValueByType, value as never);
 }
 
 function isStyleProperty(key: string): key is StyleProperty {

@@ -217,11 +217,17 @@ describe("values on a fill", () => {
         contrast: DesignToken.Color;
         fill: InteractiveToken<DesignToken.Values.Color>;
         other: InteractiveToken<DesignToken.Values.Color>;
+        // Half of black or white for the context, as a color and as a set.
+        veil: DesignToken.Color;
+        veils: InteractiveToken<DesignToken.Values.Color>;
     }
 
     const isDark = (color: DesignToken.Values.Readonly.Color) => Number(color.components[0]) < 0.5;
+    const veil = (context: DesignToken.Values.Readonly.Color) => ({ ...hex(isDark(context) ? "#ffffff" : "#000000"), alpha: 0.5 });
     const onFillRecipes = recipes({
         contrast: (context: DesignToken.Values.Readonly.Color) => (isDark(context) ? hex("#ffffff") : hex("#000000")),
+        veil,
+        veils: (context: DesignToken.Values.Readonly.Color) => ({ rest: veil(context) }),
     });
     const t = refs<PairTokens>();
     const fills = Library.create<PairTokens>({
@@ -230,6 +236,8 @@ describe("values on a fill", () => {
         contrast: { $type: DesignToken.Type.Color, $value: onFillRecipes.contrast(t.context) },
         fill: { $type: AdaptiveDesignToken.interactive, $value: { rest: hex("#202020"), hover: hex("#e0e0e0"), disabled: hex("#808080") } },
         other: { $type: AdaptiveDesignToken.interactive, $value: { rest: hex("#e0e0e0") } },
+        veil: { $type: DesignToken.Type.Color, $value: onFillRecipes.veil(t.context) },
+        veils: { $type: AdaptiveDesignToken.interactive, $value: onFillRecipes.veils(t.context) },
     }, { types: adaptiveTokenTypes });
     const context = { context: t.context, contextStates: t.contextStates };
     const onFills = libraryTokenProperties(fills, context);
@@ -268,6 +276,12 @@ describe("values on a fill", () => {
         it("should write the custom properties of each value on a fill in each state that it has, as the library writes its tokens", () => {
             expect(onFillCSS(fills, [{ token: t.contrast, fill: t.fill }], context)).to.equal(
                 "--contrast-on-fill:#ffffff;--contrast-on-fill-hover:#000000;--contrast-on-fill-disabled:#000000;"
+            );
+        });
+
+        it("should write a value as the library writes a value of the type of its token, and a member of a set as it writes a set", () => {
+            expect(onFillCSS(fills, [{ token: t.veil, fill: t.other }, { token: t.veils, fill: t.other }], context)).to.equal(
+                "--veil-on-other:#00000080;--veils-on-other:rgba(0, 0, 0, 0.5);"
             );
         });
 
