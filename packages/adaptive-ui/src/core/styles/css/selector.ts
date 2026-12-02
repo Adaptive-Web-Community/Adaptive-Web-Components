@@ -33,9 +33,37 @@ export interface SelectorParameters extends InteractivityDefinition {
     readonly partCondition?: string;
 
     /**
+     * A part above the part, or the context, which is matched in a state of its own as well. It is how a value on the fill of a part above
+     * is in the state of that part, like the button of a tree item on the hovered control.
+     */
+    readonly above?: SelectorAbove;
+
+    /**
      * The interactive selector was not combined into this target.
      */
     readonly ignoreInteractivity?: boolean;
+}
+
+/**
+ * A part above the target, or the context, and the state it is matched in, see {@link SelectorParameters.above}.
+ *
+ * @public
+ */
+export interface SelectorAbove {
+    /**
+     * The part selector, already resolved with its conditions. The context when omitted.
+     */
+    readonly part?: string;
+
+    /**
+     * The state it is matched in.
+     */
+    readonly state: InteractiveState;
+
+    /**
+     * Match the state on the context, as the rule of the part does.
+     */
+    readonly stateOnContext?: boolean;
 }
 
 const HOST_CONTEXT = ":host";
@@ -63,44 +91,48 @@ const DefaultInteractiveSelectors: InteractiveSet<string> = {
 export function makeSelector(params: SelectorParameters, state: InteractiveState): string {
     const selectors: string[] = [];
 
-    const rest = state === InteractiveState.rest;
-    const disabled = state === InteractiveState.disabled;
-
-    const stateSelector = disabled ? "" : params[state] || DefaultInteractiveSelectors[state] || "";
+    const stateSelectorOf = (of: InteractiveState): string =>
+        of === InteractiveState.disabled ? "" : params[of] || DefaultInteractiveSelectors[of] || "";
+    const stateSelector = stateSelectorOf(state);
     const context = params.context && params.context !== defaultContext ? params.context : defaultContext;
+    const { above } = params;
+    const aboveOnContext = above !== undefined && (above.part === undefined || above.stateOnContext === true);
 
-    // Check for anything that will generate a condition on the context
-    if (params.contextCondition ||
-        (!rest && !disabled && params.interactive !== undefined) ||
-        (!rest && disabled && params.disabled !== undefined)
-    ) {
-        // Start with any base context element condition like `[appearance='accent']`.
-        let contextCondition = params.contextCondition || "";
+    // The states matched, the state of the target and the state of what is above it, and those of them matched on the context element:
+    // the state of the target, if this is not targeting a part, or if configured.
+    const states = [state, ...(above !== undefined && above.state !== state ? [above.state] : [])];
+    const onContext = [
+        ...(!params.part || params.stateOnContext === true ? [state] : []),
+        ...(aboveOnContext && !(above.state === state && (!params.part || params.stateOnContext === true)) ? [above.state] : []),
+    ];
 
-        if (state !== InteractiveState.rest) {
-            if (!disabled) {
-                // Add any interactive condition like `:not([disabled])`.
-                contextCondition += (params.interactive || "");
+    // Start with any base context element condition like `[appearance='accent']`.
+    let contextCondition = params.contextCondition || "";
+    if (states.some(of => of !== InteractiveState.rest && of !== InteractiveState.disabled)) {
+        // Add any interactive condition like `:not([disabled])`.
+        contextCondition += params.interactive || "";
+    }
+    if (states.includes(InteractiveState.disabled)) {
+        // Add the non-interactive condition like `[disabled]`.
+        contextCondition += params.disabled || "";
+    }
+    if (params.contextCondition || params.interactive !== undefined) {
+        contextCondition += onContext.map(stateSelectorOf).join("");
+    }
 
-                // If this is not targeting a part, or if configured, apply the state on the context element.
-                if (!params.part || params.stateOnContext === true) {
-                    contextCondition += stateSelector;
-                }
-            } else {
-                // Add the non-interactive condition like `[disabled]`.
-                contextCondition += (params.disabled || "");
-            }
-        }
-
-        if (contextCondition !== "") {
-            const contextSelector = context === HOST_CONTEXT ? `${HOST_CONTEXT}(${contextCondition})` : `${context}${contextCondition}`;
-            selectors.push(contextSelector);
-        }
+    if (contextCondition !== "") {
+        const contextSelector = context === HOST_CONTEXT ? `${HOST_CONTEXT}(${contextCondition})` : `${context}${contextCondition}`;
+        selectors.push(contextSelector);
     }
 
     // There wasn't a context condition, and there isn't a part, so basic context element selector.
     if (selectors.length === 0 && (context !== HOST_CONTEXT || !params.part)) {
         selectors.push(context);
+    }
+
+    // Add the part above, in its state unless the state is on the context.
+    if (above?.part !== undefined) {
+        selectors.push(` ${above.part}${aboveOnContext ? "" : stateSelectorOf(above.state)}`);
     }
 
     // Add the part selector

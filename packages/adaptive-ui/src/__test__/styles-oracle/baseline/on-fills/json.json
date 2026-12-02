@@ -1,11 +1,19 @@
 [
   {
+    "token": "color.accent.fill.subtle",
+    "fill": "color.accent.fill.subtle"
+  },
+  {
     "token": "color.accent.foreground.end.readable",
     "fill": "color.accent.fill.ideal"
   },
   {
     "token": "color.accent.foreground.end.readable",
     "fill": "color.accent.fill.readable"
+  },
+  {
+    "token": "color.accent.stroke.readable",
+    "fill": "color.accent.fill.ideal"
   },
   {
     "token": "color.accent.stroke.readable",
@@ -20,8 +28,24 @@
     "fill": "color.accent.fill.subtle"
   },
   {
+    "token": "color.focusStroke.$root",
+    "fill": "color.neutral.fill.subtle"
+  },
+  {
     "token": "color.highlight.foreground.end.readable",
     "fill": "color.highlight.fill.readable"
+  },
+  {
+    "token": "color.neutral.stroke.readable",
+    "fill": "color.accent.fill.subtle"
+  },
+  {
+    "token": "color.neutral.stroke.readable",
+    "fill": "color.neutral.fill.subtle"
+  },
+  {
+    "token": "color.neutral.stroke.strong",
+    "fill": "color.accent.fill.stealth"
   },
   {
     "token": "color.neutral.stroke.strong",

@@ -15,11 +15,10 @@ import {
     libraryTokenProperties,
     libraryTreatments,
     onFillCSS,
-    type OnFillWithFill,
     renderStyleRules,
     type Structure,
     type StyleRules,
-    styleRulesOnFills,
+    type TokenOnFill,
 } from "@adaptive-web/adaptive-ui";
 import { createReferenceLibrary, referenceAnatomyTreatments, type ReferenceLibraryTokens } from "@adaptive-web/adaptive-ui/reference";
 import { type Library, ownTokensOf, pathOf, refs, toCSS } from "design-token-library";
@@ -100,7 +99,7 @@ interface TokenSheet {
  */
 export class DesignSystem {
     // The values on a fill of the components composed with this design system, for the token styles.
-    private readonly _onFills = new Map<string, OnFillWithFill>();
+    private readonly _onFills = new Map<string, TokenOnFill>();
     // The converters of the token styles, made once from the library of the design system: the custom property of a token, which an
     // expression refers to, has the same name in every scope.
     private _converters?: ReturnType<typeof adaptiveConverters>;
@@ -247,17 +246,16 @@ export class DesignSystem {
 
         const rules = options?.styleRules ?? [];
 
-        const treatments = libraryTreatments(this._library);
-        const css = formatRules(renderStyleRules(rules, {
+        const rendered = renderStyleRules(rules, {
             tokens: this.tokenProperties,
-            treatments,
+            treatments: libraryTreatments(this._library),
             structure,
             selectors,
             anatomyTreatments: this._anatomyTreatments,
-        }));
+        });
+        const css = formatRules(rendered.rules);
 
-        const onFills = styleRulesOnFills(rules, { treatments, structure, selectors, anatomyTreatments: this._anatomyTreatments });
-        if (this.addOnFills(onFills)) {
+        if (this.addOnFills(rendered.onFills)) {
             this.updateTokenStyles();
         }
 
@@ -381,7 +379,7 @@ export class DesignSystem {
         }
     }
 
-    private addOnFills(onFills: readonly OnFillWithFill[]): boolean {
+    private addOnFills(onFills: readonly TokenOnFill[]): boolean {
         let added = false;
         for (const onFill of onFills) {
             const key = `${pathOf(onFill.token).join(".")} on ${pathOf(onFill.fill).join(".")}`;

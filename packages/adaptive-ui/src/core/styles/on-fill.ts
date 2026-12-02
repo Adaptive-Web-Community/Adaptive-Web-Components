@@ -40,6 +40,24 @@ export interface OnFill {
 export type OnFillWithFill = OnFill & { readonly fill: Library.Ref<unknown, never> };
 
 /**
+ * A token on a fill, made in the context of the fill: a pair of refs, which the CSS of the tokens has a custom property of,
+ * `--<token>-on-<fill>`.
+ *
+ * @public
+ */
+export interface TokenOnFill {
+    /**
+     * The token, a ref to a token that depends on the color context.
+     */
+    readonly token: Library.Ref<unknown, never>;
+
+    /**
+     * The fill, a ref to a color or an interactive token of colors.
+     */
+    readonly fill: Library.Ref<unknown, never>;
+}
+
+/**
  * Creates a value on a fill, a token made in the context of each state of the fill.
  *
  * @example
@@ -170,22 +188,6 @@ export function resolveOnFills(properties: Iterable<readonly [string, StyleValue
     return resolved;
 }
 
-/**
- * Gets the values on a fill of some properties, each with its fill.
- *
- * @param properties - The properties of a rule, with those of its treatments
- * @returns The values on a fill
- *
- * @public
- */
-export function onFillsOf(properties: Iterable<readonly [string, StyleValues]>): OnFillWithFill[] {
-    return Array.from(resolveOnFills(properties).values()).filter(isOnFillWithFill);
-}
-
-function isOnFillWithFill(value: unknown): value is OnFillWithFill {
-    return isOnFill(value) && value.fill !== undefined;
-}
-
 // A library extended for each library and context, whose context is set to the color of each fill before a value on it is read. One
 // library made for each color would cost the whole library each time (an extension extends every token, eagerly), and could never be
 // released: its tokens stay subscribed to the ones they extend.
@@ -219,6 +221,18 @@ function dependentsOf(library: Library.Library<any>, token: Library.Ref<unknown,
         names = new Set(ownTokensOf(library.extend(config)).map(own => own.name));
         byToken.set(name, names);
     }
+    return names;
+}
+
+/**
+ * Gets the names of the tokens that depend on the color context or on its states, which a value of is made in the context of a fill.
+ *
+ * @internal
+ */
+export function contextualTokensOf(library: Library.Library<any>, context: OnFillContext): ReadonlySet<string> {
+    const names = new Set([...dependentsOf(library, context.context), ...dependentsOf(library, context.contextStates)]);
+    names.delete(pathOf(context.context).join("."));
+    names.delete(pathOf(context.contextStates).join("."));
     return names;
 }
 
@@ -260,7 +274,7 @@ export interface OnFillContext {
  *
  * @public
  */
-export function valueOnFill(library: Library.Library<any>, value: OnFillWithFill, context: OnFillContext): InteractiveSet<unknown> {
+export function valueOnFill(library: Library.Library<any>, value: TokenOnFill, context: OnFillContext): InteractiveSet<unknown> {
     const tokenName = pathOf(value.token).join(".");
     const fillName = pathOf(value.fill).join(".");
     const fill: unknown = atName<{ $value: unknown }>(library.tokens, fillName).$value;

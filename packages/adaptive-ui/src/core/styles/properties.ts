@@ -78,6 +78,17 @@ export const StyleProperty = {
 export type StyleProperty = (typeof StyleProperty)[keyof typeof StyleProperty];
 
 /**
+ * The style properties of the content of an element, which the element's own fill is the color context of.
+ *
+ * @remarks
+ * The other properties are of the box of the element, like its background fill, its borders, its outline, and its shadow, which are on the
+ * color context of its parent.
+ *
+ * @public
+ */
+export const contentStyleProperties: ReadonlySet<string> = new Set<string>([StyleProperty.foregroundFill]);
+
+/**
  * @public
  */
 export const StylePropertyShorthand = {

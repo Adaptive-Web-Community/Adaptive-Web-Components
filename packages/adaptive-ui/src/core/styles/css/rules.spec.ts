@@ -36,7 +36,7 @@ const library = Library.create<Tokens>({
 const resolve = libraryTokenProperties(library);
 
 const render = (properties: Record<string, StyleValues>, params: SelectorParameters = {}): CssRule[] =>
-    renderRules(Object.entries(properties), params, resolve);
+    renderRules(Object.entries(properties), params, resolve).rules;
 
 describe("renderRules", () => {
     it("should write a value of CSS at rest, on the host by default", () => {
@@ -176,7 +176,7 @@ describe("renderRules", () => {
 
     it("should name the custom properties as the library is asked to", () => {
         const prefixed = libraryTokenProperties(library, { name: token => `ds-${token.name.split(".").join("-")}` });
-        const [rule] = renderRules([["cornerRadiusTopLeft", tokens.radius]], {}, prefixed);
+        const [rule] = renderRules([["cornerRadiusTopLeft", tokens.radius]], {}, prefixed).rules;
 
         expect(rule.declarations["border-top-left-radius"]).to.equal("var(--ds-radius)");
     });
@@ -201,8 +201,9 @@ describe("libraryTokenProperties", () => {
         expect(resolve(["fill", "interactive"])).to.deep.equal({
             property: "--fill-interactive",
             states: [InteractiveState.rest, InteractiveState.hover, InteractiveState.active, InteractiveState.disabled],
+            isContext: true,
         });
-        expect(resolve(["fill", "$root"])).to.deep.equal({ property: "--fill" });
+        expect(resolve(["fill", "$root"])).to.deep.equal({ property: "--fill", isContext: true });
     });
 
     it("should throw for a path that isn't a token", () => {
@@ -234,7 +235,7 @@ describe("values on a fill", () => {
     const context = { context: t.context, contextStates: t.contextStates };
     const onFills = libraryTokenProperties(fills, context);
     const renderOnFill = (properties: Record<string, StyleValues>): string[] =>
-        formatRules(renderRules(Object.entries(properties), Interactivity.disabledAttribute, onFills)).split("\n");
+        formatRules(renderRules(Object.entries(properties), Interactivity.disabledAttribute, onFills).rules).split("\n");
 
     it("should write a value on a fill as the var() of its custom property in each state that it has", () => {
         expect(renderOnFill({ foregroundFill: onFill(t.contrast, { fill: t.fill }) })).to.deep.equal([

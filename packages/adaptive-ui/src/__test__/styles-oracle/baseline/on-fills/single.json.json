@@ -9,6 +9,10 @@
   },
   {
     "token": "color.neutral.stroke.strong",
+    "fill": "color.accent.fill.stealth"
+  },
+  {
+    "token": "color.neutral.stroke.strong",
     "fill": "color.neutral.fill.subtle"
   }
 ]

@@ -1,5 +1,17 @@
 [
   {
+    "token": "color.focusStroke.$root",
+    "fill": "color.neutral.fill.subtle"
+  },
+  {
+    "token": "color.neutral.fill.subtle",
+    "fill": "color.neutral.fill.subtle"
+  },
+  {
+    "token": "color.neutral.stroke.readable",
+    "fill": "color.neutral.fill.subtle"
+  },
+  {
     "token": "color.neutral.stroke.strong",
     "fill": "color.neutral.fill.stealth"
   },

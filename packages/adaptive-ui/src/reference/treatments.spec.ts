@@ -2,7 +2,7 @@ import { expect } from "chai";
 import { pathOf, refs } from "design-token-library";
 import { Focus, Interactivity } from "../core/styles/css/selectors.js";
 import { formatRules, libraryTokenProperties, onFillCSS, renderRules } from "../core/styles/css/rules.js";
-import { renderStyleRules, styleRulesOnFills } from "../core/styles/css/style-rules.js";
+import { renderStyleRules } from "../core/styles/css/style-rules.js";
 import { onFill } from "../core/styles/on-fill.js";
 import { Treatment, treatmentProperties } from "../core/styles/treatment.js";
 import { libraryTreatments, treatmentAt } from "../core/styles/treatment-token.js";
@@ -18,7 +18,7 @@ const { color } = t;
 const tokens = libraryTokenProperties(library, { context: color.context, contextStates: color.contextStates });
 const treatments = libraryTreatments(library);
 const index = tokenNames(library);
-const render = (treatment: Treatment) => renderRules(treatmentProperties(treatment), Interactivity.disabledAttribute, tokens);
+const render = (treatment: Treatment) => renderRules(treatmentProperties(treatment), Interactivity.disabledAttribute, tokens).rules;
 
 // The names of the treatment tokens of the library, without the `$root` of a group.
 const treatmentNames = [...index.tokens.values()]
@@ -95,9 +95,9 @@ describe("the reference treatments", () => {
     });
 
     it("should have the custom properties of the pairs that the treatments have, once each", () => {
-        const pairs = styleRulesOnFills(
+        const { onFills: pairs } = renderStyleRules(
             treatmentNames.map(name => ({ treatments: [treatmentAt(library, name)] })),
-            { treatments }
+            { tokens, treatments, structure: { parts: {} } }
         );
         const css = onFillCSS(library, pairs, { context: color.context, contextStates: color.contextStates });
 
@@ -110,7 +110,7 @@ describe("the reference treatments", () => {
 
     it("should make a foreground of one palette on the fill of another, a pair that no treatment has", () => {
         const criticalForeground: Treatment = { properties: { foregroundFill: onFill(color.critical.stroke.readable) } };
-        const rules = renderRules(treatmentProperties({ treatments: [treatments(t.color.accent.treatments.fillSubtleControl), criticalForeground] }), {}, tokens);
+        const rules = renderRules(treatmentProperties({ treatments: [treatments(t.color.accent.treatments.fillSubtleControl), criticalForeground] }), {}, tokens).rules;
 
         expect(rules[0].declarations.color).to.equal("var(--color-critical-stroke-readable-on-color-accent-fill-subtle)");
     });
@@ -145,7 +145,7 @@ describe("the reference treatments", () => {
 
     it("should have the treatments of the anatomy: the disabled cursor, the focus indicator, and the focus reset", () => {
         const selectors = { conditionSelectors: {}, partSelectors: {}, interactivity: Interactivity.disabledAttribute, focus: Focus.contextFocused() };
-        const css = formatRules(renderStyleRules([], { tokens, treatments, selectors, anatomyTreatments: referenceAnatomyTreatments }));
+        const css = formatRules(renderStyleRules([], { tokens, treatments, selectors, anatomyTreatments: referenceAnatomyTreatments }).rules);
 
         expect(css).to.include(":host([disabled]) { cursor: not-allowed; }");
         expect(css).to.include(

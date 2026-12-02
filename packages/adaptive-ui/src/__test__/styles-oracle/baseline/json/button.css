@@ -145,7 +145,7 @@
   font-weight: var(--typography-fontWeight-label);
   font-variation-settings: var(--typography-ramp-default-fontVariations-base);
   background: var(--color-accent-fill-stealth);
-  color: var(--color-neutral-stroke-strong);
+  color: var(--color-neutral-stroke-strong-on-color-accent-fill-stealth);
   fill: currentcolor;
   border: var(--shape-strokeThickness-default) solid var(--color-accent-stroke-safety);
   font-style: var(--typography-fontStyle-label);
@@ -164,7 +164,7 @@
 }
 .button.purpose-generative-ai:disabled {
   background: var(--color-accent-fill-stealth-disabled);
-  color: var(--color-neutral-stroke-strong-disabled);
+  color: var(--color-neutral-stroke-strong-on-color-accent-fill-stealth-disabled);
   border-color: var(--color-accent-stroke-safety-disabled);
 }
 .button.purpose-generative-ai.icon-only {

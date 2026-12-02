@@ -81,3 +81,32 @@
   .content {
   color: var(--color-accent-stroke-readable-disabled);
 }
+.stress-conditions.size-small[emphasis="high"].selected:not([aria-busy="true"])
+  .content {
+  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal);
+  fill: currentcolor;
+}
+.stress-conditions.size-small[emphasis="high"].selected:not(
+    [aria-busy="true"]
+  ):not([aria-busy="true"]):focus-visible
+  .content {
+  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-focus);
+}
+.stress-conditions.size-small[emphasis="high"].selected:not(
+    [aria-busy="true"]
+  ):not([aria-busy="true"]):hover
+  .content {
+  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-hover);
+}
+.stress-conditions.size-small[emphasis="high"].selected:not(
+    [aria-busy="true"]
+  ):not([aria-busy="true"]):active
+  .content {
+  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-active);
+}
+.stress-conditions.size-small[emphasis="high"].selected:not(
+    [aria-busy="true"]
+  )[aria-busy="true"]
+  .content {
+  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-disabled);
+}

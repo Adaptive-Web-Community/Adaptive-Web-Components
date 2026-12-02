@@ -1,6 +1,8 @@
 import { adaptiveTokenTypes } from "../../token-equality.js";
 import { expect } from "chai";
-import { DesignToken, hex, Library, pathOf, refs } from "design-token-library";
+import { DesignToken, hex, Library, pathOf, recipes, refs } from "design-token-library";
+import type { Structure } from "../../documentation/structure.js";
+import { InteractiveState } from "../../interactive.js";
 import { AdaptiveDesignToken, InteractiveToken } from "../../token-types.js";
 import { Focus, Interactivity, type CssSelectors } from "./selectors.js";
 import { onFill } from "../on-fill.js";
@@ -8,7 +10,7 @@ import { StyleRules } from "../rule.js";
 import { Treatment } from "../treatment.js";
 import { libraryTreatments, treatment, TreatmentToken } from "../treatment-token.js";
 import { formatRules, libraryTokenProperties } from "./rules.js";
-import { AnatomyTreatments, renderStyleRules, styleRulesOnFills } from "./style-rules.js";
+import { AnatomyTreatments, renderStyleRules } from "./style-rules.js";
 
 interface Tokens {
     focus: DesignToken.Color;
@@ -54,7 +56,7 @@ const selectors = (overrides: Partial<CssSelectors> = {}): CssSelectors => ({
 
 const disabled = tokens.treatments.disabled;
 const render = (styleRules: StyleRules, cssSelectors?: CssSelectors<any, any>, anatomyTreatments?: AnatomyTreatments): string[] =>
-    formatRules(renderStyleRules(styleRules, { tokens: libraryTokenProperties(library), treatments, structure: { parts: {} }, selectors: cssSelectors, anatomyTreatments }))
+    formatRules(renderStyleRules(styleRules, { tokens: libraryTokenProperties(library), treatments, structure: { parts: {} }, selectors: cssSelectors, anatomyTreatments }).rules)
         .split("\n")
         .filter(line => line !== "");
 
@@ -211,24 +213,129 @@ describe("renderStyleRules", () => {
     });
 });
 
-describe("styleRulesOnFills", () => {
-    const fillTreatment: Treatment = { properties: { backgroundFill: tokens.fill } };
-    const foreground: Treatment = { properties: { foregroundFill: onFill(tokens.focus) } };
+describe("the values on a fill of renderStyleRules", () => {
+    interface ContextTokens {
+        context: DesignToken.Color;
+        contextStates: InteractiveToken<DesignToken.Values.Color>;
+        // Black or white for the context, and a fill that is a step from it, both relative to the context.
+        contrast: DesignToken.Color;
+        subtle: DesignToken.Color;
+        fill: InteractiveToken<DesignToken.Values.Color>;
+        other: InteractiveToken<DesignToken.Values.Color>;
+        gradient: DesignToken.Gradient;
+        treatments: { fillOn: TreatmentToken };
+    }
 
-    it("should be the values on a fill of the rules, on the background fill of the treatments they are composed with", () => {
-        expect(styleRulesOnFills([{ treatments: [fillTreatment, foreground] }, { properties: { opacity: 0.5 } }], { treatments })).to.deep.equal([
-            { token: tokens.focus, fill: tokens.fill },
+    const isDark = (color: DesignToken.Values.Readonly.Color) => Number(color.components[0]) < 0.5;
+    const contextRecipes = recipes({
+        contrast: (context: DesignToken.Values.Readonly.Color) => (isDark(context) ? hex("#ffffff") : hex("#000000")),
+        subtle: (context: DesignToken.Values.Readonly.Color) => (isDark(context) ? hex("#333333") : hex("#cccccc")),
+    });
+    const t = refs<ContextTokens>();
+    const contextLibrary = Library.create<ContextTokens>({
+        context: { $type: DesignToken.Type.Color, $value: hex("#ffffff") },
+        contextStates: { $type: AdaptiveDesignToken.interactive, $value: { rest: t.context, disabled: t.context } },
+        contrast: { $type: DesignToken.Type.Color, $value: contextRecipes.contrast(t.context) },
+        subtle: { $type: DesignToken.Type.Color, $value: contextRecipes.subtle(t.context) },
+        fill: { $type: AdaptiveDesignToken.interactive, $value: { rest: hex("#202020"), hover: hex("#e0e0e0") } },
+        other: { $type: AdaptiveDesignToken.interactive, $value: { rest: hex("#e0e0e0") } },
+        gradient: {
+            $type: DesignToken.Type.Gradient,
+            $value: [
+                { color: hex("#000000"), position: 0 },
+                { color: hex("#ffffff"), position: 1 },
+            ],
+        },
+        treatments: { fillOn: treatment({ properties: { backgroundFill: t.fill, foregroundFill: t.contrast } }) },
+    }, { types: adaptiveTokenTypes });
+    const contextTokens = libraryTokenProperties(contextLibrary, { context: t.context, contextStates: t.contextStates });
+    const structure: Structure = { parts: { control: { parts: { button: {} } }, label: {} } };
+    const renderOnFills = (styleRules: StyleRules, cssSelectors: CssSelectors<any, any> = selectors(), anatomyTreatments?: AnatomyTreatments) =>
+        renderStyleRules(styleRules, { tokens: contextTokens, treatments: libraryTreatments(contextLibrary), structure, selectors: cssSelectors, anatomyTreatments });
+    const lines = (styleRules: StyleRules, cssSelectors?: CssSelectors<any, any>) => formatRules(renderOnFills(styleRules, cssSelectors).rules).split("\n");
+    const names = (styleRules: StyleRules) =>
+        renderOnFills(styleRules).onFills.map(({ token, fill }) => `${pathOf(token).join(".")} on ${pathOf(fill).join(".")}`);
+
+    it("should make the foreground of a rule on its background fill, in each state of the fill", () => {
+        expect(lines([{ properties: { backgroundFill: t.fill, foregroundFill: t.contrast } }])).to.deep.equal([
+            ":host { background: var(--fill); color: var(--contrast-on-fill); fill: currentcolor; }",
+            ":host(:not([disabled]):hover) { background: var(--fill-hover); color: var(--contrast-on-fill-hover); }",
+        ]);
+        expect(names([{ properties: { backgroundFill: t.fill, foregroundFill: t.contrast } }])).to.deep.equal(["contrast on fill"]);
+    });
+
+    it("should be the token itself without a fill, and for a token that doesn't depend on the context", () => {
+        expect(lines([{ properties: { foregroundFill: t.contrast } }])).to.deep.equal([":host { color: var(--contrast); fill: currentcolor; }"]);
+        expect(lines([{ properties: { backgroundFill: t.fill, foregroundFill: t.other } }])[0]).to.equal(
+            ":host { background: var(--fill); color: var(--other); fill: currentcolor; }"
+        );
+        expect(names([{ properties: { foregroundFill: t.contrast } }])).to.deep.equal([]);
+    });
+
+    it("should make the foreground of a part on the fill of the context, in the state of the context", () => {
+        expect(lines([
+            { properties: { backgroundFill: t.fill } },
+            { target: { part: "label" }, properties: { foregroundFill: t.contrast } },
+        ])).to.deep.equal([
+            ":host { background: var(--fill); }",
+            ":host(:not([disabled]):hover) { background: var(--fill-hover); }",
+            " .label { color: var(--contrast-on-fill); fill: currentcolor; }",
+            ":host(:not([disabled]):hover) .label { color: var(--contrast-on-fill-hover); }",
         ]);
     });
 
-    it("should leave out a value without a background fill, which is the token itself", () => {
-        expect(styleRulesOnFills([{ treatments: [foreground] }], { treatments })).to.deep.equal([]);
+    it("should make the box of a part on the fill of its parent, and its content on its own fill", () => {
+        expect(lines([
+            { target: { part: "control" }, properties: { backgroundFill: t.other } },
+            { target: { part: "button" }, properties: { backgroundFill: t.subtle, foregroundFill: t.contrast } },
+        ])).to.deep.equal([
+            " .control { background: var(--other); }",
+            " button { color: var(--contrast-on-subtle); fill: currentcolor; }",
+            " .control button { background: var(--subtle-on-other); }",
+        ]);
+        expect(names([
+            { target: { part: "control" }, properties: { backgroundFill: t.other } },
+            { target: { part: "button" }, properties: { backgroundFill: t.subtle, foregroundFill: t.contrast } },
+        ])).to.deep.equal(["contrast on subtle", "subtle on other"]);
     });
 
-    it("should have those of the treatments of the anatomy", () => {
-        const values = styleRulesOnFills([], { treatments, selectors: selectors(), anatomyTreatments: { disabled: tokens.treatments.disabledOnFill } });
+    it("should match the state of the part above, and the part's own state", () => {
+        expect(lines([
+            { target: { part: "control" }, properties: { backgroundFill: t.fill } },
+            { target: { part: "button", partState: InteractiveState.hover }, properties: { backgroundFill: t.subtle } },
+        ])).to.deep.equal([
+            " .control { background: var(--fill); }",
+            ":host(:not([disabled])) .control:hover { background: var(--fill-hover); }",
+            " .control button:hover { background: var(--subtle-on-fill); }",
+            ":host(:not([disabled])) .control:hover button:hover { background: var(--subtle-on-fill-hover); }",
+        ]);
+    });
+
+    it("should keep the token itself where the fill above has a condition, and leave out a fill that can't match with the rule", () => {
+        const conditions = selectors({ conditionSelectors: { selected: ".selected" } });
+
+        expect(lines([
+            { target: { conditions: { selected: true } }, properties: { backgroundFill: t.other } },
+            { target: { conditions: { selected: false } }, properties: { backgroundFill: t.fill } },
+            { target: { part: "label", conditions: { selected: true } }, properties: { foregroundFill: t.contrast } },
+        ], conditions)).to.deep.equal([
+            ":host(.selected) { background: var(--other); }",
+            ":host(:not(.selected)) { background: var(--fill); }",
+            ":host(:not(.selected):not([disabled]):hover) { background: var(--fill-hover); }",
+            ":host(.selected) .label { color: var(--contrast); fill: currentcolor; }",
+            ":host(.selected) .label { color: var(--contrast-on-other); fill: currentcolor; }",
+        ]);
+    });
+
+    it("should not make a value on a fill that can't be the context, like a gradient or the context itself", () => {
+        expect(names([{ properties: { backgroundFill: t.gradient, foregroundFill: t.contrast } }])).to.deep.equal([]);
+        expect(names([{ properties: { backgroundFill: t.context, foregroundFill: t.contrast } }])).to.deep.equal([]);
+    });
+
+    it("should have each value on a fill once, with those of the treatments of the anatomy", () => {
+        const rendered = renderOnFills([{ treatments: [t.treatments.fillOn] }], selectors(), { disabled: t.treatments.fillOn });
 
         // A ref read from a treatment of the library is a new one, so it is compared by its path.
-        expect(values.map(({ token, fill }) => [pathOf(token), pathOf(fill)])).to.deep.equal([[["focus"], ["fill"]]]);
+        expect(rendered.onFills.map(({ token, fill }) => [pathOf(token), pathOf(fill)])).to.deep.equal([[["contrast"], ["fill"]]]);
     });
 });

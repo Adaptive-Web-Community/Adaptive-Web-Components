@@ -77,7 +77,7 @@ describe("the experimental treatments", () => {
     const hueShift = treatmentAt(library, "color.accent.treatments.hueShiftGradientFillSubtleElement");
     const toHighlight = treatmentAt(library, "color.accent.treatments.toHighlightGradientFillSubtleElement");
     const render = (treatment: Treatment) =>
-        formatRules(renderRules(treatmentProperties(treatment), Interactivity.disabledAttribute, tokens)).split("\n");
+        formatRules(renderRules(treatmentProperties(treatment), Interactivity.disabledAttribute, tokens).rules).split("\n");
 
     it("should have the gradient at rest and the disabled fill when disabled, with the border", () => {
         const css = render(hueShift);

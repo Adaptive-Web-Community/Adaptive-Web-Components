@@ -10,7 +10,6 @@ import {
     isOnFill,
     isSerializableOnFill,
     onFill,
-    onFillsOf,
     resolveOnFills,
     serializeOnFill,
     valueOnFill,
@@ -162,26 +161,6 @@ describe("resolveOnFills", () => {
         ];
 
         expect([...resolveOnFills(values)]).to.deep.equal(values);
-    });
-});
-
-describe("onFillsOf", () => {
-    it("should be the values on a fill, with their fills", () => {
-        expect(
-            onFillsOf([
-                ["backgroundFill", tokens.fill.interactive],
-                ["foregroundFill", onFill(tokens.contrast)],
-                ["borderFillTop", onFill(tokens.stroke, { fill: tokens.fill.$root })],
-                ["opacity", 0.5],
-            ])
-        ).to.deep.equal([
-            { token: tokens.contrast, fill: tokens.fill.interactive },
-            { token: tokens.stroke, fill: tokens.fill.$root },
-        ]);
-    });
-
-    it("should leave out one that is the token itself", () => {
-        expect(onFillsOf([["foregroundFill", onFill(tokens.contrast)]])).to.deep.equal([]);
     });
 });
 
