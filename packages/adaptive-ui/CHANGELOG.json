@@ -338,7 +338,7 @@
             "author": "nicholasrice@users.noreply.github.com",
             "package": "@adaptive-web/adaptive-ui",
             "commit": "c80ec188594440398925a734c91804c198fcc59b",
-            "comment": "refactor compiler to add compile commands and allow paramaterized inputs"
+            "comment": "refactor compiler to add compile commands and allow parameterized inputs"
           },
           {
             "author": "47367562+bheston@users.noreply.github.com",
