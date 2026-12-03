@@ -17,19 +17,6 @@
     "[typescript]": {
         "editor.defaultFormatter": "vscode.typescript-language-features"
     },
-    "cSpell.words": [
-        "activeid",
-        "Appliable",
-        "culori",
-        "Demi",
-        "dtcg",
-        "listbox",
-        "Lrgb",
-        "okhsl",
-        "tablist",
-        "tslog",
-        "Unregisters"
-    ],
     "editor.insertSpaces": true,
     "editor.tabSize": 4,
     "editor.detectIndentation": false

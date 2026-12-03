@@ -271,7 +271,7 @@ Fri, 26 Apr 2024 21:58:21 GMT
 - Added warning and success palettes and recipes Deprecated color recipe set aliases (47367562+bheston@users.noreply.github.com)
 - Added info color palette (47367562+bheston@users.noreply.github.com)
 - Updated density token settings (47367562+bheston@users.noreply.github.com)
-- refactor compiler to add compile commands and allow paramaterized inputs (nicholasrice@users.noreply.github.com)
+- refactor compiler to add compile commands and allow parameterized inputs (nicholasrice@users.noreply.github.com)
 - Adaptive UI: Fix a sequence issue in the density helper (47367562+bheston@users.noreply.github.com)
 
 ## 0.2.2

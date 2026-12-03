@@ -1,7 +1,7 @@
 import type { DocRef } from "./doc-ref.js";
 
 /**
- * A styleable or structural part of a component.
+ * A stylable or structural part of a component.
  *
  * @public
  */
