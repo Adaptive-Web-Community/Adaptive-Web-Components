@@ -447,11 +447,11 @@ export interface CssRule {
 // @public
 export interface CssSelectors<TConditions extends CssConditionSelectors = CssConditionSelectors, TParts extends CssPartSelectors = CssPartSelectors> {
     readonly conditionSelectors: TConditions;
-    readonly contextSelector?: string;
     readonly cursor?: CssCursor<TParts> | false;
     readonly focus?: FocusDefinition<TParts>;
     readonly interactivity?: InteractivityDefinition;
     readonly partSelectors: TParts;
+    readonly selfSelector?: string;
 }
 
 // @public

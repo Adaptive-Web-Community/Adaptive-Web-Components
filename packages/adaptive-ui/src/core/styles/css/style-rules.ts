@@ -160,7 +160,7 @@ function focusParameters(selectors: CssSelectors, target: CssFocusTarget): Selec
     return {
         ...interactivity,
         ...(target.focus !== undefined ? { focus: target.focus } : {}),
-        context: selectors.contextSelector,
+        context: selectors.selfSelector,
         part: partSelector(selectors, target.part, "the focus"),
         stateOnContext: target.stateOnContext,
         ignoreInteractivity: target.ignoreInteractivity,
@@ -177,7 +177,7 @@ function stateRules(
     const rules: { properties: Map<string, StyleValues>; params: SelectorParameters }[] = [];
     const { interactivity, cursor } = selectors;
     const focus = focusOf(structure, selectors);
-    const context = selectors.contextSelector;
+    const context = selectors.selfSelector;
 
     if (treatments.disabled && interactivity?.disabled !== undefined) {
         // The focus on the context keeps the disabled state there; otherwise it covers every part, so the cursor isn't lost between them.
@@ -228,7 +228,7 @@ function resolveTarget(target: StyleRuleTarget | undefined, selectors: CssSelect
     }
 
     let part = partSelector(selectors, target?.part, "a style rule");
-    const context = selectors.contextSelector;
+    const context = selectors.selfSelector;
     if (context !== undefined && part !== undefined && context === part) {
         part = undefined;
     }

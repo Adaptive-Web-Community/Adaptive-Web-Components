@@ -430,7 +430,7 @@ into a structure, selectors, and rules by `jsonToStyleSheet`, and that is what t
 | --- | --- |
 | prose and Storybook beside style code | `defineDocumentation({ ... })` and slice types (`Structure`, `Contract`, `UsageSection`, …) in `core/documentation` |
 | “anatomy” as the whole component description | `Documentation` for the full doc; `Structure` for semantic parts and layout only; `ComponentAnatomy` is deprecated |
-| selector strings co-located with part names | `CssSelectors` (`partSelectors`, `conditionSelectors`, `contextSelector`), only when rendering CSS; structure carries part **ids** only. `PlatformBinding` is the old name |
+| selector strings co-located with part names | `CssSelectors` (`partSelectors`, `conditionSelectors`, `selfSelector`), only when rendering CSS; structure carries part **ids** only. `PlatformBinding` is the old name |
 | ad hoc TypeScript for parts and attributes | `generateTypeScriptContractSource(structure, contract, options)` emits `*.generated.ts` from `*.documentation.ts`; `typeScriptContractConvention` names exports and files |
 | copy-pasted README sections | `renderMarkdown(documentation)` projects slices to Markdown |
 | a contract repeated by each component of a kind | `include: [textInputDocumentation]` on `Contract` (see decision 0022); `resolveContract(contract)` is the whole contract, `ContractProperties` its properties by type, and the generated contract extends the included one |
@@ -452,7 +452,7 @@ A style rule names ids, not selectors (decision 0025):
 | a selector for “has no href”, or the interactive selector stuffed into `contextCondition` | `interactive: false` or `interactive: true` |
 | `partCondition: ":hover"` while `stateOnContext` puts the state on the context | `partState: InteractiveState.hover` |
 | `` `${anatomy.parts.control}::backdrop` `` | a part id (`backdrop`) whose CSS selector is `.control::backdrop` |
-| `context` on one rule | the component's `contextSelector`. A rule does not name a different context |
+| `context` on one rule | the component's `selfSelector`. A rule does not name a different context |
 
 | Task | 1.0 |
 | --- | --- |

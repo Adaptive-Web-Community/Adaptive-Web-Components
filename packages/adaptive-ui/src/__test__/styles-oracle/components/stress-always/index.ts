@@ -21,7 +21,7 @@ const stressAlwaysDocumentation = defineDocumentation({
 export const stressAlwaysStructure = stressAlwaysDocumentation.structure;
 
 export const StressAlwaysSelectors = {
-    contextSelector: ".stress-always",
+    selfSelector: ".stress-always",
     interactivity: Interactivity.always,
     conditionSelectors: {},
     partSelectors: {

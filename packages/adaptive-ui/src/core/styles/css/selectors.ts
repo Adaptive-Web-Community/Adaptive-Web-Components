@@ -275,9 +275,9 @@ export interface CssSelectors<
     TParts extends CssPartSelectors = CssPartSelectors,
 > {
     /**
-     * Selector of the context element, the root of the structure. The renderer's default when omitted.
+     * Selector of self, the component, which is the top of the structure. The renderer's default when omitted.
      */
-    readonly contextSelector?: string;
+    readonly selfSelector?: string;
 
     /**
      * Condition id to CSS selector (see {@link CssConditionSelectors}).

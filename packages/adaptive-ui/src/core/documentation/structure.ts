@@ -104,14 +104,14 @@ export interface PartDefinition {
 }
 
 /**
- * Semantic structure slice of {@link Documentation}: the tree of a component's parts, whose root is the component's context.
+ * Semantic structure slice of {@link Documentation}: the tree of a component's parts. Self is the component.
  *
  * @remarks
  * Each part id is semantic, as a {@link ContractSlot.id} is: `stepUp` names the capability of stepping the value up, and still fits after a
  * redesign. An anatomic id, such as `upButton`, is tied to one design or one implementation.
  *
- * The structure is the context part itself: its own markers, like `interactive` and `indicatesFocus`, are those of
- * the context, and its `parts` are the tree below it.
+ * The structure is self: its own markers, like `interactive` and `indicatesFocus`, are those of
+ * self, and its `parts` are the tree below it.
  *
  * Visual and state differentiations authors style against are {@link ContractProperty} ids on the contract slice. Whether a part is present
  * is its {@link PartDefinition.when}, which reads those properties and is not itself a style condition.
@@ -121,7 +121,7 @@ export interface PartDefinition {
 export interface Structure extends PartDefinition {}
 
 /**
- * A part below the context of a structure, with where it is.
+ * A part below self, with where it is.
  *
  * @public
  */
@@ -137,7 +137,7 @@ export interface StructurePart {
     readonly part: PartDefinition;
 
     /**
-     * The id of the part it is in, or `undefined` if it is directly in the context.
+     * The id of the part it is in, or `undefined` if it is directly in self.
      */
     readonly parent?: string;
 }
@@ -152,7 +152,7 @@ export type StructurePartId<TStructure> = TStructure extends { readonly parts: i
     : never;
 
 /**
- * The parts below the context of a structure, depth first in the order written.
+ * The parts below self, depth first in the order written.
  *
  * @param structure - The structure
  * @returns Each part with its parent

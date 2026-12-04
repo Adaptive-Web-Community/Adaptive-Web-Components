@@ -92,7 +92,7 @@ describe("renderStyleRules", () => {
     it("should apply the context of the anatomy to a rule without one, and drop a part that is the context", () => {
         const rules = render(
             [{ properties: { opacity: 1 } }, { target: { part: "button" }, properties: { opacity: 0 } }],
-            selectors({ contextSelector: "button", interactivity: Interactivity.never })
+            selectors({ selfSelector: "button", interactivity: Interactivity.never })
         );
 
         expect(rules).to.deep.equal(["button { opacity: 1; }", "button { opacity: 0; }"]);
