@@ -3,7 +3,7 @@
  *
  * @remarks
  * Document every slot the reference implementation exposes, including the default (unnamed) slot.
- * {@link Structure.parts} are style hooks; they do not replace slot documentation.
+ * {@link Structure} parts are style hooks and its slot placements say where the content goes; neither replaces slot documentation.
  *
  * Property and slot ids are semantic: each names its role. See {@link ContractProperty.id} and {@link ContractSlot.id}.
  *

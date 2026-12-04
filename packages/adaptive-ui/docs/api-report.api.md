@@ -237,6 +237,18 @@ export interface ComponentAnatomy<TConditions extends ComponentConditions, TPart
 // @public @deprecated
 export type ComponentConditions = CssConditionSelectors;
 
+// @public
+export interface ComponentPartDefinition {
+    readonly component: DocRef;
+    readonly description?: string;
+    readonly indicatesFocus?: never;
+    readonly interactive?: never;
+    readonly label?: string;
+    readonly parts?: never;
+    readonly slot?: never;
+    readonly when?: PartWhen | readonly PartWhen[];
+}
+
 // @public @deprecated
 export type ComponentParts = CssPartSelectors;
 
@@ -594,6 +606,18 @@ export type DocumentationForBinding = CssSelectorsDocumentation;
 export type DtcgGradient = DesignToken.Values.Readonly.Gradient;
 
 // @public
+export interface ElementPartDefinition {
+    readonly component?: never;
+    readonly description?: string;
+    readonly indicatesFocus?: boolean;
+    readonly interactive?: boolean;
+    readonly label?: string;
+    readonly parts?: StructureNodes;
+    readonly slot?: never;
+    readonly when?: PartWhen | readonly PartWhen[];
+}
+
+// @public
 export function evaluate(value: ConfiguredOperand, library: Library.Library<any>): Evaluated;
 
 // @public
@@ -863,6 +887,9 @@ export function isSerializableOnFill(value: unknown): value is SerializableOnFil
 export function isShadow(value: unknown): value is DesignToken.Values.Readonly.Shadow;
 
 // @public
+export function isSlotPlacement(node: StructureNode): node is SlotPlacement;
+
+// @public
 export function isTransparent(color: Color_2): boolean;
 
 // @public
@@ -1048,15 +1075,7 @@ export type PaletteToken = DesignToken.Custom<typeof AdaptiveDesignToken.palette
 export function parseColor(color: string): Color_2 | undefined;
 
 // @public
-export interface PartDefinition {
-    readonly component?: DocRef;
-    readonly description?: string;
-    readonly indicatesFocus?: boolean;
-    readonly interactive?: boolean;
-    readonly label?: string;
-    readonly parts?: Record<string, PartDefinition>;
-    readonly when?: PartWhen | readonly PartWhen[];
-}
+export type PartDefinition = ElementPartDefinition | ComponentPartDefinition;
 
 // @public
 export type PartWhen = {
@@ -1247,14 +1266,47 @@ export function shadow(color: Color_2, offsetX: number, offsetY: number, blur?: 
 export type ShadowValue = DesignToken.Values.Readonly.Shadow;
 
 // @public
+export interface SlotPlacement {
+    // (undocumented)
+    readonly component?: never;
+    // (undocumented)
+    readonly description?: never;
+    // (undocumented)
+    readonly indicatesFocus?: never;
+    // (undocumented)
+    readonly interactive?: never;
+    // (undocumented)
+    readonly label?: never;
+    readonly parts?: StructureNodes;
+    readonly slot: true;
+    readonly when?: PartWhen | readonly PartWhen[];
+}
+
+// @public
 export function stepCountFor(stepSize: number): number;
 
 // @public
 export type StringCondition = Record<string, string>;
 
 // @public
-export interface Structure extends PartDefinition {
+export interface Structure extends Omit<ElementPartDefinition, "when" | "component" | "slot"> {
 }
+
+// @public
+export type StructureNode = PartDefinition | SlotPlacement;
+
+// @public
+export type StructureNodeEntry = ({
+    readonly kind: "part";
+} & StructurePart) | ({
+    readonly kind: "slot";
+} & StructureSlot);
+
+// @public
+export type StructureNodes = Record<string, StructureNode>;
+
+// @public
+export function structureNodes(structure: Structure): StructureNodeEntry[];
 
 // @public
 export interface StructurePart {
@@ -1267,7 +1319,9 @@ export interface StructurePart {
 export type StructurePartId<TStructure> = TStructure extends {
     readonly parts: infer TParts;
 } ? {
-    [K in keyof TParts & string]: K | StructurePartId<TParts[K]>;
+    [K in keyof TParts & string]: (TParts[K] extends {
+        readonly slot: true;
+    } ? never : K) | StructurePartId<TParts[K]>;
 }[keyof TParts & string] : never;
 
 // @public
@@ -1277,6 +1331,25 @@ export function structureParts(structure: Structure): StructurePart[];
 export type StructureSection<TStructure extends Structure = Structure> = {
     readonly structure?: TStructure;
 };
+
+// @public
+export interface StructureSlot {
+    readonly id: string;
+    readonly parent?: string;
+    readonly placement: SlotPlacement;
+}
+
+// @public
+export type StructureSlotId<TStructure> = TStructure extends {
+    readonly parts: infer TParts;
+} ? {
+    [K in keyof TParts & string]: (TParts[K] extends {
+        readonly slot: true;
+    } ? K : never) | StructureSlotId<TParts[K]>;
+}[keyof TParts & string] : never;
+
+// @public
+export function structureSlots(structure: Structure): StructureSlot[];
 
 // @public
 export type StyleKey = StyleProperty | StylePropertyShorthand | (string & Record<never, never>);
@@ -1622,6 +1695,9 @@ export const typeScriptContractConvention: {
 };
 
 // @public
+export function unplacedSlots(structure: Structure, contract?: Contract): string[];
+
+// @public
 export interface Usage {
     readonly include?: readonly UsageRuleSetRef[];
     readonly rules: readonly UsageRule[];
@@ -1661,6 +1737,9 @@ export type UsageSection<TUsage extends Usage = Usage> = {
 
 // @public
 export function validatePartWhens(structure: Structure, contract?: Contract): void;
+
+// @public
+export function validateStructureSlots(structure: Structure, contract?: Contract): void;
 
 // @public
 export function valueOnFill(library: Library.Library<any>, value: OnFillWithFill, context: Library.Ref<unknown, never>): InteractiveSet<unknown>;

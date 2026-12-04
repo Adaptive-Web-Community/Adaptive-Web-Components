@@ -9,7 +9,7 @@ import type { DisambiguationEntry } from "../../disambiguation.js";
 import { labelOf } from "../../doc-common.js";
 import type { Documentation } from "../../documentation.js";
 import type { KnownIssue } from "../../known-issues.js";
-import { type PartDefinition, type PartWhen, type Structure, structureParts } from "../../structure.js";
+import { type PartDefinition, type PartWhen, type SlotPlacement, type Structure, structureNodes } from "../../structure.js";
 import { typeScriptContractConvention } from "../typescript/contract.js";
 import type { UsageRule } from "../../usage.js";
 import { RuleStance } from "../../usage.js";
@@ -127,6 +127,18 @@ function renderPart(id: string, part: PartDefinition, parent?: string): string {
     return out;
 }
 
+function renderSlotPlacement(id: string, placement: SlotPlacement, parent?: string): string {
+    let out = `### ${labelOf({ id })} (slot)\n\n`;
+    if (parent) {
+        out += `Inside \`${parent}\`.\n\n`;
+    }
+    out += `The content of the \`${id}\` slot goes here.\n\n`;
+    if (placement.when !== undefined) {
+        out += `${renderWhen(placement.when)}\n\n`;
+    }
+    return out;
+}
+
 function renderWhen(when: PartWhen | readonly PartWhen[]): string {
     const clauses = "property" in when ? [when] : when;
     return `Present when ${clauses.map(renderWhenClause).join(", and ")}.`;
@@ -160,11 +172,11 @@ function renderStructure(structure: Structure): string {
             out += list(traits);
         }
     }
-    const parts = structureParts(structure);
-    if (parts.length > 0) {
+    const nodes = structureNodes(structure);
+    if (nodes.length > 0) {
         out += heading(3, "Parts");
-        for (const { id, part, parent } of parts) {
-            out += renderPart(id, part, parent);
+        for (const node of nodes) {
+            out += node.kind === "part" ? renderPart(node.id, node.part, node.parent) : renderSlotPlacement(node.id, node.placement, node.parent);
         }
     }
     return out;

@@ -1,7 +1,18 @@
 import { expect } from "chai";
 import { ContractPropertyKind } from "./contract.js";
 import { defineDocumentation } from "./documentation.js";
-import { partWhenHolds, validatePartWhens } from "./structure.js";
+import {
+    type Structure,
+    type StructurePartId,
+    type StructureSlotId,
+    partWhenHolds,
+    structureNodes,
+    structureParts,
+    structureSlots,
+    unplacedSlots,
+    validatePartWhens,
+    validateStructureSlots,
+} from "./structure.js";
 
 const contract = {
     properties: [
@@ -106,5 +117,107 @@ describe("defineDocumentation", () => {
                 contract: { properties: [], slots: [] },
             }),
         ).to.throw('Structure part "clear" is present when "value"');
+    });
+});
+
+describe("structure nodes", () => {
+    const structure = {
+        parts: {
+            label: { parts: { label: { slot: true } } },
+            root: {
+                interactive: true,
+                parts: {
+                    start: { slot: true },
+                    control: { indicatesFocus: true },
+                    action: { component: { id: "button" }, when: { property: "value", nonNull: true } },
+                    end: { slot: true, parts: { fallback: {} } },
+                },
+            },
+        },
+    } as const satisfies Structure;
+
+    it("should list parts and slots in the order written, with where each is", () => {
+        expect(structureNodes(structure).map(({ kind, id, parent }) => [kind, id, parent])).to.deep.equal([
+            ["part", "label", undefined],
+            ["slot", "label", "label"],
+            ["part", "root", undefined],
+            ["slot", "start", "root"],
+            ["part", "control", "root"],
+            ["part", "action", "root"],
+            ["slot", "end", "root"],
+            ["part", "fallback", "root"],
+        ]);
+    });
+
+    it("should list only the parts, or only the slots", () => {
+        expect(structureParts(structure).map(({ id }) => id)).to.deep.equal(["label", "root", "control", "action", "fallback"]);
+        expect(structureSlots(structure).map(({ id }) => id)).to.deep.equal(["label", "start", "end"]);
+    });
+
+    it("should type part ids without slot ids, and slot ids without part ids", () => {
+        const partIds: StructurePartId<typeof structure>[] = ["label", "root", "control", "action", "fallback"];
+        const slotIds: StructureSlotId<typeof structure>[] = ["label", "start", "end"];
+        // @ts-expect-error a slot is not a part
+        const notPart: StructurePartId<typeof structure> = "start";
+        // @ts-expect-error a part is not a slot
+        const notSlot: StructureSlotId<typeof structure> = "root";
+        expect([partIds, slotIds, notPart, notSlot]).to.have.length(4);
+    });
+
+    it("should not allow a component part to say that it is interactive, indicates focus, or has parts", () => {
+        const parts = {
+            // @ts-expect-error the component says whether it is interactive
+            interactive: { component: { id: "button" }, interactive: true },
+            // @ts-expect-error the component says where it shows focus
+            focus: { component: { id: "button" }, indicatesFocus: false },
+            // @ts-expect-error the component owns what is inside it
+            inside: { component: { id: "button" }, parts: { icon: {} } },
+            // @ts-expect-error a slot has no label, and its content is the consumer's
+            slot: { slot: true, interactive: true },
+            // @ts-expect-error an element is not a component
+            element: { interactive: true, component: undefined, slot: true },
+        } satisfies Structure["parts"];
+        expect(Object.keys(parts)).to.have.length(5);
+    });
+
+    it("should throw when a part id or a slot id is used twice", () => {
+        expect(() => structureNodes({ parts: { a: { parts: { b: {} } }, c: { parts: { b: {} } } } })).to.throw('Structure part "b" is used more than once');
+        expect(() => structureNodes({ parts: { a: { parts: { b: { slot: true } } }, c: { parts: { b: { slot: true } } } } })).to.throw(
+            'Structure slot "b" is placed more than once',
+        );
+    });
+
+    it("should allow a part and a slot of the same id", () => {
+        expect(() => structureNodes({ parts: { label: { parts: { label: { slot: true } } } } })).not.to.throw();
+    });
+});
+
+describe("validateStructureSlots", () => {
+    const slotted = { properties: [], slots: [{ id: "start" }, { id: "end" }] };
+
+    it("should allow a slot of the contract, and a slot of what it includes", () => {
+        expect(() => validateStructureSlots({ parts: { start: { slot: true } } }, slotted)).not.to.throw();
+        expect(() =>
+            validateStructureSlots(
+                { parts: { start: { slot: true } } },
+                { include: [{ id: "slotted", contract: slotted }], properties: [], slots: [] },
+            ),
+        ).not.to.throw();
+    });
+
+    it("should throw when the contract doesn't have the slot", () => {
+        expect(() => validateStructureSlots({ parts: { middle: { slot: true } } }, slotted)).to.throw('places the slot "middle"');
+        expect(() => validateStructureSlots({ parts: { start: { slot: true } } })).to.throw('places the slot "start"');
+    });
+
+    it("should say which slots of the contract are not placed", () => {
+        expect(unplacedSlots({ parts: { start: { slot: true } } }, slotted)).to.deep.equal(["end"]);
+        expect(unplacedSlots({}, undefined)).to.deep.equal([]);
+    });
+
+    it("should check the when of a slot", () => {
+        expect(() =>
+            validatePartWhens({ parts: { start: { slot: true, when: { property: "missing", nonNull: true } } } }, slotted),
+        ).to.throw('Structure slot "start" is present when "missing"');
     });
 });

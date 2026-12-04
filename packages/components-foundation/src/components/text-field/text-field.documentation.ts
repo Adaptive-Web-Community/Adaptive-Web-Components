@@ -38,15 +38,20 @@ export const textFieldDocumentation = defineDocumentation({
         parts: {
             label: {
                 description: "The `label` slot or `label` attribute text in a `<label for>` that names the input.",
+                parts: {
+                    label: { slot: true },
+                },
             },
             root: {
                 description: "Chrome around the control and optional `start` and `end` slots.",
                 interactive: true,
                 indicatesFocus: true,
                 parts: {
+                    start: { slot: true },
                     control: {
                         description: "The native `<input>`; receives DOM focus and shows the text cursor.",
                     },
+                    end: { slot: true },
                 },
             },
         },
