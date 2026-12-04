@@ -5,6 +5,8 @@
  * Document every slot the reference implementation exposes, including the default (unnamed) slot.
  * {@link Structure.parts} are style hooks; they do not replace slot documentation.
  *
+ * Property and slot ids are semantic: each names its role. See {@link ContractProperty.id} and {@link ContractSlot.id}.
+ *
  * The boolean and enumerated properties are also the condition ids (see {@link ContractProperty.condition}). There is no separate
  * `conditions` map on {@link Structure}.
  *
@@ -178,7 +180,7 @@ export type ContractObjectFieldKind = Exclude<ContractPropertyKind, "enum" | "ob
  */
 export interface ContractObjectField {
     /**
-     * Stable camelCase field id.
+     * Stable camelCase field id, named as a {@link ContractProperty.id} is.
      */
     readonly id: string;
 
@@ -206,6 +208,11 @@ export interface ContractObjectField {
 export interface ContractProperty {
     /**
      * Stable camelCase id.
+     *
+     * @remarks
+     * An id is semantic. It names a role or capability, so it still fits after a redesign and on another platform. `readOnly` is the state of
+     * refusing edits, and `orientation` is how the content is arranged; either still fits when the look changes. In contrast, avoid anatomic
+     * names such as `greyed`, `leftAligned`, and `rounded`, which are tied to one look or one side of a layout.
      */
     readonly id: string;
 
@@ -261,7 +268,11 @@ export interface ContractProperty {
  */
 export interface ContractEnumValue {
     /**
-     * Stable value id (for example `primary`, `readOnly`).
+     * Stable value id, named as a {@link ContractProperty.id} is.
+     *
+     * @remarks
+     * An id is semantic. `primary` is the choice an author makes, and it still fits when that choice is drawn another way. In contrast, avoid
+     * an anatomic name such as `blue`, which is tied to one look.
      */
     readonly id: string;
 
@@ -283,8 +294,13 @@ export interface ContractEnumValue {
  */
 export interface ContractSlot {
     /**
-     * Stable slot id: `default` for the primary unnamed slot; otherwise the HTML `slot` / `name` value
-     * (for example `start`, `end`).
+     * Stable slot id: `default` for the primary unnamed slot; otherwise the slot name (for example `start`, `end`).
+     *
+     * @remarks
+     * An id is semantic. It names the role of the content, so it still fits after a redesign and on another platform. A text field's `start`
+     * and `end` are the content before and after the value, in reading order; they still fit when that content is text instead of an icon,
+     * and when the line runs the other way. In contrast, avoid anatomic names such as `left`, `right`, and `startIcon`, which are tied to one
+     * side of a layout or one kind of content.
      */
     readonly id: string;
 

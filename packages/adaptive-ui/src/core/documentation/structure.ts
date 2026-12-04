@@ -33,6 +33,10 @@ export interface PartDefinition {
      * @remarks
      * Ids are unique across the whole structure. The nesting says what is inside what, for instance an interactive part inside an interactive
      * context.
+     *
+     * An id is semantic, as a {@link ContractSlot.id} is. `stepUp` is the capability of stepping the value up, and `control` is the part a
+     * person edits; either still fits after a redesign. In contrast, avoid anatomic names such as `upButton`, which are tied to one design
+     * or one implementation.
      */
     readonly parts?: Record<string, PartDefinition>;
 
@@ -46,6 +50,9 @@ export interface PartDefinition {
  * Semantic structure slice of {@link Documentation}: the tree of a component's parts, whose root is the component's context.
  *
  * @remarks
+ * Each part id is semantic, as a {@link ContractSlot.id} is: `stepUp` names the capability of stepping the value up, and still fits after a
+ * redesign. An anatomic id, such as `upButton`, is tied to one design or one implementation.
+ *
  * The structure is the context part itself: its own markers, like `interactive` and `indicatesFocus`, are those of
  * the context, and its `parts` are the tree below it.
  *
