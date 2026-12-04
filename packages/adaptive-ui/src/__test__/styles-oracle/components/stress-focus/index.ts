@@ -21,7 +21,7 @@ const stressFocusDocumentation = defineDocumentation({
 export const stressFocusStructure = stressFocusDocumentation.structure;
 
 export const StressFocusSelectors = {
-    contextSelector: ".stress-focus",
+    selfSelector: ".stress-focus",
     interactivity: Interactivity.disabledClass,
     conditionSelectors: {},
     partSelectors: {

@@ -6,7 +6,7 @@ import type { DisambiguationSection } from "./disambiguation.js";
 import type { GovernanceSection } from "./governance.js";
 import type { IdentitySection } from "./identity.js";
 import type { KnownIssuesSection } from "./known-issues.js";
-import type { StructureSection } from "./structure.js";
+import { type StructureSection, validatePartWhens, validateStructureSlots } from "./structure.js";
 import type { UsageSection } from "./usage.js";
 
 /**
@@ -34,13 +34,19 @@ export type Documentation =
  *
  * @remarks
  * A plain annotation or `satisfies` widens the `id` of a contract property to `string`. The literals are kept here, so parts and conditions
- * can be checked against this record.
+ * can be checked against this record. A part's {@link ElementPartDefinition.when} is checked against the contract, and a slot the structure places is checked to be a slot of the contract.
  *
  * @param documentation - The documentation record
  * @returns The same record, with its literal types
+ * @throws If a part is present when a property the contract doesn't have, or by an operator that property can't be tested with, or if the
+ * structure places a slot that the contract doesn't have
  *
  * @public
  */
 export function defineDocumentation<const T extends Documentation>(documentation: T): T {
+    if (documentation.structure !== undefined) {
+        validatePartWhens(documentation.structure, documentation.contract);
+        validateStructureSlots(documentation.structure, documentation.contract);
+    }
     return documentation;
 }

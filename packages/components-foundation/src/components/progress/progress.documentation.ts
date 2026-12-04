@@ -18,10 +18,12 @@ export const progressDocumentation = defineDocumentation({
             "The host is the progress bar; either the `determinate` or `indeterminate` part is shown from whether `value` is known.",
         parts: {
             determinate: {
-                description: "Shown when `value` is known; holds the `determinate` slot and the default indicator.",
+                description: "Holds the `determinate` slot and the default indicator.",
+                when: { property: "value", nonNull: true },
             },
             indeterminate: {
-                description: "Shown when `value` is not known; holds the `indeterminate` slot and the default indicator.",
+                description: "Holds the `indeterminate` slot and the default indicator.",
+                when: { property: "value", nonNull: false },
             },
             indicator: {
                 description: "What shows the progress inside the visible container part.",

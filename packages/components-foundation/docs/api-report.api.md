@@ -3103,10 +3103,18 @@ export const progressDocumentation: {
         readonly description: "The host is the progress bar; either the `determinate` or `indeterminate` part is shown from whether `value` is known.";
         readonly parts: {
             readonly determinate: {
-                readonly description: "Shown when `value` is known; holds the `determinate` slot and the default indicator.";
+                readonly description: "Holds the `determinate` slot and the default indicator.";
+                readonly when: {
+                    readonly property: "value";
+                    readonly nonNull: true;
+                };
             };
             readonly indeterminate: {
-                readonly description: "Shown when `value` is not known; holds the `indeterminate` slot and the default indicator.";
+                readonly description: "Holds the `indeterminate` slot and the default indicator.";
+                readonly when: {
+                    readonly property: "value";
+                    readonly nonNull: false;
+                };
             };
             readonly indicator: {
                 readonly description: "What shows the progress inside the visible container part.";
@@ -4986,14 +4994,25 @@ export const textFieldDocumentation: {
         readonly parts: {
             readonly label: {
                 readonly description: "The `label` slot or `label` attribute text in a `<label for>` that names the input.";
+                readonly parts: {
+                    readonly label: {
+                        readonly slot: true;
+                    };
+                };
             };
             readonly root: {
                 readonly description: "Chrome around the control and optional `start` and `end` slots.";
                 readonly interactive: true;
                 readonly indicatesFocus: true;
                 readonly parts: {
+                    readonly start: {
+                        readonly slot: true;
+                    };
                     readonly control: {
                         readonly description: "The native `<input>`; receives DOM focus and shows the text cursor.";
+                    };
+                    readonly end: {
+                        readonly slot: true;
                     };
                 };
             };

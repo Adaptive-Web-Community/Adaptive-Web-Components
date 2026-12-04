@@ -10,10 +10,10 @@
  * @public
  */
 export const ProgressParts = {
-    /** Shown when `value` is known; holds the `determinate` slot and the default indicator. */
+    /** Holds the `determinate` slot and the default indicator. */
     determinate: "determinate",
 
-    /** Shown when `value` is not known; holds the `indeterminate` slot and the default indicator. */
+    /** Holds the `indeterminate` slot and the default indicator. */
     indeterminate: "indeterminate",
 
     /** What shows the progress inside the visible container part. */

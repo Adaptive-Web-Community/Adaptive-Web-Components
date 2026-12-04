@@ -40,7 +40,7 @@ the **type**, not the filename.
 slices, shared usage rule sets, and helpers that project docs to Storybook, CEM, linters, and MCP. Documentation does not import style selectors.
 - `packages/adaptive-ui/src/core/styles/` owns `PlatformBinding`, `StyleProfile`, and `structureToComponentAnatomy` (structure from
 documentation plus binding merged for `renderStyleRules` until the renderer is layer-aware). It compiles CSS from `structure` + binding +
-optional `StyleRules`. Rules refer to semantic hook **ids**; only binding maps ids to selectors (`conditionSelectors`, `partSelectors`, `contextSelector`) or their equivalent on the platform.
+optional `StyleRules`. Rules refer to semantic hook **ids**; only binding maps ids to selectors (`conditionSelectors`, `partSelectors`, `selfSelector`) or their equivalent on the platform.
 - Reference **instances** (for example Button documentation and a FAST web binding) live in **components-foundation**; consumers depend on
 `@adaptive-web/adaptive-ui` for types only.
 
@@ -119,7 +119,7 @@ a `DocRef` and a disambiguation entry are ids too). Display copy is `label`, whi
 and `description` (Markdown), not object keys. "Label" is the readable text throughout; there is no `name`. A part may be an instance of another
 component (`component`, a `DocRef`).
 - **Conditions** are not duplicated on structure: a contract property that is a boolean or an enum is a style condition of its id, unless it says
-`condition: false`, and `PlatformBinding.conditionSelectors` maps those ids to platform selectors. A condition is a state that the component presents and
+`asCondition: false`, and `PlatformBinding.conditionSelectors` maps those ids to platform selectors. A condition is a state that the component presents and
 styles key on (`checked`, `readOnly`, `orientation`), so its values are a known set. A string or a number property (`label`, `name`, `value`, `maxLength`)
 is never one: a selector for it can only test whether it is set, which is a web idiom (`[label]`) and not the property. The opt-out is for a boolean or an enum
 that only configures behavior, and since nearly every one is a condition, it is the exception that is written. An override of an included property can't change
@@ -129,8 +129,8 @@ documentation: the conditions (and the values of an enumerated property) and the
 condition is an error.
 - A state that isn't a property (whether a text input has a value, or the slot an item is in) isn't a condition yet. When a component needs one, it is
 declared in the documentation and named for what it tests (`hasValue`, not `value`), so a rule doesn't read as matching the value.
-- Structure is a **tree of parts whose root is the component's context**. The structure is itself the context part, so its
-markers are the context's, and its `parts` nest: a part's `parts` are the parts inside it. Part ids are unique across the whole tree, so a binding's
+- Structure is a **tree of parts, and self is the component**. The structure is self, so its
+markers are those of self, and its `parts` nest: a part's `parts` are the parts inside it. Part ids are unique across the whole tree, so a binding's
 `partSelectors` stays one flat map. Nesting says what is inside what, so an interactive part inside an interactive context (an expand control in a
 tree item) is visible. The structure is flat in its own fields (no wrapper), and can add structure-level fields later without changing parts.
 - Each **part** may be `interactive` (it does something when the user acts on it, like handling a click, so it can present as interactive, as

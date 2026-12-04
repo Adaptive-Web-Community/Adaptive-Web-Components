@@ -36,7 +36,7 @@ const stressSelectorsDocumentation = defineDocumentation({
 export const stressSelectorsStructure = stressSelectorsDocumentation.structure;
 
 export const StressSelectorsSelectors = {
-    contextSelector: ".stress-selectors",
+    selfSelector: ".stress-selectors",
     conditionSelectors: {
         size: {
             small: ".size-small",

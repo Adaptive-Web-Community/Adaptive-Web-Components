@@ -76,7 +76,7 @@ describe("resolveContract", () => {
         expect(() =>
             resolveContract({
                 include: [textInput],
-                properties: [{ id: "disabled", kind: ContractPropertyKind.boolean, condition: false }],
+                properties: [{ id: "disabled", kind: ContractPropertyKind.boolean, asCondition: false }],
                 slots: [],
             }),
         ).to.throw('Contract property "disabled" overrides the included one');
@@ -95,7 +95,7 @@ describe("isConditionProperty", () => {
         expect(isConditionProperty({ id: "range", kind: ContractPropertyKind.object })).to.equal(false);
     });
 
-    it("should not be a condition for a property with condition false", () => {
-        expect(isConditionProperty({ id: "defaultPressed", kind: ContractPropertyKind.boolean, condition: false })).to.equal(false);
+    it("should not be a condition for a property with asCondition false", () => {
+        expect(isConditionProperty({ id: "defaultPressed", kind: ContractPropertyKind.boolean, asCondition: false })).to.equal(false);
     });
 });

@@ -39,7 +39,7 @@ const previewProperties: ReadonlySet<string> = new Set([
 // A swatch is always interactive, so the states of a treatment show on it. The context is more specific than the glyph it is in.
 const swatchStructure = { parts: { swatch: {} } };
 const swatchSelectors = {
-    contextSelector: ":host(:not([foo]))",
+    selfSelector: ":host(:not([foo]))",
     conditionSelectors: {},
     partSelectors: { swatch: ".swatch" },
     interactivity: Interactivity.always,

@@ -85,6 +85,44 @@ describe("renderMarkdown", () => {
         expect(md).to.include("Documentation changelog");
     });
 
+    it("should render when a part is present", () => {
+        const md = renderMarkdown({
+            id: "field",
+            structure: {
+                parts: {
+                    readOnly: { when: { property: "readOnly", boolean: true } },
+                    clear: { when: [{ property: "value", nonNull: true }, { property: "readOnly", boolean: false }] },
+                },
+            },
+            contract: {
+                properties: [
+                    { id: "readOnly", kind: ContractPropertyKind.boolean },
+                    { id: "value", kind: ContractPropertyKind.string, nullable: true },
+                ],
+                slots: [],
+            },
+        });
+
+        expect(md).to.include("Present when `readOnly` is true.");
+        expect(md).to.include("Present when `value` is non-null, and `readOnly` is false.");
+    });
+
+    it("should render the place of a slot and an instance of a component", () => {
+        const md = renderMarkdown({
+            id: "field",
+            structure: {
+                parts: {
+                    root: { parts: { start: { slot: true }, action: { component: { id: "button" } } } },
+                },
+            },
+            contract: { properties: [], slots: [{ id: "start" }] },
+        });
+
+        expect(md).to.include("### Start (slot)");
+        expect(md).to.include("The content of the `start` slot goes here.");
+        expect(md).to.include("Component: `Button`");
+    });
+
     it("should render the remarks after the definition", () => {
         const md = renderMarkdown({ id: "field", definition: "A definition.", remarks: "Some remarks." });
 

@@ -113,7 +113,7 @@ export function jsonToStyleSheet(
             parts: Object.fromEntries(Object.keys(obj.parts).map(id => [id, {}])),
         },
         selectors: {
-            ...(obj.context !== undefined ? { contextSelector: obj.context } : {}),
+            ...(obj.context !== undefined ? { selfSelector: obj.context } : {}),
             conditionSelectors: obj.conditions,
             partSelectors: obj.parts,
             ...(obj.interactivity !== undefined ? { interactivity: obj.interactivity } : {}),

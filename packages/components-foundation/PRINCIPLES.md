@@ -241,7 +241,8 @@ applies them too, or says here why it doesn't. The decisions that cross packages
 ## Properties
 
 36. **Property names are camelCase and the native element's** where there is one (`formAction`, `formNoValidate`); attribute names are HTML's
-    (`formaction`, `heading-level`).
+    (`formaction`, `heading-level`). A name of our own is semantic: `readOnly` is the state of refusing edits, and it still fits after a
+    redesign. In contrast, avoid an anatomic name such as `greyed`, which is tied to one look.
     Used by: Accordion (`expandMode`), Accordion Item (`headingLevel`), Anchor (`referrerPolicy`), Button, Checkbox (`defaultChecked`,
     `indeterminate`), Text Field (`maxLength`, `minLength`), Number Field (`stepUp()`, `stepDown()`), Dialog (`showModal()`, `returnValue`,
     `closedBy`), Listbox (`selectedOptions`), Listbox Option (`defaultSelected`, `text`), Slider (`defaultValue`, `valueAsNumber`,
@@ -270,7 +271,10 @@ applies them too, or says here why it doesn't. The decisions that cross packages
 
 ## Parts and styles
 
-42. **The parts are in the contract**, so every framework's template has the same ones and the styles target the same names.
+42. **The parts are in the contract**, so every framework's template has the same ones and the styles target the same names. A part id and a
+    slot id are semantic. `stepUp` is the capability of stepping the value up, and a text field's `start` and `end` are the content before and
+    after the value; they still fit after a redesign. In contrast, avoid anatomic names such as `upButton`, `left`, and `startIcon`, which are
+    tied to one design or one kind of content.
     Used by: `AccordionItemParts`, `AnchorParts`, `AvatarParts`, `BadgeParts`, `ButtonParts`, `ProgressParts`, `ProgressRingParts`,
     `SkeletonParts`, `CheckboxParts`, `SwitchParts`, `RadioParts`, `RadioGroupParts`, `TextFieldParts`, `TextAreaParts`, `NumberFieldParts`,
     `SearchParts`, `DialogParts`, `TabParts`, `ToolbarParts`, `BreadcrumbParts`, `BreadcrumbItemParts`, `ListboxParts`, `ListboxOptionParts`,
