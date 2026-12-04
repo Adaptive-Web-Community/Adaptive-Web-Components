@@ -85,6 +85,28 @@ describe("renderMarkdown", () => {
         expect(md).to.include("Documentation changelog");
     });
 
+    it("should render when a part is present", () => {
+        const md = renderMarkdown({
+            id: "field",
+            structure: {
+                parts: {
+                    readOnly: { when: { property: "readOnly", boolean: true } },
+                    clear: { when: [{ property: "value", nonNull: true }, { property: "readOnly", boolean: false }] },
+                },
+            },
+            contract: {
+                properties: [
+                    { id: "readOnly", kind: ContractPropertyKind.boolean },
+                    { id: "value", kind: ContractPropertyKind.string, nullable: true },
+                ],
+                slots: [],
+            },
+        });
+
+        expect(md).to.include("Present when `readOnly` is true.");
+        expect(md).to.include("Present when `value` is non-null, and `readOnly` is false.");
+    });
+
     it("should render the remarks after the definition", () => {
         const md = renderMarkdown({ id: "field", definition: "A definition.", remarks: "Some remarks." });
 

@@ -3103,10 +3103,18 @@ export const progressDocumentation: {
         readonly description: "The host is the progress bar; either the `determinate` or `indeterminate` part is shown from whether `value` is known.";
         readonly parts: {
             readonly determinate: {
-                readonly description: "Shown when `value` is known; holds the `determinate` slot and the default indicator.";
+                readonly description: "Holds the `determinate` slot and the default indicator.";
+                readonly when: {
+                    readonly property: "value";
+                    readonly nonNull: true;
+                };
             };
             readonly indeterminate: {
-                readonly description: "Shown when `value` is not known; holds the `indeterminate` slot and the default indicator.";
+                readonly description: "Holds the `indeterminate` slot and the default indicator.";
+                readonly when: {
+                    readonly property: "value";
+                    readonly nonNull: false;
+                };
             };
             readonly indicator: {
                 readonly description: "What shows the progress inside the visible container part.";

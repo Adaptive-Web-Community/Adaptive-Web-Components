@@ -46,3 +46,4 @@ reason with the code.
 | [0023](0023-a-token-is-offered-for-what-it-is-intended-for.md) | A token is offered for what it is intended for, or else for what its type can be | Accepted |
 | [0024](0024-the-designer-overrides-the-given-tokens.md) | The designer overrides the given tokens, as strings parsed by their type | Accepted |
 | [0027](0027-a-shared-contract-lives-in-base.md) | A shared contract lives in `base`, and a component lives with the others | Accepted |
+| [0028](0028-a-part-is-present-when-a-contract-property-says-so.md) | A part is present when a contract property says so | Accepted |

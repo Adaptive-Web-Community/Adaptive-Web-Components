@@ -1055,7 +1055,23 @@ export interface PartDefinition {
     readonly interactive?: boolean;
     readonly label?: string;
     readonly parts?: Record<string, PartDefinition>;
+    readonly when?: PartWhen | readonly PartWhen[];
 }
+
+// @public
+export type PartWhen = {
+    readonly property: string;
+    readonly boolean: boolean;
+} | {
+    readonly property: string;
+    readonly equals: string | number;
+} | {
+    readonly property: string;
+    readonly nonNull: boolean;
+};
+
+// @public
+export function partWhenHolds(when: PartWhen | readonly PartWhen[] | undefined, valueOf: (propertyId: string) => unknown): boolean;
 
 // @public @deprecated (undocumented)
 export type PlatformBinding<TConditions extends CssConditionSelectors = CssConditionSelectors, TParts extends CssPartSelectors = CssPartSelectors> = CssSelectors<TConditions, TParts>;
@@ -1642,6 +1658,9 @@ export interface UsageRuleSetRef {
 export type UsageSection<TUsage extends Usage = Usage> = {
     readonly usage?: TUsage;
 };
+
+// @public
+export function validatePartWhens(structure: Structure, contract?: Contract): void;
 
 // @public
 export function valueOnFill(library: Library.Library<any>, value: OnFillWithFill, context: Library.Ref<unknown, never>): InteractiveSet<unknown>;
