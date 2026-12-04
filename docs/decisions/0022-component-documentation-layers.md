@@ -119,7 +119,7 @@ a `DocRef` and a disambiguation entry are ids too). Display copy is `label`, whi
 and `description` (Markdown), not object keys. "Label" is the readable text throughout; there is no `name`. A part may be an instance of another
 component (`component`, a `DocRef`).
 - **Conditions** are not duplicated on structure: a contract property that is a boolean or an enum is a style condition of its id, unless it says
-`condition: false`, and `PlatformBinding.conditionSelectors` maps those ids to platform selectors. A condition is a state that the component presents and
+`asCondition: false`, and `PlatformBinding.conditionSelectors` maps those ids to platform selectors. A condition is a state that the component presents and
 styles key on (`checked`, `readOnly`, `orientation`), so its values are a known set. A string or a number property (`label`, `name`, `value`, `maxLength`)
 is never one: a selector for it can only test whether it is set, which is a web idiom (`[label]`) and not the property. The opt-out is for a boolean or an enum
 that only configures behavior, and since nearly every one is a condition, it is the exception that is written. An override of an included property can't change

@@ -7,7 +7,7 @@
  *
  * Property and slot ids are semantic: each names its role. See {@link ContractProperty.id} and {@link ContractSlot.id}.
  *
- * The boolean and enumerated properties are also the condition ids (see {@link ContractProperty.condition}). There is no separate
+ * The boolean and enumerated properties are also the condition ids (see {@link ContractProperty.asCondition}). There is no separate
  * `conditions` map on {@link Structure}.
  *
  * @public
@@ -67,18 +67,18 @@ export type ContractProperties<TContract extends Contract> =
           : never);
 
 type ConditionProperty<TProperty> = TProperty extends { readonly kind: "boolean" | "enum" }
-    ? TProperty extends { readonly condition: false } ? never : TProperty
+    ? TProperty extends { readonly asCondition: false } ? never : TProperty
     : never;
 
 /**
- * The properties of a {@link Contract} and of everything it includes that are style conditions (see {@link ContractProperty.condition}).
+ * The properties of a {@link Contract} and of everything it includes that are conditions (see {@link ContractProperty.asCondition}).
  *
  * @public
  */
 export type ContractConditionProperties<TContract extends Contract> = ConditionProperty<ContractProperties<TContract>>;
 
 /**
- * Whether a property is a style condition: it is a boolean or enumerated property, and not `condition: false`.
+ * Whether a property is a condition: it is a boolean or enumerated property, and not `asCondition: false`.
  *
  * @param property - The contract property
  * @returns Whether the property is a condition
@@ -86,7 +86,7 @@ export type ContractConditionProperties<TContract extends Contract> = ConditionP
  * @public
  */
 export function isConditionProperty(property: ContractProperty): boolean {
-    return (property.kind === ContractPropertyKind.boolean || property.kind === ContractPropertyKind.enum) && property.condition !== false;
+    return (property.kind === ContractPropertyKind.boolean || property.kind === ContractPropertyKind.enum) && property.asCondition !== false;
 }
 
 /**
@@ -101,12 +101,12 @@ export type ResolvedContract = Pick<Contract, "properties" | "slots">;
  *
  * @remarks
  * What is included comes first, in the order of `include`, then the contract's own. A property or slot of an id that was included takes its
- * place and its text (`label`, `description`), and may not change what it is: the same kind, nullability, and condition, so the component
+ * place and its text (`label`, `description`), and may not change what it is: the same kind, nullability, and `asCondition`, so the component
  * can't diverge from the interface that it includes.
  *
  * @param contract - The contract, with or without `include`
  * @returns The properties and slots of the whole contract
- * @throws If an own property overrides an included one with another kind, nullability, or condition
+ * @throws If an own property overrides an included one with another kind, nullability, or `asCondition`
  *
  * @public
  */
@@ -127,7 +127,7 @@ export function resolveContract(contract: Contract): ResolvedContract {
                     isConditionProperty(base) !== isConditionProperty(property))
             ) {
                 throw new Error(
-                    `Contract property "${property.id}" overrides the included one with another kind, nullability, or condition; it may change only its text.`,
+                    `Contract property "${property.id}" overrides the included one with another kind, nullability, or asCondition; it may change only its text.`,
                 );
             }
             properties.set(property.id, property);
@@ -242,13 +242,13 @@ export interface ContractProperty {
     readonly nullable?: boolean;
 
     /**
-     * `false` when a boolean or enumerated property isn't a condition. Each of the others is one (`checked`, `orientation`).
+     * `false` when a boolean or enumerated property declines the role of a condition. Each of the others is one (`checked`, `orientation`).
      *
      * @remarks
-     * A condition is a state that the component presents and styles key on, so its values are a known set: a string or a number
-     * property is never one. A boolean or an enumerated property that only configures behavior says so with `false`.
+     * A boolean or an enumerated property is a condition: a state the component presents and styles key on, so its values are a known set.
+     * A string or a number property is never one. `asCondition: false` is a boolean or an enumerated property that only configures behavior.
      */
-    readonly condition?: false;
+    readonly asCondition?: false;
 
     /**
      * Allowed values when {@link ContractProperty.kind} is `enum`.

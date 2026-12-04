@@ -436,7 +436,7 @@ into a structure, selectors, and rules by `jsonToStyleSheet`, and that is what t
 | a contract repeated by each component of a kind | `include: [textInputDocumentation]` on `Contract` (see decision 0022); `resolveContract(contract)` is the whole contract, `ContractProperties` its properties by type, and the generated contract extends the included one |
 | prose after the summary, on an interface or beside the definition | `remarks` on the identity (`Identity.remarks`), rendered by `renderMarkdown` and as the `@remarks` of the generated contract |
 | a property that can have no value (an attribute that isn't set) | `nullable: true` on a `ContractProperty`, generated as `T \| null` |
-| a condition for each contract property | A condition for each boolean and enumerated property, and no other (see decision 0022): `condition: false` on a `ContractProperty` leaves one out, `isConditionProperty(property)` tells, and `CssConditionSelectorsFor` types the selectors of the conditions only. `BindingConditionSelectorsFor` is the old name |
+| a condition for each contract property | A condition for each boolean and enumerated property, and no other (see decision 0022): `asCondition: false` on a `ContractProperty` leaves one out, `isConditionProperty(property)` tells, and `CssConditionSelectorsFor` types the selectors of the conditions only. `BindingConditionSelectorsFor` is the old name |
 
 Recommended layout for a reference component (for example in components-foundation): `{component}.documentation.ts` exporting
 `buttonDocumentation`, `{component}.selectors.ts` exporting `buttonSelectors`, and generated `{component}.generated.ts` beside them. Adaptive UI

@@ -26,7 +26,7 @@ export type CssConditionSelectorFor<TProperty> = TProperty extends {
     : string;
 
 /**
- * CSS selectors for the conditions of a contract, one entry per condition (see {@link ContractProperty.condition}).
+ * CSS selectors for the conditions of a contract, one entry per condition (see {@link ContractProperty.asCondition}).
  *
  * @public
  */

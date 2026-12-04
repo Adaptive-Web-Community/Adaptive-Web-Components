@@ -328,7 +328,7 @@ export type ContractProperties<TContract extends Contract> = TContract["properti
 
 // @public
 export interface ContractProperty {
-    readonly condition?: false;
+    readonly asCondition?: false;
     readonly description?: string;
     readonly enumValues?: readonly ContractEnumValue[];
     readonly id: string;
