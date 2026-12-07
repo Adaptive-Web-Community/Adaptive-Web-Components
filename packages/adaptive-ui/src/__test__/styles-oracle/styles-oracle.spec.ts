@@ -6,7 +6,7 @@ import { fileURLToPath } from "url";
 
 import { refs } from "design-token-library";
 import { onFillCSS } from "../../core/styles/css/rules.js";
-import { deserializeOnFill, SerializableOnFill } from "../../core/styles/on-fill.js";
+import { deserializeTokenOnFill, SerializableTokenOnFill } from "../../core/styles/on-fill.js";
 import { createReferenceLibrary, ReferenceLibraryTokens } from "../../reference/library.js";
 
 /**
@@ -149,25 +149,43 @@ const capabilities: Capability[] = [
     {
         name: "uses a custom selector for the focus indicator state",
         file: "code/stress-selectors.css",
-        includes: [".stress-selectors .content.is-focused { outline-color:"],
+        includes: [".stress-selectors .content.is-focused { outline-offset: 1px;", ".stress-selectors.is-hovered .content.is-focused { outline-color:"],
     },
     {
         name: "adds `fill: currentcolor` for the foreground at rest",
         file: "code/stress-selectors.css",
-        includes: [".stress-selectors { background: var(--color-neutral-fill-subtle); color: var(--color-neutral-stroke-readable); fill: currentcolor; }"],
+        includes: [
+            ".stress-selectors { background: var(--color-neutral-fill-subtle); color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle); fill: currentcolor; }",
+        ],
+    },
+    {
+        name: "makes the foreground of a rule on its background fill, in each state of the fill",
+        file: "code/stress-selectors.css",
+        includes: [
+            ".stress-selectors:not(.locked).is-hovered { background: var(--color-neutral-fill-subtle-hover); color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover);",
+            ".stress-selectors.locked { background: var(--color-neutral-fill-subtle-disabled); color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-disabled);",
+        ],
+    },
+    {
+        name: "makes the box of a part on the fill of the context, in the state of the context",
+        file: "code/stress-selectors.css",
+        includes: [
+            ".stress-selectors .content { background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle); }",
+            ".stress-selectors.is-active .content.is-focused { outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle-active); }",
+        ],
     },
     {
         name: "combines a condition on the context with a part",
         file: "code/stress-selectors.css",
         includes: [
             ".stress-selectors[aria-selected=\"true\"] .content {",
-            ".stress-selectors[aria-selected=\"true\"]:not(.locked) .content.is-hovered {",
+            ".stress-selectors[aria-selected=\"true\"]:not(.locked).is-hovered .content {",
         ],
     },
     {
         name: "applies the state to the context element instead of the part",
         file: "code/stress-selectors.css",
-        includes: [".stress-selectors:not(.locked).is-hovered .label { color: var(--color-neutral-stroke-readable-hover); }"],
+        includes: [".stress-selectors:not(.locked).is-hovered .label { color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover); }"],
     },
     {
         name: "supports a condition on the part",
@@ -175,12 +193,12 @@ const capabilities: Capability[] = [
         includes: [".stress-selectors .label.dim { opacity: 0.6; }"],
     },
     {
-        name: "supports pseudo element and exported parts, which don't have a state selector",
+        name: "supports pseudo element and exported parts, which don't have a state selector of their own",
         file: "code/stress-selectors.css",
         includes: [
-            ".stress-selectors::before { background: var(--color-neutral-fill-subtle); }",
-            ".stress-selectors::part(icon) { color: var(--color-neutral-stroke-readable);",
-            ".stress-selectors.locked::part(icon) { color: var(--color-neutral-stroke-readable-disabled); }",
+            ".stress-selectors::before { background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle); }",
+            ".stress-selectors:not(.locked).is-hovered::part(icon) { color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover); }",
+            ".stress-selectors.locked::part(icon) { color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-disabled); }",
         ],
     },
     {
@@ -196,7 +214,7 @@ const capabilities: Capability[] = [
     {
         name: "ignores the interactive condition when requested for the target",
         file: "code/stress-selectors.css",
-        includes: [".stress-selectors .content.is-hovered { background: var(--color-neutral-fill-subtle-hover); }"],
+        includes: [".stress-selectors.is-hovered .content { background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-hover); }"],
     },
     {
         name: "uses the directory name and `:host` when the anatomy has no name or context",
@@ -397,30 +415,36 @@ const capabilities: Capability[] = [
         name: "pairs a value with the background fill of its rule, a combination no treatment has",
         file: "json/stress-on-fill.css",
         includes: [
-            ".stress-on-fill .label { background: var(--color-accent-fill-subtle); color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle);",
-            ".stress-on-fill:not([disabled]) .label:hover { background: var(--color-accent-fill-subtle-hover); color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-hover);",
+            ".stress-on-fill .label { color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle);",
+            ".stress-on-fill:not([disabled]) .label:hover { color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-hover);",
         ],
     },
     {
-        name: "pairs a value with the fill it names, which isn't the background of its rule",
+        name: "makes the content of a part on its own fill, which is on the fill of the context",
         file: "json/stress-on-fill.css",
-        includes: [".stress-on-fill .badge { color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable);"],
+        includes: [
+            "color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable);",
+            ".stress-on-fill .badge { background: var(--color-accent-fill-readable-on-color-accent-fill-subtle); }",
+        ],
     },
     {
-        name: "makes a value on a fill the token itself in a rule without a background fill",
+        name: "makes the content of a rule without a background fill on the fill of the context",
         file: "json/stress-on-fill.css",
-        includes: [".stress-on-fill .icon { color: var(--color-neutral-stroke-readable);"],
+        includes: [
+            ".stress-on-fill .icon { color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle);",
+            ".stress-on-fill:not([disabled]):hover .icon { color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-hover); }",
+        ],
         excludes: [".missing"],
     },
     {
         name: "finds a token by a name it had, of 0.x or of 0.14, and by a state of its name",
         file: "json/stress-renamed.css",
         includes: [
-            ".stress-renamed { background: var(--color-neutral-fill-subtle); color: var(--color-neutral-stroke-readable);",
+            ".stress-renamed { background: var(--color-neutral-fill-subtle); color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle);",
             "border-color: var(--color-accent-stroke-safety); border-width: var(--shape-strokeThickness-default);",
             "border-radius: var(--shape-cornerRadius-default); gap: var(--density-control-horizontal-gap);",
             "font-size: var(--typography-ramp-default-fontSize-base); line-height: var(--typography-ramp-default-lineHeight-base);",
-            "outline-color: var(--color-focusStroke); color: var(--color-neutral-stroke-strong-on-color-neutral-fill-subtle);",
+            "outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle); color: var(--color-neutral-stroke-strong-on-color-neutral-fill-subtle);",
         ],
     },
     {
@@ -428,9 +452,10 @@ const capabilities: Capability[] = [
         file: "on-fills/json.json",
         includes: [
             '{ "token": "color.critical.stroke.readable", "fill": "color.accent.fill.subtle" }',
-            '{ "token": "color.blackOrWhite.readable", "fill": "color.accent.fill.readable", "activeFollowsRest": true }',
+            '{ "token": "color.accent.foreground.end.readable", "fill": "color.accent.fill.readable" }',
+            '{ "token": "color.neutral.stroke.readable", "fill": "color.accent.fill.subtle" }',
         ],
-        excludes: ["color.missing", "color.neutral.stroke.readable"],
+        excludes: ["color.missing", '"fill": "color.context"'],
     },
     {
         name: "compiles a JSON anatomy to stdout",
@@ -447,8 +472,7 @@ const capabilities: Capability[] = [
             "Unknown part \"Missing reset target\" in focus.resetTarget, skipping.",
             "Unknown part \"Missing cursor part\" in cursor, skipping.",
             "Unknown treatment \"Missing treatment\" in style rule, skipping.",
-            "Unknown token \"color.missing.stroke\" in the value on a fill of foregroundFill, skipping.",
-            "Unknown token \"color.missing.fill\" in the value on a fill of borderFill, skipping.",
+            "The value of foregroundFill isn't a name of a token or a value of CSS, skipping. A value on a fill is the name of its token.",
             "The token \"neutral-fill-subtle\" was renamed to \"color.neutral.fill.subtle\", update the source.",
             "The token \"typography.ramp.base.lineHeight\" was renamed to \"typography.ramp.default.lineHeight.base\", update the source.",
         ],
@@ -500,10 +524,9 @@ describe("aui styles oracle", () => {
         const library = createReferenceLibrary();
         const context = refs<ReferenceLibraryTokens>().color.context;
         for (const [list, stylesheets] of [["json", "json"], ["code", "code"], ["single", "single/button.css"]] as const) {
-            const values = (JSON.parse(fs.readFileSync(path.join(outputDir, `on-fills/${list}.json`), "utf8")) as SerializableOnFill[])
-                .filter((value): value is SerializableOnFill & { fill: string } => value.fill !== undefined)
-                .map(value => deserializeOnFill(value));
-            const css = onFillCSS(library, values, { context });
+            const values = (JSON.parse(fs.readFileSync(path.join(outputDir, `on-fills/${list}.json`), "utf8")) as SerializableTokenOnFill[])
+                .map(value => deserializeTokenOnFill(value));
+            const css = onFillCSS(library, values, { context, contextStates: refs<ReferenceLibraryTokens>().color.contextStates });
             const stylesheetFiles = stylesheets.endsWith(".css")
                 ? [stylesheets]
                 : fs.readdirSync(path.join(outputDir, stylesheets)).map(file => `${stylesheets}/${file}`);

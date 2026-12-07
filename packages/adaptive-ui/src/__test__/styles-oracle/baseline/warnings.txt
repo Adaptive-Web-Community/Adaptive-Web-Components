@@ -33,10 +33,9 @@ The token "text.type-ramp-plus-2" was renamed to "typography.ramp.default.treatm
 The token "text.type-ramp-plus-5" was renamed to "typography.ramp.default.treatments.plus5", update the source.
 The token "type-ramp-base-font-size" was renamed to "typography.ramp.default.fontSize.base", update the source.
 The token "typography.ramp.base.lineHeight" was renamed to "typography.ramp.default.lineHeight.base", update the source.
+The value of foregroundFill isn't a name of a token or a value of CSS, skipping. A value on a fill is the name of its token.
 Unknown part "Missing cursor part" in cursor, skipping.
 Unknown part "Missing focus target" in focus.focusTarget, skipping.
 Unknown part "Missing reset target" in focus.resetTarget, skipping.
 Unknown part "Missing rule part" in style rule, skipping.
-Unknown token "color.missing.fill" in the value on a fill of borderFill, skipping.
-Unknown token "color.missing.stroke" in the value on a fill of foregroundFill, skipping.
 Unknown treatment "Missing treatment" in style rule, skipping.

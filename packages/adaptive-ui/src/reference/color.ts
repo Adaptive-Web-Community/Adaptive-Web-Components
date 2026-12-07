@@ -1,11 +1,11 @@
 import { DesignToken, Library, recipes, refs } from "design-token-library";
 import { adaptiveTokenTypes } from "../core/token-equality.js";
 import { Color } from "../core/color/color.js";
-import { blackOrWhiteByContrastSet } from "../core/color/recipes/black-or-white-by-contrast-set.js";
-import { blackOrWhiteByContrast } from "../core/color/recipes/black-or-white-by-contrast.js";
+import { blackOrWhiteByContrast, blackOrWhiteByContrastSet } from "../core/color/deprecated.js";
 import { contrastAndDeltaColorSet } from "../core/color/recipes/contrast-and-delta-color-set.js";
 import { contrastColor } from "../core/color/recipes/contrast-color.js";
 import { deltaColorSet } from "../core/color/recipes/delta-color-set.js";
+import { endDeltaColorSet } from "../core/color/recipes/end-delta-color-set.js";
 import { idealColorDeltaSet } from "../core/color/recipes/ideal-color-delta-set.js";
 import { Palette } from "../core/color/palette.js";
 import { conditionalColorSet } from "../core/color/utilities/conditional.js";
@@ -114,6 +114,34 @@ export interface StrokeDeltaTokens {
 export interface ColorDeltaTokens {
     fill: FillDeltaTokens;
     stroke: StrokeDeltaTokens;
+    foreground: ForegroundDeltaTokens;
+}
+
+/**
+ * The deltas that the foregrounds read, which are shared by all the palettes.
+ *
+ * @public
+ */
+export interface ForegroundDeltaTokens {
+    /** The steps in from the end of the palette in each state, and the disabled steps from the context. */
+    end: InteractiveDeltaTokens;
+}
+
+/**
+ * The foregrounds of a palette, each relative to the context in each state, under `foreground`.
+ *
+ * @public
+ */
+export interface ForegroundSetTokens {
+    /**
+     * The end of the palette, black or white, or a step or two in from it, whichever has the contrast from the context in each state.
+     */
+    end: {
+        /** For something that isn't text, like a checked checkbox. */
+        discernible: InteractiveToken<Color>;
+        /** For text, like the label of a button. */
+        readable: InteractiveToken<Color>;
+    };
 }
 
 /**
@@ -157,6 +185,7 @@ export interface StrokeSetTokens {
 export interface ColorSetTokens {
     fill: FillSetTokens;
     stroke: StrokeSetTokens;
+    foreground: ForegroundSetTokens;
 }
 
 /**
@@ -165,22 +194,6 @@ export interface ColorSetTokens {
  * @public
  */
 export interface ColorFamilyTokens extends ColorPaletteTokens, ColorSetTokens {}
-
-/**
- * Black or white for the color context, whichever has the contrast, under `color.blackOrWhite`. Each is an interactive token, the color at
- * rest and the same color at 30% opacity disabled.
- *
- * @remarks
- * The black or white on a fill is one of these, made in the context of each state of the fill.
- *
- * @public
- */
-export interface BlackOrWhiteTokens {
-    /** Black or white with the contrast that is discernible, for something that isn't text, like a checked checkbox. */
-    discernible: InteractiveToken<Color>;
-    /** Black or white with the contrast that is readable, for text, like the label of a button. */
-    readable: InteractiveToken<Color>;
-}
 
 /**
  * The tokens of the focus stroke.
@@ -200,14 +213,6 @@ export interface FocusStrokeTokens {
      * The minimum contrast of the focus stroke, which is the discernible minimum contrast until it is set.
      */
     minContrast: ContrastRatioToken;
-    /**
-     * The outer color of a focus stroke that has two, black or white for the readable contrast with the color context.
-     */
-    outer: DesignToken.Color;
-    /**
-     * The inner color of a focus stroke that has two, black or white for the readable contrast with the `outer` color.
-     */
-    inner: DesignToken.Color;
 }
 
 /**
@@ -233,7 +238,6 @@ export interface ColorTokens extends PaletteTokens, ColorContextTokens {
     success: ColorFamilyTokens;
     info: ColorFamilyTokens;
     focusStroke: FocusStrokeTokens;
-    blackOrWhite: BlackOrWhiteTokens;
 }
 
 /**
@@ -251,7 +255,7 @@ export interface ColorLibraryTokens {
  * @public
  */
 export interface ColorSetLibraryTokens {
-    color: Pick<ColorTokens, "context" | "wcagContrast" | "disabled" | "deltas">;
+    color: Pick<ColorTokens, "context" | "contextStates" | "wcagContrast" | "disabled" | "deltas">;
 }
 
 /**
@@ -270,8 +274,15 @@ export const colorRecipes = recipes({
     contrastAndDeltaColorSet,
     idealColorDeltaSet,
     contrastColor,
+    /**
+     * @deprecated Use `endDeltaColorSet`, the end of a palette.
+     */
     blackOrWhiteByContrast,
+    /**
+     * @deprecated Use `endDeltaColorSet`, the end of a palette.
+     */
     blackOrWhiteByContrastSet,
+    endDeltaColorSet,
     colorSetAsOverlay,
     conditionalColorSet,
     inverseDeltas: (deltas: InteractiveSet<number>): InteractiveSet<number> =>
@@ -345,6 +356,15 @@ export function createColorSets<Root extends ColorSetLibraryTokens>(options: Col
     const byContrast = (min: Library.Ref<number, Library.TokenValues<ColorSetLibraryTokens>>, group: Deltas, zeroAsTransparent = false) =>
         colorRecipes.contrastAndDeltaColorSet(palette, context, min, interactiveDeltas(group), { disabledPalette, zeroAsTransparent });
 
+    // An end of the palette is black or white, which isn't made an overlay over the context.
+    const byEnd = (min: Library.Ref<number, Library.TokenValues<ColorSetLibraryTokens>>): Library.ConfigValue<InteractiveToken<Color>, Root> => ({
+        $type: AdaptiveDesignToken.interactive,
+        $value: colorRecipes.endDeltaColorSet(palette, shared.contextStates, min, interactiveDeltas(deltas.foreground.end), {
+            disabledPalette,
+        }),
+        $extensions: intendedFor(StyleProperty.foregroundFill),
+    });
+
     const fill = [StyleProperty.backgroundFill];
     const stroke = [...StylePropertyShorthand.borderFill];
     const strokeOrForeground = [...StylePropertyShorthand.borderFill, StyleProperty.foregroundFill];
@@ -371,6 +391,12 @@ export function createColorSets<Root extends ColorSetLibraryTokens>(options: Col
             discernible: set(strokeOrForeground, byContrast(minContrast.discernible, deltas.stroke.discernible)),
             readable: set(strokeOrForeground, byContrast(minContrast.readable, deltas.stroke.readable)),
             strong: set(strokeOrForeground, byContrast(minContrast.strong, deltas.stroke.strong)),
+        },
+        foreground: {
+            end: {
+                discernible: byEnd(minContrast.discernible),
+                readable: byEnd(minContrast.readable),
+            },
         },
     };
 }
@@ -440,9 +466,20 @@ const colorDeltas: Library.Config<ColorDeltaTokens, ColorLibraryTokens> = withFo
             readable: deltas(tokens.deltas.stroke.readable, { rest: 0, hover: 6, active: -6 }, "stroke"),
             strong: deltas(tokens.deltas.stroke.strong, { rest: 0, hover: 10, active: -10 }, "stroke"),
         },
+        foreground: {
+            end: {
+                $type: AdaptiveDesignToken.delta,
+                rest: { $value: 0 },
+                hover: { $value: tokens.deltas.foreground.end.rest },
+                active: { $value: tokens.deltas.foreground.end.rest },
+                focus: { $value: tokens.deltas.foreground.end.rest },
+                disabled: { $value: tokens.disabled.strokeDelta },
+            },
+        },
     },
     // 0.14 had the deltas with the recipes, as `color.shared.<fill or stroke>.<recipe>.<state>Delta`, and 0.x as `<fill or stroke>-<recipe>-<state>-delta`.
-    ([kind, recipe, state]) => [`color.shared.${kind}.${recipe}.${state}Delta`, `${kind}-${recipe}-${state}-delta`]
+    // The foregrounds are new.
+    ([kind, recipe, state]) => (kind === "foreground" ? [] : [`color.shared.${kind}.${recipe}.${state}Delta`, `${kind}-${recipe}-${state}-delta`])
 );
 
 const focusStroke: Library.Config<FocusStrokeTokens, ColorLibraryTokens> = {
@@ -453,28 +490,6 @@ const focusStroke: Library.Config<FocusStrokeTokens, ColorLibraryTokens> = {
     },
     palette: { $type: AdaptiveDesignToken.palette, $value: tokens.accent.palette },
     minContrast: { $type: AdaptiveDesignToken.contrastRatio, $value: tokens.wcagContrast.minContrast.discernible },
-    outer: {
-        $type: DesignToken.Type.Color,
-        $value: colorRecipes.blackOrWhiteByContrast(tokens.context, tokens.wcagContrast.minContrast.readable, true),
-        $extensions: intendedFor(...StylePropertyShorthand.borderFill),
-    },
-    inner: {
-        $type: DesignToken.Type.Color,
-        $value: colorRecipes.blackOrWhiteByContrast(tokens.focusStroke.outer, tokens.wcagContrast.minContrast.readable, false),
-        $extensions: intendedFor(...StylePropertyShorthand.borderFill),
-    },
-};
-
-// Black or white for the context, and disabled at 30% opacity, as the black or white on a fill has been.
-const blackOrWhiteOf = (minContrast: Library.Ref<number, Library.TokenValues<ColorLibraryTokens>>) => ({
-    $type: AdaptiveDesignToken.interactive,
-    $value: colorRecipes.blackOrWhiteByContrastSet({ rest: tokens.context, disabled: tokens.context }, minContrast, false),
-    $extensions: intendedFor(StyleProperty.foregroundFill),
-});
-
-const blackOrWhite: Library.Config<BlackOrWhiteTokens, ColorLibraryTokens> = {
-    discernible: blackOrWhiteOf(tokens.wcagContrast.minContrast.discernible),
-    readable: blackOrWhiteOf(tokens.wcagContrast.minContrast.readable),
 };
 
 // The sets of a palette of the system.
@@ -504,7 +519,6 @@ export const color: Library.Config<ColorTokens, ColorLibraryTokens> = {
     success: { ...palettes.success, ...familyOf(tokens.success) },
     info: { ...palettes.info, ...familyOf(tokens.info) },
     focusStroke,
-    blackOrWhite,
 };
 
 /**

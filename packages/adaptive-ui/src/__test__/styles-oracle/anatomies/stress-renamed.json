@@ -22,7 +22,7 @@
         "fontSize": "type-ramp-base-font-size",
         "lineHeight": "typography.ramp.base.lineHeight",
         "outlineColor": "focus-stroke",
-        "foregroundFill": { "token": "neutral-stroke-strong", "fill": "neutral-fill-subtle" }
+        "foregroundFill": "neutral-stroke-strong"
       }
     }
   ]

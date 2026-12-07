@@ -1,5 +1,4 @@
 import type { CssConditionSelectors, CssCursor, CssPartSelectors, FocusDefinition, InteractivityDefinition } from "./css/selectors.js";
-import type { SerializableOnFill } from "./on-fill.js";
 
 /**
  * The selector for a true/false condition.
@@ -119,9 +118,9 @@ export interface SerializableStyleRule {
      */
     styles?: string[],
     /**
-     * The value of each property: a name of a token, a value of CSS, or a value on a fill.
+     * The value of each property: a name of a token, or a value of CSS.
      */
-    properties?: Record<string, string | SerializableOnFill>,
+    properties?: Record<string, string>,
 }
 
 /**

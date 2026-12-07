@@ -6,8 +6,8 @@ import { resolveTokenName, tokenNames } from "../core/token-names.js";
 import { createReferenceLibrary } from "./library.js";
 
 // The names of the tokens before 1.0: the name of 0.x of each token, and its name in 0.14, from the table of 0.14 (`TokenNameMapping`)
-// without the foregrounds on a fill and the recipes, which aren't tokens any more, and with its layer entries, which were shifted by one,
-// put right.
+// without the foregrounds on a fill, the outer and inner focus strokes, and the recipes, which aren't tokens any more, and with its layer
+// entries, which were shifted by one, put right.
 const formerNames: { old: string; name: string }[] = JSON.parse(
     fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../src/reference/token-names-before-1.0.json"), "utf8")
 );
@@ -23,7 +23,7 @@ describe("the names of the reference tokens", () => {
             return fromOld === undefined || fromName === undefined || fromOld.name !== fromName.name;
         });
 
-        expect(formerNames).to.have.length(685);
+        expect(formerNames).to.have.length(683);
         expect(missing).to.deep.equal([]);
     });
 

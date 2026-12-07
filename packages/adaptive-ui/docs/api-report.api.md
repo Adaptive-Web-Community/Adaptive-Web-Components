@@ -108,10 +108,10 @@ export const black: Color_2;
 // @public @deprecated (undocumented)
 export const _black: DesignToken;
 
-// @public
+// @public @deprecated
 export function blackOrWhiteByContrast(reference: Paint, minContrast: number, defaultBlack: boolean): Color_2;
 
-// @public
+// @public @deprecated
 export function blackOrWhiteByContrastSet(set: InteractivePaintSet, minContrast: number, defaultBlack: boolean): InteractiveColorSet;
 
 // @public
@@ -208,6 +208,15 @@ export interface CompileContext {
 }
 
 // @public
+export interface CompiledStyleSheet {
+    readonly css: string;
+    readonly onFills: TokenOnFill[];
+}
+
+// @public
+export function compileStyleRules(sheet: CompileStyleSheet, context: CompileContext): CompiledStyleSheet;
+
+// @public
 export function compileStyleRulesToCss(sheet: CompileStyleSheet, context: CompileContext): string;
 
 // @public
@@ -294,6 +303,19 @@ export const ConicGradient: new (stops: GradientStop[], angle?: number) => Conic
 
 // @public
 export function conicGradient(stops: ReadonlyArray<GradientStop>, angle?: number): ConicGradient_2;
+
+// @public
+export const contentStyleProperties: ReadonlySet<string>;
+
+// Warning: (ae-internal-missing-underscore) The name "contextFillOf" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function contextFillOf(properties: ReadonlyMap<string, StyleValues>, tokens: TokenPropertiesResolver): Library.Ref<unknown, never> | undefined;
+
+// Warning: (ae-internal-missing-underscore) The name "contextualTokensOf" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function contextualTokensOf(library: Library.Library<any>, context: OnFillContext): ReadonlySet<string>;
 
 // @public
 export interface Contract {
@@ -536,13 +558,8 @@ export interface DensityUnits {
     verticalPadding: number;
 }
 
-// @beta @deprecated
-export function deserializeOnFill(value: SerializableOnFill & {
-    readonly fill: string;
-}): OnFillWithFill;
-
-// @beta (undocumented)
-export function deserializeOnFill(value: SerializableOnFill): OnFill;
+// @public
+export function deserializeTokenOnFill(value: SerializableTokenOnFill): TokenOnFill;
 
 // @public
 export function directionByIsDark(color: Paint): PaletteDirection;
@@ -605,6 +622,16 @@ export type DocumentationForBinding = CssSelectorsDocumentation;
 // @public
 export type DtcgGradient = DesignToken.Values.Readonly.Gradient;
 
+// Warning: (ae-internal-missing-underscore) The name "ElementFills" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export interface ElementFills {
+    // (undocumented)
+    readonly box?: Library.Ref<unknown, never>;
+    // (undocumented)
+    readonly content?: Library.Ref<unknown, never>;
+}
+
 // @public
 export interface ElementPartDefinition {
     readonly component?: never;
@@ -616,6 +643,9 @@ export interface ElementPartDefinition {
     readonly slot?: never;
     readonly when?: PartWhen | readonly PartWhen[];
 }
+
+// @public
+export function endDeltaColorSet(palette: Palette, references: InteractivePaintSet, minContrast: number, deltas: InteractiveSet<number>, options?: Omit<ColorSetOptions, "zeroAsTransparent">): InteractiveColorSet;
 
 // @public
 export function evaluate(value: ConfiguredOperand, library: Library.Library<any>): Evaluated;
@@ -872,16 +902,10 @@ export function isGradient(paint: Paint): paint is Gradient | DtcgGradient;
 export function isInteractiveSet<T>(value: unknown): value is InteractiveSet<T>;
 
 // @public
-export function isOnFill(value: unknown): value is OnFill;
-
-// @public
 export function isPaint(value: unknown): value is Paint;
 
 // @public
 export function isPlainEqual(previous: unknown, next: unknown): boolean;
-
-// @beta
-export function isSerializableOnFill(value: unknown): value is SerializableOnFill;
 
 // @public
 export function isShadow(value: unknown): value is DesignToken.Values.Readonly.Shadow;
@@ -993,27 +1017,13 @@ export const min: (...args: ConfiguredOperand[]) => ConfiguredExpression;
 export const multiply: (...args: ConfiguredOperand[]) => ConfiguredExpression;
 
 // @public
-export interface OnFill {
-    readonly activeFollowsRest?: boolean;
-    readonly fill?: Library.Ref<unknown, never>;
-    readonly token: Library.Ref<unknown, never>;
+export interface OnFillContext {
+    readonly context: Library.Ref<unknown, never>;
+    readonly contextStates: Library.Ref<unknown, never>;
 }
 
 // @public
-export function onFill(token: Library.Ref<unknown, never>, options?: Omit<OnFill, "token">): OnFill;
-
-// @public
-export function onFillCSS(library: Library.Library<any>, values: Iterable<OnFillWithFill>, options: TokenPropertiesOptions & {
-    readonly context: Library.Ref<unknown, never>;
-}): string;
-
-// @public
-export function onFillsOf(properties: Iterable<readonly [string, StyleValues]>): OnFillWithFill[];
-
-// @public
-export type OnFillWithFill = OnFill & {
-    readonly fill: Library.Ref<unknown, never>;
-};
+export function onFillCSS(library: Library.Library<any>, values: Iterable<TokenOnFill>, options: TokenPropertiesOptions & OnFillContext): string;
 
 // @public
 export type Operand = number | Dimension | Expression;
@@ -1116,14 +1126,30 @@ export function radialGradient(stops: ReadonlyArray<GradientStop>): RadialGradie
 // @public
 export function relativeLuminance(paint: Paint): number;
 
+// Warning: (ae-internal-missing-underscore) The name "renderAboveRules" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function renderAboveRules(properties: ReadonlyMap<string, StyleValues>, params: SelectorParameters, tokens: TokenPropertiesResolver, above: Omit<SelectorAbove, "state">, fill: Library.Ref<unknown, never>): RenderedRules;
+
+// @public
+export interface RenderedRules {
+    readonly onFills: TokenOnFill[];
+    readonly rules: CssRule[];
+}
+
+// Warning: (ae-internal-missing-underscore) The name "renderElementRules" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function renderElementRules(properties: Iterable<readonly [string, StyleValues]>, params: SelectorParameters, tokens: TokenPropertiesResolver, fills: ElementFills): RenderedRules;
+
 // @public
 export function renderMarkdown(documentation: Documentation): string;
 
 // @public
-export function renderRules(properties: Iterable<readonly [string, StyleValues]>, params: SelectorParameters, tokens: TokenPropertiesResolver): CssRule[];
+export function renderRules(properties: Iterable<readonly [string, StyleValues]>, params: SelectorParameters, tokens: TokenPropertiesResolver): RenderedRules;
 
 // @public
-export function renderStyleRules(styleRules: StyleRules, options: StyleRulesOptions): CssRule[];
+export function renderStyleRules(styleRules: StyleRules, options: StyleRulesOptions): RenderedRules;
 
 // @public
 export function resolveContract(contract: Contract): ResolvedContract;
@@ -1139,9 +1165,6 @@ export interface ResolvedTokenName {
     readonly renamed: boolean;
     readonly state?: InteractiveState;
 }
-
-// @public
-export function resolveOnFills(properties: Iterable<readonly [string, StyleValues]>): Map<string, StyleValues>;
 
 // @public @deprecated
 export function resolvePaletteDirection(direction: Direction): PaletteDirection;
@@ -1179,7 +1202,15 @@ export const RuleStance: {
 export type RuleStance = (typeof RuleStance)[keyof typeof RuleStance];
 
 // @public
+export interface SelectorAbove {
+    readonly part?: string;
+    readonly state: InteractiveState;
+    readonly stateOnContext?: boolean;
+}
+
+// @public
 export interface SelectorParameters extends InteractivityDefinition {
+    readonly above?: SelectorAbove;
     readonly context?: string;
     readonly contextCondition?: string;
     readonly ignoreInteractivity?: boolean;
@@ -1220,13 +1251,6 @@ export type SerializableBooleanCondition = string;
 // @beta @deprecated (undocumented)
 export type SerializableCondition = SerializableBooleanCondition | SerializableStringCondition;
 
-// @beta @deprecated
-export interface SerializableOnFill {
-    readonly activeFollowsRest?: boolean;
-    readonly fill?: string;
-    readonly token: string;
-}
-
 // @beta @deprecated (undocumented)
 export type SerializableStringCondition = Record<string, string>;
 
@@ -1236,7 +1260,7 @@ export interface SerializableStyleRule {
     contextCondition?: Record<string, string | boolean>;
     // (undocumented)
     part?: string;
-    properties?: Record<string, string | SerializableOnFill>;
+    properties?: Record<string, string>;
     // (undocumented)
     stateOnContext?: boolean;
     // @deprecated (undocumented)
@@ -1245,13 +1269,14 @@ export interface SerializableStyleRule {
     treatments?: string[];
 }
 
-// @beta @deprecated
-export function serializeOnFill(value: OnFillWithFill): SerializableOnFill & {
+// @public
+export interface SerializableTokenOnFill {
     readonly fill: string;
-};
+    readonly token: string;
+}
 
-// @beta (undocumented)
-export function serializeOnFill(value: OnFill): SerializableOnFill;
+// @public
+export function serializeTokenOnFill(value: TokenOnFill): SerializableTokenOnFill;
 
 // @public @deprecated (undocumented)
 export type Shadow = DesignToken.DeepReadonly<DesignToken.Values.ShadowLayer>;
@@ -1464,9 +1489,6 @@ export type StyleRulesFor<TDoc extends {
 }> = StyleRules<StructurePartId<TDoc["structure"]>, TDoc["contract"]>;
 
 // @public
-export function styleRulesOnFills(styleRules: StyleRules, options: Pick<StyleRulesOptions, "treatments" | "structure" | "selectors" | "anatomyTreatments">): OnFillWithFill[];
-
-// @public
 export interface StyleRulesOptions {
     // @beta
     readonly anatomyTreatments?: AnatomyTreatments;
@@ -1501,7 +1523,7 @@ export const Styles: {
 export type StyleValue = string | number | Paint | DesignToken.Values.Readonly.Shadow | DesignToken.Values.Readonly.Dimension | Library.Ref<unknown, never>;
 
 // @public
-export type StyleValues = StyleValue | InteractiveSet<StyleValue> | OnFill;
+export type StyleValues = StyleValue | InteractiveSet<StyleValue>;
 
 // @public
 export const subtract: (...args: ConfiguredOperand[]) => ConfiguredExpression;
@@ -1542,6 +1564,12 @@ export interface TokenNameIndex {
 // @public
 export function tokenNames(library: Library.Library<any>): TokenNameIndex;
 
+// @public
+export interface TokenOnFill {
+    readonly fill: Library.Ref<unknown, never>;
+    readonly token: Library.Ref<unknown, never>;
+}
+
 // Warning: (ae-internal-missing-underscore) The name "tokenPathAt" should be prefixed with an underscore because the declaration is marked as @internal
 //
 // @internal
@@ -1549,6 +1577,8 @@ export function tokenPathAt(library: Library.Library<any>, path: string): string
 
 // @public
 export interface TokenProperties {
+    readonly contextual?: boolean;
+    readonly isContext?: boolean;
     // (undocumented)
     readonly property: string;
     // (undocumented)
@@ -1558,6 +1588,7 @@ export interface TokenProperties {
 // @public
 export interface TokenPropertiesOptions extends CSSNameOptions {
     readonly context?: Library.Ref<unknown, never>;
+    readonly contextStates?: Library.Ref<unknown, never>;
 }
 
 // @public
@@ -1694,6 +1725,11 @@ export const typeScriptContractConvention: {
     readonly moduleBasename: (documentationFileName: string) => string;
 };
 
+// Warning: (ae-internal-missing-underscore) The name "uniqueOnFills" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function uniqueOnFills(onFills: Iterable<TokenOnFill>): TokenOnFill[];
+
 // @public
 export function unplacedSlots(structure: Structure, contract?: Contract): string[];
 
@@ -1742,7 +1778,7 @@ export function validatePartWhens(structure: Structure, contract?: Contract): vo
 export function validateStructureSlots(structure: Structure, contract?: Contract): void;
 
 // @public
-export function valueOnFill(library: Library.Library<any>, value: OnFillWithFill, context: Library.Ref<unknown, never>): InteractiveSet<unknown>;
+export function valueOnFill(library: Library.Library<any>, value: TokenOnFill, context: OnFillContext): InteractiveSet<unknown>;
 
 // @public
 export const WcagContrastLevel: {

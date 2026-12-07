@@ -7,7 +7,6 @@ import { shadow } from "../../shadow/shadow.js";
 import { adaptiveConverters } from "../../token-css.js";
 import { AdaptiveDesignToken, InteractiveToken } from "../../token-types.js";
 import { StyleValues } from "../properties.js";
-import { onFill } from "../on-fill.js";
 import { CssRule, formatRules, libraryTokenProperties, onFillCSS, renderRules } from "./rules.js";
 import { Interactivity } from "./selectors.js";
 import { SelectorParameters } from "./selector.js";
@@ -36,7 +35,7 @@ const library = Library.create<Tokens>({
 const resolve = libraryTokenProperties(library);
 
 const render = (properties: Record<string, StyleValues>, params: SelectorParameters = {}): CssRule[] =>
-    renderRules(Object.entries(properties), params, resolve);
+    renderRules(Object.entries(properties), params, resolve).rules;
 
 describe("renderRules", () => {
     it("should write a value of CSS at rest, on the host by default", () => {
@@ -176,7 +175,7 @@ describe("renderRules", () => {
 
     it("should name the custom properties as the library is asked to", () => {
         const prefixed = libraryTokenProperties(library, { name: token => `ds-${token.name.split(".").join("-")}` });
-        const [rule] = renderRules([["cornerRadiusTopLeft", tokens.radius]], {}, prefixed);
+        const [rule] = renderRules([["cornerRadiusTopLeft", tokens.radius]], {}, prefixed).rules;
 
         expect(rule.declarations["border-top-left-radius"]).to.equal("var(--ds-radius)");
     });
@@ -201,8 +200,9 @@ describe("libraryTokenProperties", () => {
         expect(resolve(["fill", "interactive"])).to.deep.equal({
             property: "--fill-interactive",
             states: [InteractiveState.rest, InteractiveState.hover, InteractiveState.active, InteractiveState.disabled],
+            isContext: true,
         });
-        expect(resolve(["fill", "$root"])).to.deep.equal({ property: "--fill" });
+        expect(resolve(["fill", "$root"])).to.deep.equal({ property: "--fill", isContext: true });
     });
 
     it("should throw for a path that isn't a token", () => {
@@ -213,64 +213,82 @@ describe("libraryTokenProperties", () => {
 describe("values on a fill", () => {
     interface PairTokens {
         context: DesignToken.Color;
+        contextStates: InteractiveToken<DesignToken.Values.Color>;
         contrast: DesignToken.Color;
         fill: InteractiveToken<DesignToken.Values.Color>;
         other: InteractiveToken<DesignToken.Values.Color>;
+        // Half of black or white for the context, as a color and as a set.
+        veil: DesignToken.Color;
+        veils: InteractiveToken<DesignToken.Values.Color>;
     }
 
     const isDark = (color: DesignToken.Values.Readonly.Color) => Number(color.components[0]) < 0.5;
+    const veil = (context: DesignToken.Values.Readonly.Color) => ({ ...hex(isDark(context) ? "#ffffff" : "#000000"), alpha: 0.5 });
     const onFillRecipes = recipes({
         contrast: (context: DesignToken.Values.Readonly.Color) => (isDark(context) ? hex("#ffffff") : hex("#000000")),
+        veil,
+        veils: (context: DesignToken.Values.Readonly.Color) => ({ rest: veil(context) }),
     });
     const t = refs<PairTokens>();
     const fills = Library.create<PairTokens>({
         context: { $type: DesignToken.Type.Color, $value: hex("#ffffff") },
+        contextStates: { $type: AdaptiveDesignToken.interactive, $value: { rest: t.context, disabled: t.context } },
         contrast: { $type: DesignToken.Type.Color, $value: onFillRecipes.contrast(t.context) },
         fill: { $type: AdaptiveDesignToken.interactive, $value: { rest: hex("#202020"), hover: hex("#e0e0e0"), disabled: hex("#808080") } },
         other: { $type: AdaptiveDesignToken.interactive, $value: { rest: hex("#e0e0e0") } },
+        veil: { $type: DesignToken.Type.Color, $value: onFillRecipes.veil(t.context) },
+        veils: { $type: AdaptiveDesignToken.interactive, $value: onFillRecipes.veils(t.context) },
     }, { types: adaptiveTokenTypes });
-    const onFills = libraryTokenProperties(fills, { context: t.context });
+    const context = { context: t.context, contextStates: t.contextStates };
+    const onFills = libraryTokenProperties(fills, context);
     const renderOnFill = (properties: Record<string, StyleValues>): string[] =>
-        formatRules(renderRules(Object.entries(properties), Interactivity.disabledAttribute, onFills)).split("\n");
+        formatRules(renderRules(Object.entries(properties), Interactivity.disabledAttribute, onFills).rules).split("\n");
 
-    it("should write a value on a fill as the var() of its custom property in each state that it has", () => {
-        expect(renderOnFill({ foregroundFill: onFill(t.contrast, { fill: t.fill }) })).to.deep.equal([
-            ":host { color: var(--contrast-on-fill); fill: currentcolor; }",
-            ":host(:not([disabled]):hover) { color: var(--contrast-on-fill-hover); }",
-            ":host([disabled]) { color: var(--contrast-on-fill-disabled); }",
+    it("should write the foreground on the background fill as the var() of its custom property, in each state of the fill", () => {
+        expect(renderOnFill({ backgroundFill: t.fill, foregroundFill: t.contrast })).to.deep.equal([
+            ":host { background: var(--fill); color: var(--contrast-on-fill); fill: currentcolor; }",
+            ":host(:not([disabled]):hover) { background: var(--fill-hover); color: var(--contrast-on-fill-hover); }",
+            ":host([disabled]) { background: var(--fill-disabled); color: var(--contrast-on-fill-disabled); }",
+        ]);
+        expect(renderRules([["backgroundFill", t.other], ["foregroundFill", t.contrast]], {}, onFills).onFills).to.deep.equal([
+            { token: t.contrast, fill: t.other },
         ]);
     });
 
-    it("should put a value on a fill on the background fill when it doesn't say its fill", () => {
-        expect(renderOnFill({ backgroundFill: t.other, foregroundFill: onFill(t.contrast) })).to.deep.equal([
-            ":host { background: var(--other); color: var(--contrast-on-other); fill: currentcolor; }",
+    it("should be the token itself without a background fill, and for the box, which is on the context of the parent", () => {
+        expect(renderOnFill({ foregroundFill: t.contrast })).to.deep.equal([":host { color: var(--contrast); fill: currentcolor; }"]);
+        expect(renderOnFill({ backgroundFill: t.other, borderFillTop: t.contrast })).to.deep.equal([
+            ":host { background: var(--other); border-top-color: var(--contrast); }",
         ]);
     });
 
-    it("should be the token itself without a background fill", () => {
-        expect(renderOnFill({ foregroundFill: onFill(t.contrast) })).to.deep.equal([":host { color: var(--contrast); fill: currentcolor; }"]);
-    });
-
-    it("should need the token of the color context", () => {
+    it("should be the token itself without the tokens of the color context, which a value on a fill needs", () => {
         const withoutContext = libraryTokenProperties(fills);
+        const withoutStates = libraryTokenProperties(fills, { context: t.context });
 
-        expect(() => renderRules([["foregroundFill", onFill(t.contrast, { fill: t.fill })]], {}, withoutContext)).to.throw(
-            "needs the token of the color context"
+        expect(formatRules(renderRules([["backgroundFill", t.other], ["foregroundFill", t.contrast]], {}, withoutContext).rules)).to.equal(
+            ":host { background: var(--other); color: var(--contrast); fill: currentcolor; }"
         );
-        expect(() => renderRules([["foregroundFill", t.contrast]], {}, withoutContext)).not.to.throw();
+        expect(() => withoutStates(["contrast"], ["fill"])).to.throw("needs the tokens of the color context and of its states");
     });
 
     describe("onFillCSS", () => {
         it("should write the custom properties of each value on a fill in each state that it has, as the library writes its tokens", () => {
-            expect(onFillCSS(fills, [{ token: t.contrast, fill: t.fill }], { context: t.context })).to.equal(
+            expect(onFillCSS(fills, [{ token: t.contrast, fill: t.fill }], context)).to.equal(
                 "--contrast-on-fill:#ffffff;--contrast-on-fill-hover:#000000;--contrast-on-fill-disabled:#000000;"
+            );
+        });
+
+        it("should write a value as the library writes a value of the type of its token, and a member of a set as it writes a set", () => {
+            expect(onFillCSS(fills, [{ token: t.veil, fill: t.other }, { token: t.veils, fill: t.other }], context)).to.equal(
+                "--veil-on-other:#00000080;--veils-on-other:rgba(0, 0, 0, 0.5);"
             );
         });
 
         it("should be the values in the scope of the library it is given", () => {
             const layer = fills.extend({ fill: { $value: { rest: hex("#f0f0f0") } } });
 
-            expect(onFillCSS(layer, [{ token: t.contrast, fill: t.fill }], { context: t.context })).to.equal("--contrast-on-fill:#000000;");
+            expect(onFillCSS(layer, [{ token: t.contrast, fill: t.fill }], context)).to.equal("--contrast-on-fill:#000000;");
         });
 
         it("should write a value once, and name it as the library is asked to", () => {
@@ -280,20 +298,11 @@ describe("values on a fill", () => {
                 { token: t.contrast, fill: t.other },
             ];
 
-            expect(onFillCSS(fills, values, { context: t.context, name })).to.equal("--ds-contrast-on-ds-other:#000000;");
-            expect(libraryTokenProperties(fills, { context: t.context, name })(["contrast"], ["other"])).to.deep.equal({
+            expect(onFillCSS(fills, values, { ...context, name })).to.equal("--ds-contrast-on-ds-other:#000000;");
+            expect(libraryTokenProperties(fills, { ...context, name })(["contrast"], ["other"])).to.deep.equal({
                 property: "--ds-contrast-on-ds-other",
                 states: ["rest"],
             });
-        });
-
-        it("should not write the same value with and without activeFollowsRest", () => {
-            const values = [
-                { token: t.contrast, fill: t.fill },
-                { token: t.contrast, fill: t.fill, activeFollowsRest: true },
-            ];
-
-            expect(() => onFillCSS(fills, values, { context: t.context })).to.throw("--contrast-on-fill is given both with and without activeFollowsRest");
         });
     });
 });

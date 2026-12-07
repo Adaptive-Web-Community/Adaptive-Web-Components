@@ -20,26 +20,26 @@
       "part": "Label",
       "properties": {
         "backgroundFill": "color.accent.fill.subtle",
-        "foregroundFill": { "token": "color.critical.stroke.readable" }
+        "foregroundFill": "color.critical.stroke.readable"
       }
     },
     {
       "part": "Badge",
       "properties": {
-        "foregroundFill": { "token": "color.blackOrWhite.readable", "fill": "color.accent.fill.readable", "activeFollowsRest": true }
+        "backgroundFill": "color.accent.fill.readable",
+        "foregroundFill": "color.accent.foreground.end.readable"
       }
     },
     {
       "part": "Icon",
       "properties": {
-        "foregroundFill": { "token": "color.neutral.stroke.readable" }
+        "foregroundFill": "color.neutral.stroke.readable"
       }
     },
     {
       "part": "Missing",
       "properties": {
-        "foregroundFill": { "token": "color.missing.stroke" },
-        "borderFill": { "token": "color.neutral.stroke.readable", "fill": "color.missing.fill" }
+        "foregroundFill": { "token": "color.neutral.stroke.readable", "fill": "color.accent.fill.readable" }
       }
     }
   ]

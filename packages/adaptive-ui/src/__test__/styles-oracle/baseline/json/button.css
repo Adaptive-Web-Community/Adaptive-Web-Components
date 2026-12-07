@@ -65,26 +65,26 @@
   font-weight: var(--typography-fontWeight-label);
   font-variation-settings: var(--typography-ramp-default-fontVariations-base);
   background: var(--color-accent-fill-ideal);
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-ideal);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-ideal);
   fill: currentcolor;
   border: var(--shape-strokeThickness-default) solid transparent;
   font-style: var(--typography-fontStyle-label);
 }
 .button.purpose-primary:not(:disabled):focus-visible {
   background: var(--color-accent-fill-ideal-focus);
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-ideal-focus);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-ideal-focus);
 }
 .button.purpose-primary:not(:disabled):hover {
   background: var(--color-accent-fill-ideal-hover);
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-ideal-hover);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-ideal-hover);
 }
 .button.purpose-primary:not(:disabled):active {
   background: var(--color-accent-fill-ideal-active);
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-ideal-active);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-ideal-active);
 }
 .button.purpose-primary:disabled {
   background: var(--color-accent-fill-ideal-disabled);
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-ideal-disabled);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-ideal-disabled);
 }
 .button.purpose-primary.icon-only {
   padding-right: var(--density-control-vertical-padding);
@@ -105,26 +105,26 @@
   font-weight: var(--typography-fontWeight-label);
   font-variation-settings: var(--typography-ramp-default-fontVariations-base);
   background: var(--color-critical-fill-readable);
-  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable);
+  color: var(--color-critical-foreground-end-readable-on-color-critical-fill-readable);
   fill: currentcolor;
   border: var(--shape-strokeThickness-default) solid transparent;
   font-style: var(--typography-fontStyle-label);
 }
 .button.purpose-critical:not(:disabled):focus-visible {
   background: var(--color-critical-fill-readable-focus);
-  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable-focus);
+  color: var(--color-critical-foreground-end-readable-on-color-critical-fill-readable-focus);
 }
 .button.purpose-critical:not(:disabled):hover {
   background: var(--color-critical-fill-readable-hover);
-  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable-hover);
+  color: var(--color-critical-foreground-end-readable-on-color-critical-fill-readable-hover);
 }
 .button.purpose-critical:not(:disabled):active {
   background: var(--color-critical-fill-readable-active);
-  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable-active);
+  color: var(--color-critical-foreground-end-readable-on-color-critical-fill-readable-active);
 }
 .button.purpose-critical:disabled {
   background: var(--color-critical-fill-readable-disabled);
-  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable-disabled);
+  color: var(--color-critical-foreground-end-readable-on-color-critical-fill-readable-disabled);
 }
 .button.purpose-critical.icon-only {
   padding-right: var(--density-control-vertical-padding);
@@ -145,7 +145,7 @@
   font-weight: var(--typography-fontWeight-label);
   font-variation-settings: var(--typography-ramp-default-fontVariations-base);
   background: var(--color-accent-fill-stealth);
-  color: var(--color-neutral-stroke-strong);
+  color: var(--color-neutral-stroke-strong-on-color-accent-fill-stealth);
   fill: currentcolor;
   border: var(--shape-strokeThickness-default) solid var(--color-accent-stroke-safety);
   font-style: var(--typography-fontStyle-label);
@@ -164,7 +164,7 @@
 }
 .button.purpose-generative-ai:disabled {
   background: var(--color-accent-fill-stealth-disabled);
-  color: var(--color-neutral-stroke-strong-disabled);
+  color: var(--color-neutral-stroke-strong-on-color-accent-fill-stealth-disabled);
   border-color: var(--color-accent-stroke-safety-disabled);
 }
 .button.purpose-generative-ai.icon-only {

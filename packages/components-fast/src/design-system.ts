@@ -15,11 +15,10 @@ import {
     libraryTokenProperties,
     libraryTreatments,
     onFillCSS,
-    type OnFillWithFill,
     renderStyleRules,
     type Structure,
     type StyleRules,
-    styleRulesOnFills,
+    type TokenOnFill,
 } from "@adaptive-web/adaptive-ui";
 import { createReferenceLibrary, referenceAnatomyTreatments, type ReferenceLibraryTokens } from "@adaptive-web/adaptive-ui/reference";
 import { type Library, ownTokensOf, pathOf, refs, toCSS } from "design-token-library";
@@ -76,6 +75,7 @@ export type ComponentDefinition = Promise<FASTElementDefinition> | ((ds: DesignS
 // The token of the color context, which a value on a fill is made in the context of. A library of a design system has the shape of the
 // reference library.
 const colorContext = refs<ReferenceLibraryTokens>().color.context;
+const colorContextStates = refs<ReferenceLibraryTokens>().color.contextStates;
 
 // The sheet of the token styles of a target, the selector of its rule, the scope it has, or none for the library of the design system, and
 // the CSS it has.
@@ -99,7 +99,7 @@ interface TokenSheet {
  */
 export class DesignSystem {
     // The values on a fill of the components composed with this design system, for the token styles.
-    private readonly _onFills = new Map<string, OnFillWithFill>();
+    private readonly _onFills = new Map<string, TokenOnFill>();
     // The converters of the token styles, made once from the library of the design system: the custom property of a token, which an
     // expression refers to, has the same name in every scope.
     private _converters?: ReturnType<typeof adaptiveConverters>;
@@ -109,7 +109,7 @@ export class DesignSystem {
     // The custom properties of the tokens, for the style rules, made once from the library of the design system as the converters are.
     private _tokenProperties?: ReturnType<typeof libraryTokenProperties>;
     private get tokenProperties(): ReturnType<typeof libraryTokenProperties> {
-        return (this._tokenProperties ??= libraryTokenProperties(this._library, { context: colorContext }));
+        return (this._tokenProperties ??= libraryTokenProperties(this._library, { context: colorContext, contextStates: colorContextStates }));
     }
     // The sheets of the token styles, by their target.
     private readonly _tokenSheets = new Map<Document | ShadowRoot, TokenSheet>();
@@ -246,17 +246,16 @@ export class DesignSystem {
 
         const rules = options?.styleRules ?? [];
 
-        const treatments = libraryTreatments(this._library);
-        const css = formatRules(renderStyleRules(rules, {
+        const rendered = renderStyleRules(rules, {
             tokens: this.tokenProperties,
-            treatments,
+            treatments: libraryTreatments(this._library),
             structure,
             selectors,
             anatomyTreatments: this._anatomyTreatments,
-        }));
+        });
+        const css = formatRules(rendered.rules);
 
-        const onFills = styleRulesOnFills(rules, { treatments, structure, selectors, anatomyTreatments: this._anatomyTreatments });
-        if (this.addOnFills(onFills)) {
+        if (this.addOnFills(rendered.onFills)) {
             this.updateTokenStyles();
         }
 
@@ -343,13 +342,13 @@ export class DesignSystem {
         const onFills = Array.from(this._onFills.values()).filter(
             ({ token, fill }) => changed.has(pathOf(token).join(".")) || changed.has(pathOf(fill).join("."))
         );
-        return `${selector}{${tokens}${onFillCSS(scope, onFills, { context: colorContext })}}`;
+        return `${selector}{${tokens}${onFillCSS(scope, onFills, { context: colorContext, contextStates: colorContextStates })}}`;
     }
 
     // The declarations of the custom properties of a library, its tokens and the values on a fill.
     private declarations(library: Library.Library<any>): string {
         const tokens = toCSS(library, { converters: this.converters });
-        const onFills = onFillCSS(library, this._onFills.values(), { context: colorContext });
+        const onFills = onFillCSS(library, this._onFills.values(), { context: colorContext, contextStates: colorContextStates });
         return `${tokens}${onFills}`;
     }
 
@@ -380,10 +379,10 @@ export class DesignSystem {
         }
     }
 
-    private addOnFills(onFills: readonly OnFillWithFill[]): boolean {
+    private addOnFills(onFills: readonly TokenOnFill[]): boolean {
         let added = false;
         for (const onFill of onFills) {
-            const key = `${pathOf(onFill.token).join(".")} on ${pathOf(onFill.fill).join(".")} ${onFill.activeFollowsRest === true}`;
+            const key = `${pathOf(onFill.token).join(".")} on ${pathOf(onFill.fill).join(".")}`;
             if (!this._onFills.has(key)) {
                 this._onFills.set(key, onFill);
                 added = true;

@@ -2,15 +2,14 @@ import {
     AdaptiveDesignToken,
     atName,
     type Color,
+    contentStyleProperties,
     evaluate,
     InteractiveState,
     isGradient,
     isInteractiveSet,
-    isOnFill,
     isPaint,
-    type OnFillWithFill,
+    libraryTokenProperties,
     parseColor,
-    resolveOnFills,
     resolveTokenName,
     StyleProperty,
     type StyleValues,
@@ -198,10 +197,20 @@ function collectEffectiveAppliedStyles(node: PluginUINodeData): Map<StylePropert
     return applied;
 }
 
-// The value of a style for a state, which is the value that a node is painted with.
-function valueOf(extension: PluginLibrary, style: StyleValues, state: InteractiveState): unknown {
-    if (isOnFill(style)) {
-        return style.fill === undefined ? valueOf(extension, style.token, state) : inState(valueOnFill(extension, style as OnFillWithFill, tokens.color.context), state);
+const colorContext = { context: tokens.color.context, contextStates: tokens.color.contextStates };
+let tokenProperties: ReturnType<typeof libraryTokenProperties> | undefined;
+
+// Whether a token depends on the color context, and whether it can be the context, which are the same in every extension of the library.
+function aboutToken(token: Library.Ref<unknown, never>) {
+    tokenProperties ??= libraryTokenProperties(library, colorContext);
+    return tokenProperties(pathOf(token));
+}
+
+// The value of a style for a state, which is the value that a node is painted with. A token that depends on the color context is made on
+// the fill, if there is one.
+function valueOf(extension: PluginLibrary, style: StyleValues, state: InteractiveState, fill?: Library.Ref<unknown, never>): unknown {
+    if (isRef(style) && fill !== undefined && aboutToken(style).contextual === true) {
+        return inState(valueOnFill(extension, { token: style, fill }, colorContext), state);
     }
     if (isRef(style)) {
         const token = atName<{ readonly $type: string; readonly $value: unknown }>(extension.tokens, pathOf(style).join("."));
@@ -210,19 +219,15 @@ function valueOf(extension: PluginLibrary, style: StyleValues, state: Interactiv
     }
     if (isInteractiveSet<StyleValues>(style)) {
         const value = inState(style, state);
-        return value === undefined || value === null ? value : valueOf(extension, value, state);
+        return value === undefined || value === null ? value : valueOf(extension, value, state, fill);
     }
     return style;
 }
 
-// The styles of the properties, where a value on a fill is on the background fill that is applied, which may come from another treatment.
-function withFills(styles: Map<StyleProperty, StyleValues>): Map<StyleProperty, StyleValues> {
-    try {
-        return resolveOnFills(styles) as Map<StyleProperty, StyleValues>;
-    } catch (e) {
-        logger.warn("    a value on a fill has no fill that is a token, it is the value of the token alone", e);
-        return new Map(Array.from(styles, ([key, style]) => [key, isOnFill(style) ? style.token : style]));
-    }
+// The background fill that is applied, which may come from another treatment, if it is a token that can be the context of the content.
+function contentFillOf(applied: Map<StyleProperty, Applied>): Library.Ref<unknown, never> | undefined {
+    const style = applied.get(StyleProperty.backgroundFill)?.style;
+    return isRef(style) && aboutToken(style).isContext === true ? style : undefined;
 }
 
 function evaluateNode(node: PluginUINodeData, extension: PluginLibrary): void {
@@ -230,13 +235,15 @@ function evaluateNode(node: PluginUINodeData, extension: PluginLibrary): void {
     const state = states.has(stateName) ? (stateName as InteractiveState) : InteractiveState.rest;
 
     const applied = collectEffectiveAppliedStyles(node);
-    const fills = withFills(new Map(Array.from(applied).flatMap(([target, { style }]) => (style === STYLE_REMOVE ? [] : [[target, style] as const]))));
+    const contentFill = contentFillOf(applied);
     node.effectiveAppliedStyleValues = {};
 
     for (const [target, info] of applied) {
         let value: unknown;
         try {
-            value = info.style === STYLE_REMOVE ? STYLE_REMOVE : valueOf(extension, fills.get(target) as StyleValues, info.state ?? state);
+            value = info.style === STYLE_REMOVE
+                ? STYLE_REMOVE
+                : valueOf(extension, info.style, info.state ?? state, contentStyleProperties.has(target) ? contentFill : undefined);
         } catch (e) {
             logger.error("Value not evaluated:", target, e);
             continue;

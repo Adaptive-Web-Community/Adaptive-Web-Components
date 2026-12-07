@@ -5,11 +5,10 @@ import {
     InteractiveState,
     isGradient,
     isInteractiveSet,
-    isOnFill,
     isPaint,
+    libraryTokenProperties,
     libraryTreatments,
     type Paint,
-    resolveOnFills,
     StyleProperty,
     type StyleValues,
     treatmentProperties,
@@ -78,8 +77,10 @@ interface StatePaint {
     paint: Paint;
 }
 
-// The paints of a value of a property in each state that it has a paint for. A value of CSS is left out.
-function paintsOf(library: ExplorerLibrary, value: StyleValues | undefined): Map<InteractiveState, StatePaint> {
+const colorContext = { context: tokens.color.context, contextStates: tokens.color.contextStates };
+
+// The paints of a value of a property in each state that it has a paint for, a token on the fill if it is given. A value of CSS is left out.
+function paintsOf(library: ExplorerLibrary, value: StyleValues | undefined, fill?: Library.Ref<unknown, never>): Map<InteractiveState, StatePaint> {
     const paints = new Map<InteractiveState, StatePaint>();
     const add = (state: InteractiveState, name: string, paint: unknown) => {
         if (isPaint(paint)) {
@@ -97,12 +98,9 @@ function paintsOf(library: ExplorerLibrary, value: StyleValues | undefined): Map
         }
     };
 
-    if (isOnFill(value)) {
-        const { fill } = value;
-        if (fill) {
-            const name = `${pathOf(value.token).join(".")} on ${pathOf(fill).join(".")}`;
-            addStates(valueOnFill(library, { ...value, fill }, tokens.color.context), state => `${name} ${state}`);
-        }
+    if (isRef(value) && fill !== undefined) {
+        const name = `${pathOf(value).join(".")} on ${pathOf(fill).join(".")}`;
+        addStates(valueOnFill(library, { token: value, fill }, colorContext), state => `${name} ${state}`);
     } else if (isRef(value)) {
         const name = pathOf(value).join(".");
         const tokenValue = valueOf(library, value);
@@ -131,16 +129,23 @@ function swatchValue(paint: Paint): string {
 
 // The swatches of the background, the foreground, and the border of a treatment, in each state, in a library.
 function swatchesOf(library: ExplorerLibrary, treatment: TreatmentRef): SwatchInfo[] {
-    const properties = resolveOnFills(treatmentProperties(libraryTreatments(library)(treatment)));
+    const properties = treatmentProperties(libraryTreatments(library)(treatment));
     const context = library.tokens.color.context.$value;
-    const backgrounds = paintsOf(library, properties.get(StyleProperty.backgroundFill));
+    const about = libraryTokenProperties(library, colorContext);
+    const background = properties.get(StyleProperty.backgroundFill);
+    const foreground = properties.get(StyleProperty.foregroundFill);
+    // The foreground is made on the background fill, where it depends on the color context and the fill can be the context.
+    const onFill = isRef(background) && isRef(foreground) && about(pathOf(background)).isContext && about(pathOf(foreground)).contextual
+        ? background
+        : undefined;
+    const backgrounds = paintsOf(library, background);
     const swatches: SwatchInfo[] = [];
 
     for (const { name, paint } of backgrounds.values()) {
         swatches.push({ type: SwatchType.fill, name, fill: formatPaint(paint), value: swatchValue(paint), contrast: formatContrast(paint, context) });
     }
 
-    const foregrounds = paintsOf(library, properties.get(StyleProperty.foregroundFill));
+    const foregrounds = paintsOf(library, foreground, onFill);
     for (const [state, { name, paint }] of foregrounds) {
         const fill = backgrounds.get(state)?.paint ?? context;
         swatches.push({

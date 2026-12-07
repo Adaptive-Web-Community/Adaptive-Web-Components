@@ -78,7 +78,7 @@ export const templateStyles: ElementStyles = css`
  */
 export const aestheticStyles: ElementStyles = css`
     ::slotted(:state(active)) {
-        outline: ${tokenVar(tokens.shape.strokeThickness.focus)} solid ${tokenVar(tokens.color.focusStroke.outer)};
+        outline: ${tokenVar(tokens.shape.strokeThickness.focus)} solid ${tokenVar(tokens.color.focusStroke.$root)};
         outline-offset: calc(${tokenVar(tokens.shape.strokeThickness.focus)} * -1);
     }
 `;

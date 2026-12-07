@@ -7,9 +7,9 @@ import { DesignToken, hex, Library, recipes, refs, toCSS } from "design-token-li
 import { Color, formatColor } from "../core/color/color.js";
 import { createPaletteOkhsl } from "../core/color/palette-okhsl.js";
 import { closestSwatchIndex, swatchAt } from "../core/color/palette.js";
-import { blackOrWhiteByContrast } from "../core/color/recipes/black-or-white-by-contrast.js";
-import { blackOrWhiteByContrastSet } from "../core/color/recipes/black-or-white-by-contrast-set.js";
+import { blackOrWhiteByContrast, blackOrWhiteByContrastSet } from "../core/color/deprecated.js";
 import { contrastAndDeltaColorSet } from "../core/color/recipes/contrast-and-delta-color-set.js";
+import { directionByIsDark } from "../core/color/utilities/direction-by-is-dark.js";
 import { asOverlay } from "../core/color/utilities/opacity.js";
 import { contrast } from "../core/color/utilities/relative-luminance.js";
 import { white } from "../core/color/utilities/color-constants.js";
@@ -70,8 +70,11 @@ describe("color sets", () => {
 
                 const { focusStroke } = library.tokens.color;
                 expect(formatColor(focusStroke.$root.$value), "focus stroke").to.equal(scenario.recipes["color.focusStroke.recipe"]);
-                expect(formatColor(focusStroke.outer.$value), "outer").to.equal(scenario.recipes["color.focusStroke.outer.recipe"]);
-                expect(formatColor(focusStroke.inner.$value), "inner").to.equal(scenario.recipes["color.focusStroke.inner.recipe"]);
+                // The outer and inner of 0.14 aren't tokens: the deprecated recipe that makes them still has its values.
+                const readable = library.tokens.color.wcagContrast.minContrast.readable.$value;
+                const outer = blackOrWhiteByContrast(library.tokens.color.context.$value, readable, true);
+                expect(formatColor(outer), "outer").to.equal(scenario.recipes["color.focusStroke.outer.recipe"]);
+                expect(formatColor(blackOrWhiteByContrast(outer, readable, false)), "inner").to.equal(scenario.recipes["color.focusStroke.inner.recipe"]);
 
                 const { color } = library.tokens;
                 families.forEach(family => {
@@ -267,34 +270,7 @@ describe("color sets", () => {
 
             expect(focusStroke.$root.name).to.equal("color.focusStroke.$root");
             expect(focusStroke.palette.name).to.equal("color.focusStroke.palette");
-            expect(focusStroke.outer.name).to.equal("color.focusStroke.outer");
             expect(getIntendedFor(focusStroke.$root)).to.deep.equal([...StylePropertyShorthand.borderFill, StyleProperty.outlineColor]);
-            expect(getIntendedFor(focusStroke.inner)).to.deep.equal([...StylePropertyShorthand.borderFill]);
-        });
-    });
-
-    describe("black or white for the context", () => {
-        it("should be the one that has the contrast with the context, and the same at 30% opacity disabled", () => {
-            const library = createColorLibrary();
-            const { blackOrWhite, wcagContrast } = library.tokens.color;
-
-            for (const context of [white, hex("#1a1a1a"), hex("#7a7a7a")]) {
-                library.tokens.color.context.set(context);
-                for (const level of ["discernible", "readable"] as const) {
-                    const color = blackOrWhiteByContrast(context, wcagContrast.minContrast[level].$value, false);
-                    expect(formatColor(blackOrWhite[level].$value.rest!)).to.equal(formatColor(color));
-                    expect(blackOrWhite[level].$value.disabled).to.deep.equal({ ...color, alpha: 0.3 });
-                    expect(Object.keys(blackOrWhite[level].$value)).to.deep.equal(["rest", "disabled"]);
-                }
-            }
-        });
-
-        it("should be intended for the foreground", () => {
-            const { blackOrWhite } = createColorLibrary().tokens.color;
-
-            expect(blackOrWhite.readable.name).to.equal("color.blackOrWhite.readable");
-            expect(getIntendedFor(blackOrWhite.readable)).to.deep.equal([StyleProperty.foregroundFill]);
-            expect(getIntendedFor(blackOrWhite.discernible)).to.deep.equal([StyleProperty.foregroundFill]);
         });
     });
 
@@ -349,8 +325,8 @@ describe("color sets", () => {
     });
 
     describe("the foregrounds on the fills", () => {
-        const context = refs<ColorLibraryTokens>().color.context;
         const t = refs<ColorLibraryTokens>().color;
+        const context = { context: t.context, contextStates: t.contextStates };
         const interactiveStates = ["rest", "hover", "active", "focus"] as const;
         // The contexts the fills are made in: the default, dark, and the middle, where black or white is close to the line.
         const contexts = [white, hex("#1a1a1a"), hex("#7a7a7a")];
@@ -402,22 +378,65 @@ describe("color sets", () => {
             }
         });
 
-        it("should be black or white on the ideal, discernible, and readable fills, as the set of 0.14 was", () => {
+        const fillLevels = [["ideal", "readable"], ["discernible", "discernible"], ["readable", "readable"]] as const;
+
+        it("should be the end of the palette on the ideal, discernible, and readable fills, as black or white was, but disabled", () => {
             for (const library of libraries()) {
                 const { color } = library.tokens;
                 const { minContrast } = color.wcagContrast;
                 for (const family of families) {
-                    for (const [fill, level] of [["ideal", "readable"], ["discernible", "discernible"], ["readable", "readable"]] as const) {
+                    for (const [fill, level] of fillLevels) {
                         if (family === "neutral" && fill === "readable") {
                             continue;
                         }
+                        const background = color[family].fill[fill].$value;
                         const foreground = valueOnFill(
                             library,
-                            { token: t.blackOrWhite[level], fill: t[family].fill[fill], activeFollowsRest: true },
+                            { token: t[family].foreground.end[level], fill: t[family].fill[fill] },
                             context
+                        ) as InteractiveColorSet;
+                        const expected = blackOrWhiteByContrastSet(background, minContrast[level].$value, false);
+                        for (const state of interactiveStates) {
+                            expect(formatColor(foreground[state]!)).to.equal(formatColor(expected[state]!), `${family} ${fill} ${state}`);
+                        }
+                        const palette = color[family].palette.$value;
+                        const disabled = swatchAt(
+                            color.disabled.palette.$value,
+                            closestSwatchIndex(palette, background.disabled!) + directionByIsDark(background.disabled!) * color.disabled.strokeDelta.$value
                         );
-                        const expected = blackOrWhiteByContrastSet(color[family].fill[fill].$value, minContrast[level].$value, false);
-                        expect(format(foreground as InteractiveColorSet)).to.deep.equal(format(expected), `${family} ${fill}`);
+                        expect(formatColor(foreground.disabled!)).to.equal(formatColor(disabled), `${family} ${fill} disabled`);
+                    }
+                }
+            }
+        });
+
+        it("should have the contrast of its level on the fills of another palette", () => {
+            for (const library of libraries()) {
+                const { color } = library.tokens;
+                const { minContrast } = color.wcagContrast;
+                for (const foregroundFamily of families) {
+                    const palette = color[foregroundFamily].palette.$value;
+                    const ends = [swatchAt(palette, 0), swatchAt(palette, palette.swatches.length - 1)];
+                    for (const fillFamily of families.filter(family => family !== foregroundFamily)) {
+                        for (const [fill, level] of fillLevels) {
+                            const background = color[fillFamily].fill[fill].$value;
+                            const foreground = valueOnFill(
+                                library,
+                                { token: t[foregroundFamily].foreground.end[level], fill: t[fillFamily].fill[fill] },
+                                context
+                            ) as InteractiveColorSet;
+                            for (const state of interactiveStates) {
+                                if (state === "active" && formatColor(foreground.active!) === formatColor(foreground.rest!)) {
+                                    continue;
+                                }
+                                const made = contrast(foreground[state]!, background[state]!);
+                                const best = Math.max(...ends.map(end => contrast(end, background[state]!)));
+                                expect(made >= minContrast[level].$value || made === best).to.equal(
+                                    true,
+                                    `${foregroundFamily} on ${fillFamily} ${fill} ${state}: ${made}`
+                                );
+                            }
+                        }
                     }
                 }
             }
@@ -436,7 +455,7 @@ describe("color sets", () => {
         it("should follow its fill", () => {
             const library = createColorLibrary();
             library.tokens.color.accent.fill.ideal.set({ rest: hex("#000000"), hover: hex("#FFFFFF") });
-            const foreground = valueOnFill(library, { token: t.blackOrWhite.readable, fill: t.accent.fill.ideal }, context);
+            const foreground = valueOnFill(library, { token: t.accent.foreground.end.readable, fill: t.accent.fill.ideal }, context);
 
             expect(Object.keys(foreground)).to.deep.equal(["rest", "hover"]);
             expect(formatColor(foreground.rest as Color)).to.equal(formatColor(white));
@@ -496,10 +515,11 @@ describe("color sets", () => {
         it("should have a foreground on its fills, as the default palettes have", () => {
             const library = create();
             library.tokens.color.accent.base.set(hex("#336699"));
-            const onFillOf = (fill: Library.Ref<unknown, never>) =>
-                valueOnFill(library, { token: tokens.color.blackOrWhite.readable, fill, activeFollowsRest: true }, tokens.color.context);
+            const context = { context: tokens.color.context, contextStates: tokens.color.contextStates };
+            const onFillOf = (family: "brand" | "accent") =>
+                valueOnFill(library, { token: tokens.color[family].foreground.end.readable, fill: tokens.color[family].fill.readable }, context);
 
-            expect(onFillOf(tokens.color.brand.fill.readable)).to.deep.equal(onFillOf(tokens.color.accent.fill.readable));
+            expect(onFillOf("brand")).to.deep.equal(onFillOf("accent"));
         });
     });
 });

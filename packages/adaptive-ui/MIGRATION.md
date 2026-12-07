@@ -217,7 +217,7 @@ The `interactive` converter of `adaptiveConverters()` now returns a record, `{ "
 ## Color sets
 
 The 84 color sets (a fill or a stroke of each of the seven palettes), the minimum contrasts, the deltas of the recipes, the focus stroke, and the
-foreground of black or white are tokens in the library, in the `color` group (`color` is the config and `createColorLibrary()` is a library of
+foregrounds at the ends of each palette are tokens in the library, in the `color` group (`color` is the config and `createColorLibrary()` is a library of
 the colors, the palettes, the color context, and the layers). The parity snapshot gives the same colors for every set and for the focus stroke
 in all the scenarios. Each set is one interactive token whose value is `{ rest, hover, active, focus, disabled }`,
 and not a token for each state. The recipes are the same functions as before. A minimum contrast is a token of the `contrastRatio` type,
@@ -236,15 +236,20 @@ type. None of them is CSS, as in 0.14, since only a recipe reads them.
 | `strokeStrongMinContrast` | `color.wcagContrast.minContrast.strong` |
 | `neutralAsOverlay` | `color.neutral.asOverlay`, a token of the `boolean` type |
 | `focusStrokePalette`, `focusStrokeMinContrast` | `color.focusStroke.palette`, `color.focusStroke.minContrast` |
-| `focusStroke`, `focusStrokeOuter`, `focusStrokeInner` | `color.focusStroke.$root` (CSS `--color-focusStroke`), `color.focusStroke.outer`, `color.focusStroke.inner` |
-| `blackOrWhiteDiscernibleRecipe`, `blackOrWhiteReadableRecipe` (a recipe that a style module composed with a background) | `color.blackOrWhite.discernible` and `color.blackOrWhite.readable`, black or white for the color context (the rest, and 30% opacity disabled), which a treatment puts on a fill: `onFill(color.blackOrWhite.readable, { activeFollowsRest: true })`, see the treatments |
+| `focusStroke` | `color.focusStroke.$root` (CSS `--color-focusStroke`) |
+| `focusStrokeOuter`, `focusStrokeInner` | not tokens of the library: black or white for the readable contrast with the color context, and the inner with the outer. Use the end of a palette, like `color.neutral.foreground.end.readable`. The deprecated exports are tokens of a library that extends the reference one with the two, made by the deprecated recipe |
+| `blackOrWhiteDiscernibleRecipe`, `blackOrWhiteReadableRecipe` (a recipe that a style module composed with a background) | `color.<palette>.foreground.end.discernible` and `.readable`, the end of the palette for the color context with the contrast of the level, the light end first (`endDeltaColorSet`). It moves by `color.deltas.foreground.end` in each state (`0` by default) and by the shared stroke delta when disabled, where black or white was 30% opacity, and it reads the context in each state (`color.contextStates`), so the active keeps the end of the rest. A treatment refers to it, and it is made on the fill it is on, see the treatments |
 | `WcagContrastLevel` | `WcagContrastLevel`, with `WcagContrastLevelToken` |
 
 ### Deprecated, the old name is the token
 
 The sets (`accentFillStealth` and the other 83), the deltas (`fillStealthRestDelta` and the other 54), `wcagContrastLevel`, `minContrastSafety`..`minContrastReadable`,
 `strokeStrongMinContrast`, `neutralAsOverlay`, `focusStrokePalette`, `focusStrokeMinContrast`, `focusStroke`, `focusStrokeOuter`, and `focusStrokeInner` are exported from
-`reference/deprecated.ts`, each the token of the table above in the library that Adaptive UI creates. What a token is has changed, see the typography tokens.
+`reference/deprecated.ts`, each the token of the table above in the library that Adaptive UI creates, which is extended with the outer and inner focus strokes of 0.14.
+What a token is has changed, see the typography tokens.
+
+`blackOrWhiteByContrast` and `blackOrWhiteByContrastSet`, and the recipes of `colorRecipes` that call them, are deprecated: use the end of a palette (`endDeltaColorSet`),
+which reads the context in each state.
 
 Not exported, with what to use: the token of a state of a set (`accentFillStealthRest`, `Hover`, and so on: use `accentFillStealth.$value.rest`, or the property `--<name>-<state>` in CSS), and the recipes
 (`accentFillStealthRecipe` and the others, `blackOrWhiteDiscernibleRecipe`, `blackOrWhiteReadableRecipe`, and `createTokenColorRecipeAccent` and the others).
@@ -351,11 +356,11 @@ state. Styles render to rules of CSS with `renderRules` and `renderStyleRules`, 
 | `StyleModuleEvaluateParameters` | `SelectorParameters` |
 | `StyleValue` (a FAST token, an `InteractiveValues`, a `CSSDirective`, or a value) | `StyleValue` (a value of CSS or of a token type, or a ref) and `StyleValues` (one or an `InteractiveSet` of them) |
 | `StylePropertiesMap`, `EffectiveStylePropertiesMap` | `Map<string, StyleValues>` |
-| `Fill.backgroundAndForeground(fill, recipe)`, `Fill.backgroundAndForegroundBySet(fill, recipe)` | `{ backgroundFill: color.accent.fill.subtle, foregroundFill: onFill(color.accent.stroke.readable) }`: the foreground is made on the fill, see below |
+| `Fill.backgroundAndForeground(fill, recipe)`, `Fill.backgroundAndForegroundBySet(fill, recipe)` | `{ backgroundFill: color.accent.fill.subtle, foregroundFill: color.accent.stroke.readable }`: the foreground is made on the fill, see below |
 | `Fill.backgroundNonInteractive(token, disabled)`, `Fill.foregroundNonInteractive(token, disabled)` | `{ rest: token, disabled }`, a set that has only those states |
 | `convertStylesToFocusState(styles)` | part of `renderStyleRules`, which applies the focus indicator in the focus state |
-| `ElementStylesRenderer`, `new ElementStylesRenderer(styles).render(target, interactivity)` | `renderRules(treatmentProperties(treatment), { ...interactivity, ...target }, libraryTokenProperties(library, { context: color.context }))` |
-| `ElementStylesRenderer.renderStyleRules(base, rules, anatomy)` | `renderStyleRules(rules, { tokens: libraryTokenProperties(library, { context: color.context }), treatments: libraryTreatments(library), structure, selectors, anatomyTreatments: referenceAnatomyTreatments })` |
+| `ElementStylesRenderer`, `new ElementStylesRenderer(styles).render(target, interactivity)` | `renderRules(treatmentProperties(treatment), { ...interactivity, ...target }, libraryTokenProperties(library, { context: color.context, contextStates: color.contextStates })).rules` |
+| `ElementStylesRenderer.renderStyleRules(base, rules, anatomy)` | `renderStyleRules(rules, { tokens: libraryTokenProperties(library, { context: color.context, contextStates: color.contextStates }), treatments: libraryTreatments(library), structure, selectors, anatomyTreatments: referenceAnatomyTreatments })`, which returns the `rules` and the values on a fill they refer to (`onFills`) |
 | `ElementStylesRenderer.disabledStyles`, `focusStateStyles`, `focusResetStyles` | the `anatomyTreatments` of `renderStyleRules` (`AnatomyTreatments`: `disabled`, `focusIndicator`, `focusReset`, refs to treatments) |
 | the `...Styles` of `reference/modules.ts`, like `actionStyles` | the treatment tokens of the reference library, named by their path, like `treatments.actionControl`, see below |
 | `StyleNameMapping`, a name to the name of its export | the name of a treatment is its path, and its name of 0.14 is a former name (`resolveTokenName`) |
@@ -377,15 +382,23 @@ local `Reference`, `TreatmentStyleValue`, `TreatmentOnFill` and `TreatmentStyleV
 | `color.<palette>-<name>`, like `color.accent-fill-readable-control` | `color.<palette>.treatments.<name>`, like `color.accent.treatments.fillReadableControl` |
 | `styles.<name>`, like `styles.action-control` | `treatments.<name>`, like `treatments.actionControl` |
 
-A foreground on a fill is a value on a fill (decision [0013](../../docs/decisions/0013-a-value-on-a-fill-is-made-in-the-context-of-the-fill.md)):
-`onFill(token, { fill })`, the token made in the context of each state of the fill, as 0.14 made a foreground recipe over a background. It is
-plain data in the properties of a treatment, and without a `fill` it is on the background fill of the rule, so a foreground treatment follows
-the fill it is composed with: a critical foreground on the accent fill is `{ backgroundFill: color.accent.fill.subtle, foregroundFill:
-onFill(color.critical.stroke.readable) }`. The reference treatments have the pairs of 0.14, with its colors: the readable stroke of the palette
-on the stealth and subtle fills, the strong neutral stroke on the neutral fills and the interactive layer, and black or white on the others
-(`activeFollowsRest`, so it doesn't flip on press). A pair isn't a token: a rule refers to `--<token>-on-<fill>`, `styleRulesOnFills(rules,
-{ anatomy })` gives the pairs of a component, and `onFillCSS(library, pairs, { context: color.context })` writes their custom properties for a
-scope, beside `toCSS`. `createReferenceLibrary()` is a library of the whole reference system, which the reference treatments refer to.
+A fill is the color context of what is on it (decisions [0013](../../docs/decisions/0013-a-value-on-a-fill-is-made-in-the-context-of-the-fill.md)
+and [0030](../../docs/decisions/0030-a-fill-is-the-context-of-its-content.md)). A rule refers to a token, and a token that depends on the
+color context is made in the context of each state of the fill it is on, as 0.14 made a foreground recipe over a background. The content of an
+element, its foreground, is on the background fill of its own rule, so a foreground treatment follows the fill it is composed with: a critical
+foreground on the accent fill is `{ backgroundFill: color.accent.fill.subtle, foregroundFill: color.critical.stroke.readable }`. The box of an
+element (its background, borders, outline, shadow), and content without a fill of its own, are on the nearest fill of a part above it, in the
+states of that part. The reference treatments have the pairs of 0.14: the readable stroke of the palette on the stealth and subtle fills, the
+strong neutral stroke on the neutral fills and the interactive layer, and the end of the palette on the others, where black or white was. A pair
+isn't a token: a rule refers to `--<token>-on-<fill>`, `renderStyleRules` returns the pairs of a component with its rules, and
+`onFillCSS(library, pairs, { context: color.context, contextStates: color.contextStates })` writes their custom properties for a scope, beside
+`toCSS`. `createReferenceLibrary()` is a library of the whole reference system, which the reference treatments refer to.
+
+The value on a fill of the earlier 1.0 betas, `onFill(token, { fill, activeFollowsRest })`, `isOnFill`, `OnFillWithFill`, `resolveOnFills`,
+`styleRulesOnFills`, `onFillsOf`, and `SerializableOnFill` with `serializeOnFill`, `deserializeOnFill` and `isSerializableOnFill`, are removed:
+refer to the token. A part under a fill that named it, like `onFill(color.neutral.fill.subtle, { fill: color.neutral.fill.stealth })`, refers to
+`color.neutral.fill.subtle`, and is on the fill of the part above it. `color.blackOrWhite` is removed: use the end of a palette. A pair is
+`TokenOnFill`, `{ token, fill }`.
 
 ### Behavior
 
@@ -395,13 +408,15 @@ scope, beside `toCSS`. `createReferenceLibrary()` is a library of the whole refe
   disabled, has no rules for the hover, the active, and the focus, which repeated the rest.
 - The rules of the states are in the order rest, focus, hover, active, disabled. States that have the same selector, like those of a
   pseudo-element, are one rule, where the later state wins, as before.
+- A token on a fill has the states of the fill: a part on the fill of a component, like its label, follows the hover of the component, with
+  the state of the part above in its selector (`.control:hover .button`). A pseudo-element and an exported part take the states of the context.
 - The `aui` CLI (package `@adaptive-web/adaptive-ui-cli`) renders with the reference library and needs no DOM. An anatomy written as JSON names its treatments in `treatments` (was
   `styles`), by their path, and a name of 0.14 still finds one, with a warning to update it; an unknown name is a warning. A property names
   a token by its path, and `<token>.rest` of an interactive token is its rest.
-  A property can be a value on a fill, written as data: `{ "token": "color.critical.stroke.readable" }` on the background fill of the rule,
-  or with a `fill` and `activeFollowsRest` (`SerializableOnFill`). With `--on-fills <file>`, the CLI writes the values on a fill of the
-  styles it compiles as a JSON list, which the CSS of the tokens of each scope is written from: `onFillCSS(library,
-  list.map(value => deserializeOnFill(value)), { context: color.context })`.
+  A property is a name of a token or a value of CSS. A value on a fill written as data (`{ "token": ... }`) is reported and skipped: name the
+  token, which is made on the fill it is on. With `--on-fills <file>`, the CLI writes the values on a fill of the styles it compiles as a JSON
+  list of `SerializableTokenOnFill`, which the CSS of the tokens of each scope is written from: `onFillCSS(library,
+  list.map(value => deserializeTokenOnFill(value)), { context: color.context, contextStates: color.contextStates })`.
 
 ### Deprecated, the old name is the new one
 
@@ -412,7 +427,7 @@ properties, name)` make a treatment. A rule's `styles` (one treatment or a list)
 JSON may name its treatments in `styles`.
 
 Not exported, with what to use: `Styles.Shared` (the library), `Styles.fromDeclaration` and `StyleDeclaration` (a rule),
-`Fill` (`onFill`), `convertStylesToFocusState`, and `ElementStylesRenderer` (`renderStyleRules`).
+`Fill` (a ref to the token, made on its fill), `convertStylesToFocusState`, and `ElementStylesRenderer` (`renderStyleRules`).
 
 ## Component documentation
 
@@ -534,11 +549,11 @@ The `aui` command is not published from `@adaptive-web/adaptive-ui` any more (de
 | 0.14 / earlier 1.0 beta | 1.0 |
 | --- | --- |
 | `npm install @adaptive-web/adaptive-ui` and run `aui` | `npm install --save-dev @adaptive-web/adaptive-ui-cli` and run `aui` |
-| Compile logic only via the CLI | `compileStyleRulesToCss` on the library, `referenceCompileContext` from `@adaptive-web/adaptive-ui/reference`; the values on a fill of rules are `styleRulesOnFills` |
+| Compile logic only via the CLI | `compileStyleRules` on the library, which gives the CSS and the values on a fill it refers to, or `compileStyleRulesToCss`, and `referenceCompileContext` from `@adaptive-web/adaptive-ui/reference` |
 | a module that exports an anatomy | a module that exports the structure (`*Structure`), the CSS selectors (`*Selectors`), and the rules (`*StyleRules`): `aui compile-styles <glob> -c '*Selectors' --structure '*Structure' -s '*StyleRules'` |
 | `compile-json-anatomy`, and a JSON file passed to `compile-styles` | still compiled, and deprecated. `jsonToStyleSheet` reads that JSON into a structure, selectors, and rules, and the same compiler renders them. Author those directly instead |
 
-`compile-style` and `compile-styles` take `--selectors` and `--structure` instead of `--anatomy`. `compile-json-anatomy` and `--on-fills` still work; `--on-fills` writes through the deprecated serializer.
+`compile-style` and `compile-styles` take `--selectors` and `--structure` instead of `--anatomy`. `compile-json-anatomy` and `--on-fills` still work; `--on-fills` writes the values on a fill that the compiled styles refer to, `{ token, fill }`.
 
 ## The custom types of the tokens
 

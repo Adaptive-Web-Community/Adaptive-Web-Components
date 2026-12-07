@@ -29,55 +29,80 @@
   border-color: var(--color-accent-stroke-safety-disabled);
 }
 .stress-on-fill .label {
-  background: var(--color-accent-fill-subtle);
   color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle);
   fill: currentcolor;
 }
 .stress-on-fill:not([disabled]) .label:focus-visible {
-  background: var(--color-accent-fill-subtle-focus);
   color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-focus);
 }
 .stress-on-fill:not([disabled]) .label:hover {
-  background: var(--color-accent-fill-subtle-hover);
   color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-hover);
 }
 .stress-on-fill:not([disabled]) .label:active {
-  background: var(--color-accent-fill-subtle-active);
   color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-active);
 }
 .stress-on-fill[disabled] .label {
-  background: var(--color-accent-fill-subtle-disabled);
   color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-disabled);
 }
+.stress-on-fill .label {
+  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle);
+}
+.stress-on-fill:not([disabled]):focus-visible .label {
+  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-focus);
+}
+.stress-on-fill:not([disabled]):hover .label {
+  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-hover);
+}
+.stress-on-fill:not([disabled]):active .label {
+  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-active);
+}
+.stress-on-fill[disabled] .label {
+  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-disabled);
+}
 .stress-on-fill .badge {
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable);
   fill: currentcolor;
 }
 .stress-on-fill:not([disabled]) .badge:focus-visible {
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable-focus);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable-focus);
 }
 .stress-on-fill:not([disabled]) .badge:hover {
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable-hover);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable-hover);
 }
 .stress-on-fill:not([disabled]) .badge:active {
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable-active);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable-active);
 }
 .stress-on-fill[disabled] .badge {
-  color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable-disabled);
+  color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable-disabled);
+}
+.stress-on-fill .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle);
+}
+.stress-on-fill:not([disabled]):focus-visible .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-focus);
+}
+.stress-on-fill:not([disabled]):hover .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-hover);
+}
+.stress-on-fill:not([disabled]):active .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-active);
+}
+.stress-on-fill[disabled] .badge {
+  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-disabled);
 }
 .stress-on-fill .icon {
-  color: var(--color-neutral-stroke-readable);
+  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle);
   fill: currentcolor;
 }
-.stress-on-fill:not([disabled]) .icon:focus-visible {
-  color: var(--color-neutral-stroke-readable-focus);
+.stress-on-fill:not([disabled]):focus-visible .icon {
+  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-focus);
 }
-.stress-on-fill:not([disabled]) .icon:hover {
-  color: var(--color-neutral-stroke-readable-hover);
+.stress-on-fill:not([disabled]):hover .icon {
+  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-hover);
 }
-.stress-on-fill:not([disabled]) .icon:active {
-  color: var(--color-neutral-stroke-readable-active);
+.stress-on-fill:not([disabled]):active .icon {
+  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-active);
 }
 .stress-on-fill[disabled] .icon {
-  color: var(--color-neutral-stroke-readable-disabled);
+  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-disabled);
 }

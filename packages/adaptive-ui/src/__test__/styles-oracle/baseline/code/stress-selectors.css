@@ -6,31 +6,40 @@
   cursor: pointer;
 }
 .stress-selectors .content.is-focused {
-  outline-color: var(--color-focusStroke);
   outline-offset: 1px;
   outline-style: solid;
   outline-width: var(--shape-strokeThickness-focus);
+  outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle);
+}
+.stress-selectors.is-focused .content.is-focused {
+  outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle-focus);
+}
+.stress-selectors.is-hovered .content.is-focused {
+  outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle-hover);
+}
+.stress-selectors.is-active .content.is-focused {
+  outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle-active);
 }
 .stress-selectors {
   background: var(--color-neutral-fill-subtle);
-  color: var(--color-neutral-stroke-readable);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle);
   fill: currentcolor;
 }
 .stress-selectors:not(.locked).is-focused {
   background: var(--color-neutral-fill-subtle-focus);
-  color: var(--color-neutral-stroke-readable-focus);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-focus);
 }
 .stress-selectors:not(.locked).is-hovered {
   background: var(--color-neutral-fill-subtle-hover);
-  color: var(--color-neutral-stroke-readable-hover);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover);
 }
 .stress-selectors:not(.locked).is-active {
   background: var(--color-neutral-fill-subtle-active);
-  color: var(--color-neutral-stroke-readable-active);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-active);
 }
 .stress-selectors.locked {
   background: var(--color-neutral-fill-subtle-disabled);
-  color: var(--color-neutral-stroke-readable-disabled);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-disabled);
 }
 .stress-selectors.size-small {
   gap: 4px;
@@ -39,57 +48,69 @@
   gap: 16px;
 }
 .stress-selectors[aria-selected="true"] .content {
-  background: var(--color-neutral-fill-subtle);
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle);
 }
-.stress-selectors[aria-selected="true"]:not(.locked) .content.is-focused {
-  background: var(--color-neutral-fill-subtle-focus);
+.stress-selectors[aria-selected="true"]:not(.locked).is-focused .content {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-focus);
 }
-.stress-selectors[aria-selected="true"]:not(.locked) .content.is-hovered {
-  background: var(--color-neutral-fill-subtle-hover);
+.stress-selectors[aria-selected="true"]:not(.locked).is-hovered .content {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-hover);
 }
-.stress-selectors[aria-selected="true"]:not(.locked) .content.is-active {
-  background: var(--color-neutral-fill-subtle-active);
+.stress-selectors[aria-selected="true"]:not(.locked).is-active .content {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-active);
 }
 .stress-selectors[aria-selected="true"].locked .content {
-  background: var(--color-neutral-fill-subtle-disabled);
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-disabled);
 }
 .stress-selectors .label {
-  color: var(--color-neutral-stroke-readable);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle);
   fill: currentcolor;
 }
 .stress-selectors:not(.locked).is-focused .label {
-  color: var(--color-neutral-stroke-readable-focus);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-focus);
 }
 .stress-selectors:not(.locked).is-hovered .label {
-  color: var(--color-neutral-stroke-readable-hover);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover);
 }
 .stress-selectors:not(.locked).is-active .label {
-  color: var(--color-neutral-stroke-readable-active);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-active);
 }
 .stress-selectors.locked .label {
-  color: var(--color-neutral-stroke-readable-disabled);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-disabled);
 }
 .stress-selectors .label.dim {
   opacity: 0.6;
 }
 .stress-selectors::before {
-  background: var(--color-neutral-fill-subtle);
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle);
 }
-.stress-selectors:not(.locked)::before {
-  background: var(--color-neutral-fill-subtle-active);
+.stress-selectors:not(.locked).is-focused::before {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-focus);
+}
+.stress-selectors:not(.locked).is-hovered::before {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-hover);
+}
+.stress-selectors:not(.locked).is-active::before {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-active);
 }
 .stress-selectors.locked::before {
-  background: var(--color-neutral-fill-subtle-disabled);
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-disabled);
 }
 .stress-selectors::part(icon) {
-  color: var(--color-neutral-stroke-readable);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle);
   fill: currentcolor;
 }
-.stress-selectors:not(.locked)::part(icon) {
-  color: var(--color-neutral-stroke-readable-active);
+.stress-selectors:not(.locked).is-focused::part(icon) {
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-focus);
+}
+.stress-selectors:not(.locked).is-hovered::part(icon) {
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover);
+}
+.stress-selectors:not(.locked).is-active::part(icon) {
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-active);
 }
 .stress-selectors.locked::part(icon) {
-  color: var(--color-neutral-stroke-readable-disabled);
+  color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-disabled);
 }
 .stress-selectors * {
   opacity: 0.9;
@@ -98,17 +119,17 @@
   opacity: 1;
 }
 .stress-selectors .content {
-  background: var(--color-neutral-fill-subtle);
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle);
 }
-.stress-selectors .content.is-focused {
-  background: var(--color-neutral-fill-subtle-focus);
+.stress-selectors.is-focused .content {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-focus);
 }
-.stress-selectors .content.is-hovered {
-  background: var(--color-neutral-fill-subtle-hover);
+.stress-selectors.is-hovered .content {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-hover);
 }
-.stress-selectors .content.is-active {
-  background: var(--color-neutral-fill-subtle-active);
+.stress-selectors.is-active .content {
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-active);
 }
 .stress-selectors.locked .content {
-  background: var(--color-neutral-fill-subtle-disabled);
+  background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-disabled);
 }

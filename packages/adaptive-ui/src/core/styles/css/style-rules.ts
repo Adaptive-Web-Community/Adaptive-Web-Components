@@ -1,14 +1,13 @@
-import { isRef } from "design-token-library";
+import { isRef, Library, pathOf } from "design-token-library";
 import { InteractiveState, isInteractiveSet } from "../../interactive.js";
 import type { Structure } from "../../documentation/structure.js";
 import { structureParts } from "../../documentation/structure.js";
-import { isOnFill, onFillsOf, OnFillWithFill } from "../on-fill.js";
-import { StyleProperties, StyleValues } from "../properties.js";
+import { contentStyleProperties, StyleProperties, StyleValue, StyleValues } from "../properties.js";
 import { StyleRule, StyleRules, StyleRuleTarget } from "../rule.js";
 import { Treatment, treatmentProperties } from "../treatment.js";
 import { TreatmentRef, TreatmentResolver } from "../treatment-token.js";
-import { CssRule, renderRules, TokenPropertiesResolver } from "./rules.js";
-import { SelectorParameters } from "./selector.js";
+import { contextFillOf, renderAboveRules, RenderedRules, renderElementRules, TokenPropertiesResolver, uniqueOnFills } from "./rules.js";
+import { SelectorAbove, SelectorParameters } from "./selector.js";
 import { CssConditionSelectors, CssFocusTarget, CssSelectors, Focus, FocusDefinition, Interactivity } from "./selectors.js";
 
 /**
@@ -81,9 +80,6 @@ export interface StyleRulesOptions {
 function inFocus(treatment: Treatment): StyleProperties {
     const properties: StyleProperties = {};
     for (const [key, value] of treatmentProperties(treatment)) {
-        if (isOnFill(value)) {
-            throw new Error(`The ${key} of a treatment of the focus is a value on a fill, which has no focus state of its own`);
-        }
         const focus = isInteractiveSet(value) ? value.focus : value;
         if (focus !== undefined && focus !== null && focus !== "") {
             properties[key] = { focus };
@@ -173,8 +169,8 @@ function stateRules(
     selectors: CssSelectors,
     treatments: AnatomyTreatments,
     resolve: TreatmentResolver,
-): { properties: Map<string, StyleValues>; params: SelectorParameters }[] {
-    const rules: { properties: Map<string, StyleValues>; params: SelectorParameters }[] = [];
+): EffectiveRule[] {
+    const rules: EffectiveRule[] = [];
     const { interactivity, cursor } = selectors;
     const focus = focusOf(structure, selectors);
     const context = selectors.selfSelector;
@@ -185,6 +181,7 @@ function stateRules(
         rules.push({
             properties: treatmentProperties(resolve(treatments.disabled)),
             params: { ...interactivity, context, contextCondition: interactivity.disabled, part },
+            ...(part !== undefined && { part }),
         });
     }
 
@@ -196,6 +193,7 @@ function stateRules(
             rules.push({
                 properties: treatmentProperties({ properties: { cursor: cursorType } }),
                 params: { ...interactivity, context, contextCondition: interactivity.interactive, part },
+                ...(partId !== undefined && { part: partId }),
             });
         }
     }
@@ -205,12 +203,14 @@ function stateRules(
             rules.push({
                 properties: treatmentProperties({ properties: inFocus(resolve(treatments.focusReset)) }),
                 params: focusParameters(selectors, focus.resetTarget),
+                ...partOf(selectors, focus.resetTarget.part),
             });
         }
         if (treatments.focusIndicator) {
             rules.push({
                 properties: treatmentProperties({ properties: inFocus(resolve(treatments.focusIndicator)) }),
                 params: focusParameters(selectors, focus.focusTarget),
+                ...partOf(selectors, focus.focusTarget.part),
             });
         }
     }
@@ -266,50 +266,212 @@ function isTreatmentList(styles: Treatment | readonly Treatment[]): styles is re
     return Array.isArray(styles);
 }
 
+// A rule with its properties, its target resolved through the CSS selectors, and the id of its part: none for the context, `*` for every part.
+interface EffectiveRule {
+    readonly properties: Map<string, StyleValues>;
+    readonly params: SelectorParameters;
+    readonly part?: string;
+    // An authored rule, which can set the fill of its part for what is on it, with the conditions it matches on the context.
+    readonly authored?: boolean;
+    readonly conditions?: StyleRuleTarget["conditions"];
+}
+
+// The id of a part, or none where its selector is the selector of the context itself.
+function partOf(selectors: CssSelectors | undefined, part: string | undefined): { part?: string } {
+    if (part === undefined || (part !== "*" && selectors?.selfSelector !== undefined && selectors.partSelectors[part] === selectors.selfSelector)) {
+        return {};
+    }
+    return { part };
+}
+
 // The properties of each rule, after the disabled, cursor, and focus rules, with the target resolved through the CSS selectors.
 function effectiveRules(
     styleRules: StyleRules,
     options: Pick<StyleRulesOptions, "treatments" | "structure" | "selectors" | "anatomyTreatments">
-): { properties: Map<string, StyleValues>; params: SelectorParameters }[] {
+): EffectiveRule[] {
     const { treatments, structure, selectors, anatomyTreatments = {} } = options;
     const leading = selectors ? stateRules(structure, selectors, anatomyTreatments, treatments) : [];
     const authored = styleRules.map(rule => ({
         properties: treatmentProperties(treatmentOf(rule, treatments)),
         params: resolveTarget(rule.target, selectors),
+        ...partOf(selectors, rule.target?.part),
+        authored: true,
+        ...(rule.target?.conditions !== undefined && { conditions: rule.target.conditions }),
     }));
     return [...leading, ...authored];
 }
 
+// The parent of each part, where a part at the top of the structure is in the context. A part that the structure doesn't have has none.
+function parentsOf(structure: Structure | undefined): Map<string, string | undefined> {
+    return new Map((structure === undefined ? [] : structureParts(structure)).map(({ id, parent }) => [id, parent]));
+}
+
+// The rules that set a fill that can be a context, by part, `undefined` for the context.
+function fillRulesOf(rules: readonly EffectiveRule[], tokens: TokenPropertiesResolver): Map<string | undefined, { rule: EffectiveRule; fill: Library.Ref<unknown, never> }[]> {
+    const byPart = new Map<string | undefined, { rule: EffectiveRule; fill: Library.Ref<unknown, never> }[]>();
+    for (const rule of rules) {
+        if (rule.authored !== true || rule.part === "*") {
+            continue;
+        }
+        const fill = contextFillOf(rule.properties, tokens);
+        if (fill !== undefined) {
+            byPart.set(rule.part, [...(byPart.get(rule.part) ?? []), { rule, fill }]);
+        }
+    }
+    return byPart;
+}
+
+// The fill rules of the nearest part above a part that has any, up to the context, or none for the context itself and a part that has no parent.
+function nearestFillRules(
+    part: string | undefined,
+    parents: Map<string, string | undefined>,
+    fillRules: Map<string | undefined, { rule: EffectiveRule; fill: Library.Ref<unknown, never> }[]>
+): { rule: EffectiveRule; fill: Library.Ref<unknown, never> }[] {
+    if (part === undefined || part === "*" || !parents.has(part)) {
+        return [];
+    }
+    let above = parents.get(part);
+    for (;;) {
+        const found = fillRules.get(above);
+        if (found !== undefined) {
+            return found;
+        }
+        if (above === undefined) {
+            return [];
+        }
+        above = parents.get(above);
+    }
+}
+
+// Whether a value refers to a token that depends on the color context.
+function isContextualValue(value: StyleValues, tokens: TokenPropertiesResolver): boolean {
+    return isContextualRef(value, tokens) || (isInteractiveSet(value) && Object.values(value).some(member => isContextualRef(member, tokens)));
+}
+
+function isContextualRef(value: unknown, tokens: TokenPropertiesResolver): boolean {
+    return isRef(value) && tokens(pathOf(value)).contextual === true;
+}
+
+// The properties without the values of tokens that depend on the color context of those on a fill above, and without a set that has
+// nothing else.
+function withoutContextual(
+    properties: ReadonlyMap<string, StyleValues>,
+    onAbove: ReadonlyMap<string, StyleValues>,
+    tokens: TokenPropertiesResolver
+): Map<string, StyleValues> {
+    const kept = new Map<string, StyleValues>();
+    for (const [key, value] of properties) {
+        if (!onAbove.has(key)) {
+            kept.set(key, value);
+            continue;
+        }
+        if (isContextualRef(value, tokens)) {
+            continue;
+        }
+        if (isInteractiveSet<StyleValue>(value)) {
+            const rest = Object.fromEntries(Object.entries(value).filter(([, member]) => !isContextualRef(member, tokens)));
+            if (Object.keys(rest).length > 0) {
+                kept.set(key, rest);
+            }
+            continue;
+        }
+        kept.set(key, value);
+    }
+    return kept;
+}
+
+// Whether two rules can match at once: they don't match a condition of the context on different values.
+function canMatchAtOnce(a: EffectiveRule, b: EffectiveRule): boolean {
+    const conditions: Record<string, unknown> = { ...a.conditions };
+    return Object.entries(b.conditions ?? {}).every(([id, value]) => !(id in conditions) || conditions[id] === value);
+}
+
+// Joins two conditions on the context, once if one has the other.
+function joinConditions(a: string | undefined, b: string | undefined): string | undefined {
+    if (!a || !b) {
+        return a || b;
+    }
+    return a.includes(b) ? a : b.includes(a) ? b : `${a}${b}`;
+}
+
+// The part above a rule, its selector with its conditions, where the rule that sets its fill has them, and the target with its conditions on
+// the context as well.
+function aboveOf(target: SelectorParameters, fillRule: EffectiveRule, selectors: CssSelectors | undefined): { params: SelectorParameters; above: Omit<SelectorAbove, "state"> } {
+    const contextCondition = joinConditions(fillRule.params.contextCondition, target.contextCondition);
+    const params = { ...target, ...(contextCondition !== undefined && { contextCondition }) };
+    if (fillRule.part === undefined) {
+        return { params, above: {} };
+    }
+    const part = partSelector(selectors ?? { partSelectors: {}, conditionSelectors: {} }, fillRule.part, "a style rule");
+    return { params, above: { part: `${part}${fillRule.params.partCondition ?? ""}`, stateOnContext: fillRule.params.stateOnContext } };
+}
+
+// Renders a rule, with what it has on a fill: its content on its own fill, and what isn't on its own fill on the nearest fill above.
+function renderRule(
+    rule: EffectiveRule,
+    tokens: TokenPropertiesResolver,
+    selectors: CssSelectors | undefined,
+    parents: Map<string, string | undefined>,
+    fillRules: Map<string | undefined, { rule: EffectiveRule; fill: Library.Ref<unknown, never> }[]>
+): RenderedRules {
+    const properties = rule.properties;
+    const ownFill = contextFillOf(properties, tokens);
+    const above = nearestFillRules(rule.part, parents, fillRules).filter(({ rule: fillRule }) => canMatchAtOnce(rule, fillRule));
+    const onAbove = new Map(
+        Array.from(properties).filter(([key, value]) => (ownFill === undefined || !contentStyleProperties.has(key)) && isContextualValue(value, tokens))
+    );
+    if (above.length === 0 || onAbove.size === 0) {
+        return renderElementRules(properties, rule.params, tokens, { content: ownFill });
+    }
+
+    // Where a fill above is set without a condition, it is always under the part, so a value on it doesn't need the token itself. A set
+    // keeps its values that aren't on a fill.
+    const always = above.some(({ rule: fillRule }) => !fillRule.params.contextCondition && !fillRule.params.partCondition);
+    const own = always ? withoutContextual(properties, onAbove, tokens) : properties;
+    const rendered = [renderElementRules(own, rule.params, tokens, { content: ownFill })];
+    for (const { rule: fillRule, fill } of above) {
+        const { params, above: part } = aboveOf(rule.params, fillRule, selectors);
+        rendered.push(renderAboveRules(onAbove, params, tokens, part, fill));
+    }
+    return {
+        rules: rendered.flatMap(({ rules }) => rules),
+        onFills: uniqueOnFills(rendered.flatMap(({ onFills }) => onFills)),
+    };
+}
+
 /**
- * Renders the style rules of a component as rules of CSS, after the disabled, cursor, and focus rules.
+ * Renders the style rules of a component as rules of CSS, after the disabled, cursor, and focus rules, with the values on a fill that they
+ * refer to.
  *
  * @remarks
  * Those rules add the disabled treatment where the component can be disabled, a pointer cursor (or the cursor the selectors name) where it is
  * interactive, and the focus reset and the focus indicator where it has focus, in that order and before the style rules. A part id and a
  * condition id are resolved through the CSS selectors. A part whose selector is the context selector is the context itself.
  *
+ * A fill is the color context of what is on it. A value of a token that depends on the color context is made on a fill, `--<token>-on-<fill>`:
+ *
+ * - The content of an element, its foreground, is on the background fill of its own rule.
+ *
+ * - The box of an element, like its borders and its outline, and the content of a rule without a background fill, are on the fill of the
+ *   nearest part above it in the structure that has a rule with a background fill, up to the context. The value is rendered for each of
+ *   those rules, in the state of that part and with its conditions.
+ *
+ * A background fill that isn't a token that can be the context, like a gradient, isn't the context of what is on it. Without a fill, a value
+ * is the token itself, in the color context of the scope.
+ *
  * @param styleRules - The style rules of the component
  * @param options - The tokens, the treatments the rules refer to, the structure, the CSS selectors, and the treatments the states apply
- * @returns The rules of CSS
+ * @returns The rules of CSS, and the values on a fill that they refer to
  *
  * @public
  */
-export function renderStyleRules(styleRules: StyleRules, options: StyleRulesOptions): CssRule[] {
-    return effectiveRules(styleRules, options).flatMap(({ properties, params }) => renderRules(properties, params, options.tokens));
-}
-
-/**
- * Gets the values on a fill of the style rules of a component, each with its fill, for the CSS of the tokens, see {@link onFillCSS}.
- *
- * @param styleRules - The style rules of the component
- * @param options - The treatments the rules refer to, the structure, the CSS selectors, and the treatments the states apply
- * @returns The values on a fill
- *
- * @public
- */
-export function styleRulesOnFills(
-    styleRules: StyleRules,
-    options: Pick<StyleRulesOptions, "treatments" | "structure" | "selectors" | "anatomyTreatments">
-): OnFillWithFill[] {
-    return effectiveRules(styleRules, options).flatMap(({ properties }) => onFillsOf(properties));
+export function renderStyleRules(styleRules: StyleRules, options: StyleRulesOptions): RenderedRules {
+    const rules = effectiveRules(styleRules, options);
+    const parents = parentsOf(options.structure);
+    const fillRules = fillRulesOf(rules, options.tokens);
+    const rendered = rules.map(rule => renderRule(rule, options.tokens, options.selectors, parents, fillRules));
+    return {
+        rules: rendered.flatMap(({ rules }) => rules),
+        onFills: uniqueOnFills(rendered.flatMap(({ onFills }) => onFills)),
+    };
 }

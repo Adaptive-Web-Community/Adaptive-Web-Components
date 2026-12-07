@@ -2172,14 +2172,6 @@
     "name": "color.focusStroke.value"
   },
   {
-    "old": "focus-stroke-outer",
-    "name": "color.focusStroke.outer.value"
-  },
-  {
-    "old": "focus-stroke-inner",
-    "name": "color.focusStroke.inner.value"
-  },
-  {
     "old": "density_control-design-unit",
     "name": "density.control.designUnit"
   },
