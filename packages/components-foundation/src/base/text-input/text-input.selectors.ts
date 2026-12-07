@@ -19,7 +19,8 @@ export const textInputConditionSelectors = {
 
 /**
  * Web platform interactivity of the components that include {@link textInputDocumentation}: the host isn't the control, so it is
- * disabled when its native control is.
+ * disabled when its native control is. A press uses the same selector as `Interactivity.control`, since holding Space doesn't make the custom
+ * element `:active`.
  *
  * @public
  */

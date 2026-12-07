@@ -835,6 +835,7 @@ export type InteractiveValues<T> = {
 // @public
 export const Interactivity: {
     readonly disabledAttribute: InteractivityDefinition;
+    readonly control: InteractivityDefinition;
     readonly disabledClass: InteractivityDefinition;
     readonly hrefAttribute: InteractivityDefinition;
     readonly always: InteractivityDefinition;

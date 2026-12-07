@@ -6,6 +6,14 @@ describe("Interactivity", () => {
         expect(Interactivity.disabledAttribute).to.deep.equal({ interactive: ":not([disabled])", disabled: "[disabled]" });
     });
 
+    it("should define interactive, disabled, and active for a control that is its host", () => {
+        expect(Interactivity.control).to.deep.equal({
+            interactive: ":not(:disabled, :state(disabled))",
+            disabled: ":is(:disabled, :state(disabled))",
+            active: ":is(:active, :state(active))",
+        });
+    });
+
     it("should define interactive and disabled conditions for a class", () => {
         expect(Interactivity.disabledClass).to.deep.equal({ interactive: ":not(.disabled)", disabled: ".disabled" });
     });

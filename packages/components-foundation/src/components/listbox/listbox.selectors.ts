@@ -1,4 +1,4 @@
-import { type CssSelectorsFor, Focus } from "@adaptive-web/adaptive-ui";
+import { type CssSelectorsFor, Focus, Interactivity } from "@adaptive-web/adaptive-ui";
 import { listboxDocumentation } from "./listbox.documentation.js";
 
 /**
@@ -18,10 +18,6 @@ export const listboxSelectors = {
         label: ".label",
         options: ".options",
     },
-    interactivity: {
-        interactive: ":not(:disabled, :state(disabled))",
-        disabled: ":is(:disabled, :state(disabled))",
-        active: ":is(:active, :state(active))",
-    },
+    interactivity: Interactivity.control,
     focus: Focus.contextChildFocused("options"),
 } satisfies CssSelectorsFor<typeof listboxDocumentation>;

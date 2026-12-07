@@ -919,11 +919,7 @@ export const buttonSelectors: {
     partSelectors: {
         content: string;
     };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-        active: string;
-    };
+    interactivity: InteractivityDefinition;
 };
 
 // @public
@@ -1464,11 +1460,7 @@ export const checkboxSelectors: {
         control: string;
         label: string;
     };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-        active: string;
-    };
+    interactivity: InteractivityDefinition;
     focus: FocusDefinition<any>;
     cursor: false;
 };
@@ -2328,11 +2320,7 @@ export const listboxSelectors: {
         label: string;
         options: string;
     };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-        active: string;
-    };
+    interactivity: InteractivityDefinition;
     focus: FocusDefinition<CssPartSelectors>;
 };
 
@@ -3176,11 +3164,7 @@ export const pickerSelectors: {
         listbox: string;
         status: string;
     };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-        active: string;
-    };
+    interactivity: InteractivityDefinition;
     focus: FocusDefinition<CssPartSelectors>;
 };
 
@@ -3683,11 +3667,7 @@ export const radioSelectors: {
         control: string;
         label: string;
     };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-        active: string;
-    };
+    interactivity: InteractivityDefinition;
     focus: FocusDefinition<any>;
     cursor: false;
 };
@@ -4084,11 +4064,7 @@ export const selectSelectors: {
         indicator: string;
         listbox: string;
     };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-        active: string;
-    };
+    interactivity: InteractivityDefinition;
     focus: FocusDefinition<CssPartSelectors>;
 };
 
@@ -4490,11 +4466,7 @@ export const sliderSelectors: {
         thumbContainer: string;
         thumb: string;
     };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-        active: string;
-    };
+    interactivity: InteractivityDefinition;
     focus: FocusDefinition<any>;
 };
 
@@ -4651,11 +4623,7 @@ export const switchSelectors: {
         switch: string;
         thumb: string;
     };
-    interactivity: {
-        interactive: string;
-        disabled: string;
-        active: string;
-    };
+    interactivity: InteractivityDefinition;
     focus: FocusDefinition<any>;
     cursor: false;
 };

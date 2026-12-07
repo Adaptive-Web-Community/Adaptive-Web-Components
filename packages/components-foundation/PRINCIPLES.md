@@ -286,7 +286,7 @@ applies them too, or says here why it doesn't. The decisions that cross packages
     The appearance is Adaptive UI's.
     Used by: all.
 45. **Interactive states are selected as the element has them**: `:disabled` and `:state(disabled)` for a control, and
-    `:is(:active, :state(active))` for a press by the keyboard.
+    `:is(:active, :state(active))` for a press by the keyboard. A control that is its host uses Adaptive UI's `Interactivity.control`.
     Used by: Button, Checkbox, Switch, Radio, Text Field, Text Area, Number Field, Search (the control's `:disabled` and
     `:state(disabled)`, with `:state(disabled)` for a radio its group disables), Radio Group (`:disabled`, for its label), Select, Picker,
     Menu Item (`:state(disabled)`, since it stays focusable), Slider.

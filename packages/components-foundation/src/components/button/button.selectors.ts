@@ -1,4 +1,4 @@
-import { type CssSelectorsFor } from "@adaptive-web/adaptive-ui";
+import { type CssSelectorsFor, Interactivity } from "@adaptive-web/adaptive-ui";
 import { buttonDocumentation } from "./button.documentation.js";
 
 /**
@@ -22,9 +22,5 @@ export const buttonSelectors = {
     partSelectors: {
         content: ".content",
     },
-    interactivity: {
-        interactive: ":not(:disabled, :state(disabled))",
-        disabled: ":is(:disabled, :state(disabled))",
-        active: ":is(:active, :state(active))",
-    },
+    interactivity: Interactivity.control,
 } satisfies CssSelectorsFor<typeof buttonDocumentation>;

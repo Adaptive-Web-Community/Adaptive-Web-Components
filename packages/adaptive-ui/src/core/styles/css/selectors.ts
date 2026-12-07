@@ -99,6 +99,20 @@ export const Interactivity = {
     } as InteractivityDefinition,
 
     /**
+     * Interactive, disabled, and pressed as a control that is its host.
+     *
+     * @remarks
+     * Disabled is `:disabled`, which a disabled fieldset sets too, with `:state(disabled)`, which a group that disables its controls sets.
+     * Pressed is `:active` with `:state(active)`, since holding Space doesn't make a custom element `:active`. `:state()` matches nothing on
+     * an element that never sets that custom state, so a built-in element only pays for the longer selector.
+     */
+    control: {
+        interactive: ":not(:disabled, :state(disabled))",
+        disabled: ":is(:disabled, :state(disabled))",
+        active: ":is(:active, :state(active))",
+    } as InteractivityDefinition,
+
+    /**
      * Interactive or disabled from a `disabled` class.
      */
     disabledClass: {
@@ -290,7 +304,9 @@ export interface CssSelectors<
     readonly partSelectors: TParts;
 
     /**
-     * Selectors for interactive, hover, active, focus, and disabled.
+     * Selectors for interactive, hover, active, focus, and disabled. The presets of {@link Interactivity} are the common patterns:
+     * {@link Interactivity.disabledAttribute}, {@link Interactivity.control}, {@link Interactivity.disabledClass},
+     * {@link Interactivity.hrefAttribute}, {@link Interactivity.always}, and {@link Interactivity.never}.
      */
     readonly interactivity?: InteractivityDefinition;
 

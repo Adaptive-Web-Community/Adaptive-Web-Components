@@ -1,4 +1,4 @@
-import { type CssSelectorsFor, Focus } from "@adaptive-web/adaptive-ui";
+import { type CssSelectorsFor, Focus, Interactivity } from "@adaptive-web/adaptive-ui";
 import { checkableConditionSelectors } from "../../base/checkable/checkable.selectors.js";
 import { checkboxDocumentation } from "./checkbox.documentation.js";
 
@@ -18,11 +18,7 @@ export const checkboxSelectors = {
         control: ".control",
         label: ".label",
     },
-    interactivity: {
-        interactive: ":not(:disabled, :state(disabled))",
-        disabled: ":is(:disabled, :state(disabled))",
-        active: ":is(:active, :state(active))",
-    },
+    interactivity: Interactivity.control,
     focus: Focus.contextFocused(),
     cursor: false,
 } satisfies CssSelectorsFor<typeof checkboxDocumentation>;

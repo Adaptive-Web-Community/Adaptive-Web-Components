@@ -1,4 +1,4 @@
-import { type CssSelectorsFor, Focus } from "@adaptive-web/adaptive-ui";
+import { type CssSelectorsFor, Focus, Interactivity } from "@adaptive-web/adaptive-ui";
 import { labelledConditionSelectors } from "../../base/labelled/labelled.selectors.js";
 import { pickerDocumentation } from "./picker.documentation.js";
 
@@ -31,10 +31,6 @@ export const pickerSelectors = {
         listbox: ".listbox",
         status: ".status",
     },
-    interactivity: {
-        interactive: ":not(:disabled, :state(disabled))",
-        disabled: ":is(:disabled, :state(disabled))",
-        active: ":is(:active, :state(active))",
-    },
+    interactivity: Interactivity.control,
     focus: Focus.partWithin("root", "control"),
 } satisfies CssSelectorsFor<typeof pickerDocumentation>;

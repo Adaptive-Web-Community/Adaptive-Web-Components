@@ -1,4 +1,4 @@
-import { type CssSelectorsFor, Focus } from "@adaptive-web/adaptive-ui";
+import { type CssSelectorsFor, Focus, Interactivity } from "@adaptive-web/adaptive-ui";
 import { labelledConditionSelectors } from "../../base/labelled/labelled.selectors.js";
 import { selectDocumentation } from "./select.documentation.js";
 
@@ -22,10 +22,6 @@ export const selectSelectors = {
         indicator: ".indicator",
         listbox: ".listbox",
     },
-    interactivity: {
-        interactive: ":not(:disabled, :state(disabled))",
-        disabled: ":is(:disabled, :state(disabled))",
-        active: ":is(:active, :state(active))",
-    },
+    interactivity: Interactivity.control,
     focus: Focus.partFocused("control"),
 } satisfies CssSelectorsFor<typeof selectDocumentation>;
