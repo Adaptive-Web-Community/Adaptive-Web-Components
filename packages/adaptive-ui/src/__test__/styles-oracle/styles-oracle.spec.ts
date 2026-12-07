@@ -398,7 +398,7 @@ const capabilities: Capability[] = [
         file: "json/stress-on-fill.css",
         includes: [
             ".stress-on-fill .label { background: var(--color-accent-fill-subtle); color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle);",
-            ".stress-on-fill:not([disabled]) .label:hover { background: var(--color-accent-fill-subtle-hover); color: var( --color-critical-stroke-readable-on-color-accent-fill-subtle-hover );",
+            ".stress-on-fill:not([disabled]) .label:hover { background: var(--color-accent-fill-subtle-hover); color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-hover);",
         ],
     },
     {

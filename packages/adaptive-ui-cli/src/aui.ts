@@ -168,6 +168,11 @@ async function readJsonAnatomyWithImports(jsonPath: string): Promise<Serializabl
     return jsonData;
 }
 
+/** Puts a custom property Prettier split across lines back on one line, leaving every other break as formatted. */
+function customPropertiesOnOneLine(css: string): string {
+    return css.replace(/var\(\s*([^)]*?)\s*\)/g, (_, name: string) => `var(${name.trim()})`);
+}
+
 function createGeneratedStylesheetHeader(inFilePath: string, outFilePath: string): string {
     const sourcePath = path.relative(path.dirname(outFilePath), inFilePath);
 
@@ -180,7 +185,7 @@ async function compileStylesheet(
     outFilePath: string,
 ): Promise<string> {
     const compiled = compileStyleRulesToCss(styles, context);
-    const formatted = await prettier.format(compiled, { filepath: outFilePath });
+    const formatted = customPropertiesOnOneLine(await prettier.format(compiled, { filepath: outFilePath }));
     const minified = await mergeCSSRules(formatted);
 
     return createGeneratedStylesheetHeader(inFilePath, outFilePath) + minified;
