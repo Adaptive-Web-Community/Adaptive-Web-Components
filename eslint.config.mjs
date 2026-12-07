@@ -81,6 +81,19 @@ export default defineConfig(
             "no-unexpected-multiline": "off",
             "@typescript-eslint/no-unused-vars": ["warn", { args: "none" }],
             "@typescript-eslint/no-explicit-any": "off",
+            // Uses of `@deprecated` are a warning until the remaining callers are updated. The beta shims, the JSON anatomy, and the CLI still call them, so they are excluded below.
+            "@typescript-eslint/no-deprecated": "warn",
+        },
+    },
+    {
+        files: [
+            "**/deprecated.ts",
+            "packages/adaptive-ui/src/core/styles/anatomy.ts",
+            "packages/adaptive-ui/src/core/compile/json-anatomy.ts",
+            "packages/adaptive-ui-cli/**/*.ts",
+        ],
+        rules: {
+            "@typescript-eslint/no-deprecated": "off",
         },
     },
     {

@@ -250,20 +250,15 @@ function resolveTarget(target: StyleRuleTarget | undefined, selectors: CssSelect
     };
 }
 
-// The treatment of a rule, with the treatments it refers to, after those it gives by the deprecated name `styles`.
+// The treatment of a rule: the treatments it refers to, resolved, and the properties it sets.
 function treatmentOf(rule: StyleRule, resolve: TreatmentResolver): Treatment {
-    const styles: readonly Treatment[] = rule.styles === undefined ? [] : isTreatmentList(rule.styles) ? rule.styles : [rule.styles];
     const treatments = (rule.treatments ?? []).map(treatment => (isWrittenInPlace(treatment) ? treatment : resolve(treatment)));
-    return { treatments: [...styles, ...treatments], properties: rule.properties };
+    return { treatments, properties: rule.properties };
 }
 
 // A treatment written in place isn't a ref; a ref to a treatment token, and to a group that stands for its root, is.
 function isWrittenInPlace(treatment: TreatmentRef | Treatment): treatment is Treatment {
     return !isRef(treatment);
-}
-
-function isTreatmentList(styles: Treatment | readonly Treatment[]): styles is readonly Treatment[] {
-    return Array.isArray(styles);
 }
 
 // A rule with its properties, its target resolved through the CSS selectors, and the id of its part: none for the context, `*` for every part.

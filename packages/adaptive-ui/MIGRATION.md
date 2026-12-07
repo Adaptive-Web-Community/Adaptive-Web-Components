@@ -248,8 +248,8 @@ The sets (`accentFillStealth` and the other 83), the deltas (`fillStealthRestDel
 `reference/deprecated.ts`, each the token of the table above in the library that Adaptive UI creates, which is extended with the outer and inner focus strokes of 0.14.
 What a token is has changed, see the typography tokens.
 
-`blackOrWhiteByContrast` and `blackOrWhiteByContrastSet`, and the recipes of `colorRecipes` that call them, are deprecated: use the end of a palette (`endDeltaColorSet`),
-which reads the context in each state.
+`blackOrWhiteByContrast` and `blackOrWhiteByContrastSet` are deprecated: use the end of a palette (`endDeltaColorSet`), which reads the context in each state.
+They are not recipes of `colorRecipes`. The deprecated focus-stroke tokens still call `blackOrWhiteByContrast`.
 
 Not exported, with what to use: the token of a state of a set (`accentFillStealthRest`, `Hover`, and so on: use `accentFillStealth.$value.rest`, or the property `--<name>-<state>` in CSS), and the recipes
 (`accentFillStealthRecipe` and the others, `blackOrWhiteDiscernibleRecipe`, `blackOrWhiteReadableRecipe`, and `createTokenColorRecipeAccent` and the others).
@@ -423,8 +423,7 @@ refer to the token. A part under a fill that named it, like `onFill(color.neutra
 The 99 `...Styles` of `reference/modules.ts` are exported from `reference/deprecated.ts`, each the treatment of the reference library that it
 was (`treatmentAt(library, name)`), and `StyleNameMapping` is the map of 0.14, to those names. `StyleModuleTarget` and `StyleModuleEvaluateParameters` are `StyleRuleTarget` and
 `SelectorParameters`, and the type `Styles` is `Treatment`. `Styles.fromProperties(properties, name)` and `Styles.compose(treatments,
-properties, name)` make a treatment. A rule's `styles` (one treatment or a list) is applied before its `treatments`, and an anatomy written as
-JSON may name its treatments in `styles`.
+properties, name)` make a treatment. A rule's `styles` is not applied. An anatomy written as JSON may still name its treatments in `styles`, and those are read as its `treatments`, before the treatments it names there.
 
 Not exported, with what to use: `Styles.Shared` (the library), `Styles.fromDeclaration` and `StyleDeclaration` (a rule),
 `Fill` (a ref to the token, made on its fill), `convertStylesToFocusState`, and `ElementStylesRenderer` (`renderStyleRules`).
