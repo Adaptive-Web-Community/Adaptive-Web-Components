@@ -4,14 +4,14 @@
 
 ```ts
 
-import { accordionDocumentation } from '@adaptive-web/components-foundation';
 import { AccordionElement } from '@adaptive-web/components-foundation';
 import { AccordionExpandMode } from '@adaptive-web/components-foundation';
-import { accordionItemDocumentation } from '@adaptive-web/components-foundation';
 import { AccordionItemElement } from '@adaptive-web/components-foundation';
 import { AccordionItemParts } from '@adaptive-web/components-foundation';
 import { AccordionItemSlots } from '@adaptive-web/components-foundation';
-import { AnatomyTreatments } from '@adaptive-web/adaptive-ui';
+import { AccordionItemStatics as AccordionItemStatics_2 } from '@adaptive-web/components-foundation';
+import { accordionItemStyleRules } from '@adaptive-web/components-foundation';
+import { accordionStyleRules } from '@adaptive-web/components-foundation';
 import { anchorDocumentation } from '@adaptive-web/components-foundation';
 import { AnchorElement } from '@adaptive-web/components-foundation';
 import { AnchorParts } from '@adaptive-web/components-foundation';
@@ -31,8 +31,8 @@ import { BreadcrumbItemParts } from '@adaptive-web/components-foundation';
 import { BreadcrumbItemSlots } from '@adaptive-web/components-foundation';
 import { BreadcrumbParts } from '@adaptive-web/components-foundation';
 import { BreadcrumbSlots } from '@adaptive-web/components-foundation';
-import { buttonDocumentation } from '@adaptive-web/components-foundation';
 import { ButtonElement } from '@adaptive-web/components-foundation';
+import { buttonStyleRules } from '@adaptive-web/components-foundation';
 import { ButtonType } from '@adaptive-web/components-foundation';
 import { calendarDocumentation } from '@adaptive-web/components-foundation';
 import { CalendarElement } from '@adaptive-web/components-foundation';
@@ -43,7 +43,10 @@ import type { CheckableElement } from '@adaptive-web/components-foundation';
 import { CheckboxController } from '@adaptive-web/components-foundation';
 import { checkboxDocumentation } from '@adaptive-web/components-foundation';
 import { CheckboxElement } from '@adaptive-web/components-foundation';
+import { componentBaseStyles } from '@adaptive-web/components-foundation';
+import { ComponentComposition } from '@adaptive-web/components-foundation';
 import { ComposableStyles } from '@microsoft/fast-element';
+import { Constructable } from '@microsoft/fast-element';
 import { CSSDirective } from '@microsoft/fast-element';
 import { CssSelectors } from '@adaptive-web/adaptive-ui';
 import { dataGridCellDocumentation } from '@adaptive-web/components-foundation';
@@ -55,6 +58,8 @@ import { dataGridRowDocumentation } from '@adaptive-web/components-foundation';
 import { DataGridRowElement } from '@adaptive-web/components-foundation';
 import { DataGridRowType } from '@adaptive-web/components-foundation';
 import { DataGridSelectionMode } from '@adaptive-web/components-foundation';
+import { DesignSystem as DesignSystem_2 } from '@adaptive-web/components-foundation';
+import { DesignSystemOptions } from '@adaptive-web/components-foundation';
 import { DialogClosedBy } from '@adaptive-web/components-foundation';
 import { dialogDocumentation } from '@adaptive-web/components-foundation';
 import { DialogElement } from '@adaptive-web/components-foundation';
@@ -67,7 +72,6 @@ import { FASTElementDefinition } from '@microsoft/fast-element';
 import type { FormControlElement } from '@adaptive-web/components-foundation';
 import { HeadingLevel } from '@adaptive-web/components-foundation';
 import { HTMLDirective } from '@microsoft/fast-element';
-import { Library } from 'design-token-library';
 import { listboxDocumentation } from '@adaptive-web/components-foundation';
 import { ListboxElement } from '@adaptive-web/components-foundation';
 import { listboxOptionDocumentation } from '@adaptive-web/components-foundation';
@@ -124,6 +128,7 @@ import { SliderSlots } from '@adaptive-web/components-foundation';
 import { Structure } from '@adaptive-web/adaptive-ui';
 import { StyleRules } from '@adaptive-web/adaptive-ui';
 import { StyleRulesFor } from '@adaptive-web/adaptive-ui';
+import { svgIconStyles } from '@adaptive-web/components-foundation';
 import { SwitchController } from '@adaptive-web/components-foundation';
 import { switchDocumentation } from '@adaptive-web/components-foundation';
 import { SwitchElement } from '@adaptive-web/components-foundation';
@@ -162,6 +167,7 @@ import { treeViewDocumentation } from '@adaptive-web/components-foundation';
 import { TreeViewElement } from '@adaptive-web/components-foundation';
 import { ValuesOf } from '@adaptive-web/components-foundation';
 import { ViewTemplate } from '@microsoft/fast-element';
+import { visuallyHidden } from '@adaptive-web/components-foundation';
 
 // @public
 export class Accordion extends FASTElement implements AccordionElement {
@@ -184,13 +190,13 @@ export const accordionAestheticStyles: ElementStyles;
 // @public
 export class AccordionItem extends FASTElement implements AccordionItemElement {
     collapsible: boolean;
+    // (undocumented)
+    connectedCallback(): void;
     disabled: boolean;
-    // @internal
-    expandButton?: HTMLButtonElement;
+    // (undocumented)
+    disconnectedCallback(): void;
     expanded: boolean;
     focus(options?: FocusOptions): void;
-    // @internal (undocumented)
-    handleClick(): void;
     headingLevel: HeadingLevel;
 }
 
@@ -210,8 +216,7 @@ export const AccordionItemStatics: {
 // @public (undocumented)
 export type AccordionItemStatics = ValuesOf<typeof AccordionItemStatics>;
 
-// @public
-export const accordionItemStyleRules: StyleRulesFor<typeof accordionItemDocumentation>;
+export { accordionItemStyleRules }
 
 // @public
 export const accordionItemTemplate: (ds: DesignSystem) => ElementViewTemplate<AccordionItem>;
@@ -219,8 +224,7 @@ export const accordionItemTemplate: (ds: DesignSystem) => ElementViewTemplate<Ac
 // @public
 export const accordionItemTemplateStyles: ElementStyles;
 
-// @public
-export const accordionStyleRules: StyleRulesFor<typeof accordionDocumentation>;
+export { accordionStyleRules }
 
 // @public
 export const accordionTemplate: (ds: DesignSystem) => ElementViewTemplate<Accordion>;
@@ -500,8 +504,7 @@ export class Button extends FASTElement implements ButtonElement {
 // @public
 export const buttonAestheticStyles: ElementStyles;
 
-// @public
-export const buttonStyleRules: StyleRulesFor<typeof buttonDocumentation>;
+export { buttonStyleRules }
 
 // @public
 export const buttonTemplate: (ds: DesignSystem) => ElementViewTemplate<Button>;
@@ -652,11 +655,10 @@ export interface ColumnDefinition {
     title?: string;
 }
 
-// @public
-export const componentBaseStyles = "\n    :host([hidden]) {\n        display: none !important;\n    }\n\n    :host {\n        box-sizing: border-box;\n    }\n\n    *, *:before, *:after {\n        box-sizing: inherit;\n    }\n";
+export { componentBaseStyles }
 
 // @public
-export type ComponentDefinition = Promise<FASTElementDefinition> | ((ds: DesignSystem) => Promise<FASTElementDefinition>);
+export type ComponentDefinition = (ds: DesignSystem) => Promise<FASTElementDefinition>;
 
 // @public
 export type ComponentStatics = AccordionItemStatics | BreadcrumbItemStatics | CalendarStatics | CheckboxStatics | MenuItemStatics | NumberFieldStatics | PickerStatics | RadioStatics | SelectStatics | TreeItemStatics;
@@ -665,7 +667,7 @@ export type ComponentStatics = AccordionItemStatics | BreadcrumbItemStatics | Ca
 export function composeAccordion(ds: DesignSystem, options?: ComposeOptions<Accordion>): Promise<FASTElementDefinition<typeof Accordion>>;
 
 // @public (undocumented)
-export function composeAccordionItem(ds: DesignSystem, options?: ComposeOptions<AccordionItem, AccordionItemStatics>): Promise<FASTElementDefinition<typeof AccordionItem>>;
+export function composeAccordionItem(ds: DesignSystem, options?: ComposeOptions<AccordionItem, AccordionItemStatics_2>): Promise<FASTElementDefinition<typeof AccordionItem>>;
 
 // @public (undocumented)
 export function composeAnchor(ds: DesignSystem, options?: ComposeOptions<Anchor>): Promise<FASTElementDefinition<typeof Anchor>>;
@@ -907,23 +909,11 @@ export const dataGridTemplateStyles: ElementStyles;
 export const density: CSSDirective;
 
 // @public
-export class DesignSystem {
-    constructor(_prefix: string, _registry?: CustomElementRegistry, _statics?: ElementStaticMap, _library?: Library.Library<any>, _anatomyTreatments?: AnatomyTreatments);
-    adoptTokenStyles(target?: Document | ShadowRoot, scope?: Library.Library<any>): void;
-    get anatomyTreatments(): AnatomyTreatments;
+export class DesignSystem extends DesignSystem_2<ComponentStatics, StaticallyComposableHTML> {
     assembleStyles(defaultStyles: ComposableStyles[], structure?: Structure, selectors?: CssSelectors, options?: ComposeOptions<any>): ElementStyles;
-    configure(options: PartialDesignSystem): this;
+    compose<TType extends Constructable<HTMLElement>, TStatics extends ComponentStatics = never>(type: TType, composition: ComponentComposition<TStatics>, template: (ds: DesignSystem) => ElementViewTemplate<InstanceType<TType>, any>, options?: ComposeOptions<InstanceType<TType>, TStatics>): Promise<FASTElementDefinition<TType>>;
     defineComponents(components: Record<string, ComponentDefinition>): Promise<void>;
-    get library(): Library.Library<any, any>;
-    // (undocumented)
-    get prefix(): string;
-    // (undocumented)
-    get registry(): CustomElementRegistry;
-    removeTokenStyles(target: Document | ShadowRoot): void;
-    // (undocumented)
-    get statics(): ElementStaticMap;
-    tokenStyles(selector: string, scope?: Library.Library<any>): string;
-    withPrefix(prefix: string): this;
+    protected enqueue(work: () => void): void;
 }
 
 // @public
@@ -1236,7 +1226,7 @@ export const numberFieldTemplate: (ds: DesignSystem) => ElementViewTemplate<Numb
 export const numberFieldTemplateStyles: ElementStyles;
 
 // @public
-export type PartialDesignSystem = Partial<DesignSystem>;
+export type PartialDesignSystem = DesignSystemOptions<ComponentStatics, StaticallyComposableHTML>;
 
 // @public
 export class Picker extends BaseFormControl implements PickerElement {
@@ -1651,8 +1641,7 @@ export type StaticallyComposableHTML<TSource = any, TParent = any> = string | HT
 // @public
 export function staticallyCompose<TSource = any, TParent = any>(item: StaticallyComposableHTML<TSource, TParent>): CaptureType<TSource, TParent>;
 
-// @public
-export const svgIconStyles = "\n    .stroked {\n        stroke: currentcolor;\n        stroke-linecap: round;\n        stroke-linejoin: round;\n        stroke-width: 1px;\n    }\n";
+export { svgIconStyles }
 
 // @public
 export class Switch extends BaseCheckable<SwitchController> implements SwitchElement {
@@ -1956,8 +1945,7 @@ export const treeViewTemplate: (ds: DesignSystem) => ElementViewTemplate<TreeVie
 // @public
 export const treeViewTemplateStyles: ElementStyles;
 
-// @public
-export const visuallyHidden = "\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    margin: -1px;\n    padding: 0;\n    overflow: hidden;\n    clip-path: inset(50%);\n    white-space: nowrap;\n    border: 0;\n";
+export { visuallyHidden }
 
 // (No @packageDocumentation comment for this package)
 

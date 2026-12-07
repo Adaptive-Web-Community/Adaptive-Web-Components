@@ -4,9 +4,23 @@
 
 ```ts
 
+import { AnatomyTreatments } from '@adaptive-web/adaptive-ui';
 import { CssPartSelectors } from '@adaptive-web/adaptive-ui';
+import { CssSelectors } from '@adaptive-web/adaptive-ui';
 import { FocusDefinition } from '@adaptive-web/adaptive-ui';
+import { InteractiveState } from '@adaptive-web/adaptive-ui';
 import { InteractivityDefinition } from '@adaptive-web/adaptive-ui';
+import { Library } from 'design-token-library';
+import { ReferenceLibraryTokens } from '@adaptive-web/adaptive-ui/reference';
+import { Structure } from '@adaptive-web/adaptive-ui';
+import { StyleRules } from '@adaptive-web/adaptive-ui';
+import { StyleRulesFor } from '@adaptive-web/adaptive-ui';
+
+// @public
+export const accordionAestheticStyles = "";
+
+// @public
+export const accordionComposition: ComponentComposition;
 
 // @public
 export interface AccordionContract {
@@ -69,12 +83,10 @@ export const AccordionExpandMode: {
 export type AccordionExpandMode = (typeof AccordionExpandMode)[keyof typeof AccordionExpandMode];
 
 // @public
-export class AccordionItemController {
-    constructor(host: AccordionItemElement, root: () => ParentNode | null);
-    connect(): void;
-    disconnect(): void;
-    focus(options?: FocusOptions): void;
-}
+export const accordionItemAestheticStyles: string;
+
+// @public
+export const accordionItemComposition: ComponentComposition<AccordionItemStatics>;
 
 // @public
 export interface AccordionItemContract {
@@ -82,6 +94,14 @@ export interface AccordionItemContract {
     disabled: boolean;
     expanded: boolean;
     headingLevel: number;
+}
+
+// @public
+export class AccordionItemController {
+    constructor(host: AccordionItemElement, root: () => ParentNode | null);
+    connect(): void;
+    disconnect(): void;
+    focus(options?: FocusOptions): void;
 }
 
 // @public
@@ -194,6 +214,21 @@ export const AccordionItemSlots: {
 };
 
 // @public
+export const AccordionItemStatics: {
+    readonly collapsed: "accordion-item-collapsed-icon";
+    readonly expanded: "accordion-item-expanded-icon";
+};
+
+// @public (undocumented)
+export type AccordionItemStatics = ValuesOf<typeof AccordionItemStatics>;
+
+// @public
+export const accordionItemStyleRules: StyleRulesFor<typeof accordionItemDocumentation>;
+
+// @public
+export const accordionItemTemplateStyles = "\n    :host {\n        display: flex;\n        flex-direction: column;\n    }\n\n    .heading {\n        display: flex;\n        position: relative;\n        align-items: center;\n        z-index: 2;\n    }\n\n    .button {\n        border: none;\n        background: none;\n        text-align: left;\n        flex-grow: 1;\n        padding: unset;\n        outline: none;\n        cursor: pointer;\n        font: inherit;\n    }\n\n    .button::before {\n        content: \"\";\n        position: absolute;\n        top: 0;\n        left: 0;\n        right: 0;\n        bottom: 0;\n        z-index: 1;\n        cursor: pointer;\n    }\n\n    .icon {\n        display: flex;\n        align-items: center;\n        justify-content: center;\n        pointer-events: none;\n    }\n\n    slot[name$=\"-icon\"] * {\n        display: flex;\n    }\n\n    ::slotted([slot=\"start\"]),\n    ::slotted([slot=\"end\"]) {\n        display: flex;\n        align-items: center;\n        justify-content: center;\n    }\n\n    ::slotted([slot=\"start\"]) {\n        order: -1;\n    }\n\n    .panel {\n        display: flex;\n    }\n\n    .panel[hidden] {\n        display: none;\n    }\n\n    :host([disabled]) .button::before {\n        cursor: not-allowed;\n    }\n";
+
+// @public
 export const accordionSelectors: {
     conditionSelectors: {
         expandMode: {
@@ -209,6 +244,12 @@ export const accordionSelectors: {
 export const AccordionSlots: {
     readonly default: "";
 };
+
+// @public
+export const accordionStyleRules: StyleRulesFor<typeof accordionDocumentation>;
+
+// @public
+export const accordionTemplateStyles = "\n    :host {\n        display: flex;\n        flex-direction: column;\n    }\n";
 
 // @public
 export interface AnchorContract extends ContentLabelledContract {
@@ -711,6 +752,12 @@ export const BreadcrumbSlots: {
 };
 
 // @public
+export const buttonAestheticStyles = "";
+
+// @public
+export const buttonComposition: ComponentComposition;
+
+// @public
 export interface ButtonContract extends ContentLabelledContract {
     disabled: boolean;
     type: ButtonType;
@@ -885,6 +932,12 @@ export const ButtonSlots: {
     readonly start: "start";
     readonly end: "end";
 };
+
+// @public
+export const buttonStyleRules: StyleRulesFor<typeof buttonDocumentation>;
+
+// @public
+export const buttonTemplateStyles = "\n    :host {\n        display: inline-flex;\n        align-items: center;\n        justify-content: center;\n        white-space: nowrap;\n    }\n\n    ::slotted([slot=\"start\"]),\n    ::slotted([slot=\"end\"]) {\n        display: flex;\n    }\n\n    :host(:not(:disabled)) {\n        cursor: pointer;\n    }\n\n    :host([hide-label]) .content {\n        \n    position: absolute;\n    width: 1px;\n    height: 1px;\n    margin: -1px;\n    padding: 0;\n    overflow: hidden;\n    clip-path: inset(50%);\n    white-space: nowrap;\n    border: 0;\n\n    }\n";
 
 // @public
 export const ButtonType: {
@@ -1443,6 +1496,18 @@ export const chevronUpIcon: string;
 export function collapsedText(element: Element): string;
 
 // @public
+export const componentBaseStyles = "\n    :host([hidden]) {\n        display: none !important;\n    }\n\n    :host {\n        box-sizing: border-box;\n    }\n\n    *, *:before, *:after {\n        box-sizing: inherit;\n    }\n";
+
+// @public
+export interface ComponentComposition<TStatics extends string = never> {
+    readonly name: string;
+    readonly selectors: CssSelectors;
+    readonly statics?: readonly TStatics[];
+    readonly structure: Structure;
+    readonly styles: readonly string[];
+}
+
+// @public
 export const contentLabelledConditionSelectors: {
     hideLabel: string;
 };
@@ -1737,6 +1802,37 @@ export const dataGridSelectors: {
 
 // @public
 export type DefaultAria = Partial<ARIAMixin>;
+
+// @public
+export class DesignSystem<TKey extends string = string, TStatic = unknown> {
+    constructor(_prefix: string, _registry?: CustomElementRegistry, _statics?: Map<TKey, TStatic>, _library?: Library.Library<any>, _anatomyTreatments?: AnatomyTreatments);
+    protected addStatics<TStatics extends TKey>(composition: ComponentComposition<TStatics>, statics?: Partial<Record<TStatics, TStatic>>): void;
+    adoptTokenStyles(target?: Document | ShadowRoot, scope?: Library.Library<any>): void;
+    get anatomyTreatments(): AnatomyTreatments;
+    configure(options: DesignSystemOptions<TKey, TStatic>): this;
+    protected elementName(composition: ComponentComposition<any>): string;
+    protected enqueue(work: () => void): void;
+    get library(): Library.Library<any, any>;
+    // (undocumented)
+    get prefix(): string;
+    // (undocumented)
+    get registry(): CustomElementRegistry;
+    removeTokenStyles(target: Document | ShadowRoot): void;
+    renderStyles(structure?: Structure, selectors?: CssSelectors, styleRules?: StyleRules): string;
+    // (undocumented)
+    get statics(): Map<TKey, TStatic>;
+    tokenStyles(selector: string, scope?: Library.Library<any>): string;
+    withPrefix(prefix: string): this;
+}
+
+// @public
+export interface DesignSystemOptions<TKey extends string = string, TStatic = unknown> {
+    readonly anatomyTreatments?: AnatomyTreatments;
+    readonly library?: Library.Library<any>;
+    readonly prefix?: string;
+    readonly registry?: CustomElementRegistry;
+    readonly statics?: Map<TKey, TStatic>;
+}
 
 // @public
 export const DialogClosedBy: {
@@ -4419,6 +4515,9 @@ export class SpacePressController {
 }
 
 // @public
+export const svgIconStyles = "\n    .stroked {\n        stroke: currentcolor;\n        stroke-linecap: round;\n        stroke-linejoin: round;\n        stroke-width: 1px;\n    }\n";
+
+// @public
 export interface SwitchContract extends CheckableContract {
     readOnly: boolean;
     required: boolean;
@@ -5431,6 +5530,12 @@ export function toggleAccordionItem(item: AccordionItemElement): void;
 export function toggleTreeItem(item: TreeItemElement): void;
 
 // @public
+export const tokens: Library.Refs<ReferenceLibraryTokens, ReferenceLibraryTokens>;
+
+// @public
+export function tokenVar(token: Library.Ref<unknown, never>, state?: InteractiveState): string;
+
+// @public
 export interface ToolbarContract {
     // Warning: (ae-forgotten-export) The symbol "ToolbarOrientation" needs to be exported by the entry point index.d.ts
     orientation: ToolbarOrientation;
@@ -5828,6 +5933,9 @@ export const treeViewSelectors: {
 
 // @public
 export type ValuesOf<T> = T[keyof T];
+
+// @public
+export const visuallyHidden = "\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    margin: -1px;\n    padding: 0;\n    overflow: hidden;\n    clip-path: inset(50%);\n    white-space: nowrap;\n    border: 0;\n";
 
 // (No @packageDocumentation comment for this package)
 

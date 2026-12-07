@@ -287,8 +287,8 @@ applies them too, or says here why it doesn't. The decisions that cross packages
     Used by: all.
 45. **Interactive states are selected as the element has them**: `:disabled` and `:state(disabled)` for a control, and
     `:is(:active, :state(active))` for a press by the keyboard.
-    Used by: Button, Checkbox, Switch, Radio, Text Field, Text Area, Number Field, Search (all through AWC's `controlInteractivity`,
-    with `:state(disabled)` for a radio its group disables), Radio Group (`:disabled`, for its label), Select, Picker,
+    Used by: Button, Checkbox, Switch, Radio, Text Field, Text Area, Number Field, Search (the control's `:disabled` and
+    `:state(disabled)`, with `:state(disabled)` for a radio its group disables), Radio Group (`:disabled`, for its label), Select, Picker,
     Menu Item (`:state(disabled)`, since it stays focusable), Slider.
 46. **A number that the styles show is a custom property of the part**, so the styles decide how it is shown.
     Used by: Progress, Progress Ring (`--percent-complete`), Slider (`--slider-position`, placed with logical properties),

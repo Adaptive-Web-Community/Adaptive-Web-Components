@@ -4,28 +4,20 @@
 
 ```ts
 
-import { AccordionAnatomy } from '@adaptive-web/components-foundation';
-import { AccordionConditions } from '@adaptive-web/components-foundation';
 import { AccordionElement } from '@adaptive-web/components-foundation';
 import { AccordionExpandMode } from '@adaptive-web/components-foundation';
-import { AccordionItemAnatomy } from '@adaptive-web/components-foundation';
-import { AccordionItemConditions } from '@adaptive-web/components-foundation';
 import { AccordionItemElement } from '@adaptive-web/components-foundation';
-import { AccordionItemParts } from '@adaptive-web/components-foundation';
 import { AccordionItemStatics } from '@adaptive-web/components-foundation';
-import { AccordionParts } from '@adaptive-web/components-foundation';
-import { ButtonAnatomy } from '@adaptive-web/components-foundation';
-import { ButtonConditions } from '@adaptive-web/components-foundation';
 import { ButtonElement } from '@adaptive-web/components-foundation';
-import { ButtonParts } from '@adaptive-web/components-foundation';
 import { ButtonType } from '@adaptive-web/components-foundation';
-import type { ComponentAnatomy } from '@adaptive-web/adaptive-ui';
 import { ComponentComposition } from '@adaptive-web/components-foundation';
 import { CSSResultGroup } from 'lit';
+import type { CssSelectors } from '@adaptive-web/adaptive-ui';
 import { DesignSystem as DesignSystem_2 } from '@adaptive-web/components-foundation';
 import { HeadingLevel } from '@adaptive-web/components-foundation';
 import { LitElement } from 'lit';
 import { PropertyValues } from 'lit';
+import type { Structure } from '@adaptive-web/adaptive-ui';
 import type { StyleRules } from '@adaptive-web/adaptive-ui';
 import { TemplateResult } from 'lit';
 
@@ -39,10 +31,6 @@ export class Accordion extends LitElement implements AccordionElement {
     // (undocumented)
     protected updated(changed: PropertyValues<this>): void;
 }
-
-export { AccordionAnatomy }
-
-export { AccordionConditions }
 
 // @public
 export const accordionDefinition: ComponentDefinition;
@@ -60,21 +48,13 @@ export class AccordionItem extends LitElement implements AccordionItemElement {
     headingLevel: HeadingLevel;
 }
 
-export { AccordionItemAnatomy }
-
-export { AccordionItemConditions }
-
 // @public
 export const accordionItemDefinition: ComponentDefinition;
-
-export { AccordionItemParts }
 
 export { AccordionItemStatics }
 
 // @public
 export const accordionItemTemplate: (ds: DesignSystem) => (x: AccordionItem) => TemplateResult;
-
-export { AccordionParts }
 
 // @public
 export const accordionTemplate: (ds: DesignSystem) => (x: Accordion) => TemplateResult;
@@ -106,14 +86,8 @@ export class Button extends LitElement implements ButtonElement {
     value: string | null;
 }
 
-export { ButtonAnatomy }
-
-export { ButtonConditions }
-
 // @public
 export const buttonDefinition: ComponentDefinition;
-
-export { ButtonParts }
 
 // @public
 export const buttonTemplate: (ds: DesignSystem) => (x: Button) => TemplateResult;
@@ -145,7 +119,7 @@ export type ComposeOptions<TElement, TStatics extends string = never> = {
 
 // @public
 export class DesignSystem extends DesignSystem_2<ComponentStatics, string> {
-    assembleStyles(defaultStyles: string[], anatomy?: ComponentAnatomy<any, any>, options?: ComposeOptions<any, any>): CSSResultGroup;
+    assembleStyles(defaultStyles: string[], structure?: Structure, selectors?: CssSelectors, options?: ComposeOptions<any, any>): CSSResultGroup;
     // Warning: (ae-forgotten-export) The symbol "LitElementClass" needs to be exported by the entry point index.d.ts
     compose<TType extends LitElementClass, TStatics extends ComponentStatics = never>(type: TType, composition: ComponentComposition<TStatics>, template: (ds: DesignSystem) => (element: InstanceType<TType>) => TemplateResult, options?: ComposeOptions<InstanceType<TType>, TStatics>): ElementDefinition<TType>;
     defineComponents(components: Record<string, ComponentDefinition>): void;
