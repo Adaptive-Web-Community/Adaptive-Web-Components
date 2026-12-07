@@ -275,8 +275,10 @@ export class FigmaPluginNode extends PluginNode {
 
         // Setup interactivity states
         if (this._node.type === "COMPONENT") {
-            const disabled: string | null = this._node.variantProperties ? this._node.variantProperties[disabledVariant]?.toLowerCase() : null;
-            const state: State | undefined = this._node.variantProperties ? this._node.variantProperties[stateVariant] as State : undefined;
+            // A component in a set. Figma still supports this property here; the tag is on the shared mixin, for instances.
+            const variants = (this._node as { readonly variantProperties: { readonly [property: string]: string } | null }).variantProperties;
+            const disabled: string | null = variants ? variants[disabledVariant]?.toLowerCase() : null;
+            const state: State | undefined = variants ? variants[stateVariant] as State : undefined;
             this._state = disabled === "true" ? "Disabled" : state;
         } else if (this._node.type === "INSTANCE") {
             const disabled: string | null = (this._node.componentProperties[disabledVariant]?.value as string)?.toLowerCase();
@@ -831,23 +833,22 @@ export class FigmaPluginNode extends PluginNode {
 
     public async handleManualDarkMode(): Promise<boolean> {
         if (isInstanceNode(this._node)) {
-            if (this._node.variantProperties) {
-                const currentDarkMode = this._node.variantProperties["Dark mode"];
-                if (currentDarkMode) {
-                    const parent = await this.getParent()
-                    if (parent) {
-                        const color = await parent.getEffectiveFillColor();
-                        if (color) {
-                            const containerIsDark = wcagLuminance(color) <= this.darkTarget;
-                            // eslint-disable-next-line max-len
-                            // console.log("handleManualDarkMode", this._node.variantProperties['Dark mode'], "color", color.toStringHexRGB(), "dark", containerIsDark);
-                            const value = variantBooleanHelper(currentDarkMode, containerIsDark);
-                            if (value) {
-                                this._node.setProperties({
-                                    "Dark mode": value,
-                                });
-                                return true;
-                            }
+            const darkMode = this._node.componentProperties["Dark mode"]?.value;
+            const currentDarkMode = typeof darkMode === "string" ? darkMode : undefined;
+            if (currentDarkMode) {
+                const parent = await this.getParent()
+                if (parent) {
+                    const color = await parent.getEffectiveFillColor();
+                    if (color) {
+                        const containerIsDark = wcagLuminance(color) <= this.darkTarget;
+                        // eslint-disable-next-line max-len
+                        // console.log("handleManualDarkMode", this._node.componentProperties["Dark mode"], "color", color.toStringHexRGB(), "dark", containerIsDark);
+                        const value = variantBooleanHelper(currentDarkMode, containerIsDark);
+                        if (value) {
+                            this._node.setProperties({
+                                "Dark mode": value,
+                            });
+                            return true;
                         }
                     }
                 }
@@ -1034,7 +1035,7 @@ export class FigmaPluginNode extends PluginNode {
                                 navigation: "CHANGE_TO",
                                 destinationId: stateComponent.id,
                                 transition: null,
-                                preserveScrollPosition: true,
+                                resetScrollPosition: true,
                             }]
                         }]);
                     }
@@ -1051,7 +1052,7 @@ export class FigmaPluginNode extends PluginNode {
                         navigation: "CHANGE_TO",
                         destinationId: hoverComponent.id,
                         transition: null,
-                        preserveScrollPosition: true,
+                        resetScrollPosition: true,
                     }]
                 }]);
 

@@ -1,7 +1,6 @@
 import { DesignToken, Library, recipes, refs } from "design-token-library";
 import { adaptiveTokenTypes } from "../core/token-equality.js";
 import { Color } from "../core/color/color.js";
-import { blackOrWhiteByContrast, blackOrWhiteByContrastSet } from "../core/color/deprecated.js";
 import { contrastAndDeltaColorSet } from "../core/color/recipes/contrast-and-delta-color-set.js";
 import { contrastColor } from "../core/color/recipes/contrast-color.js";
 import { deltaColorSet } from "../core/color/recipes/delta-color-set.js";
@@ -274,14 +273,6 @@ export const colorRecipes = recipes({
     contrastAndDeltaColorSet,
     idealColorDeltaSet,
     contrastColor,
-    /**
-     * @deprecated Use `endDeltaColorSet`, the end of a palette.
-     */
-    blackOrWhiteByContrast,
-    /**
-     * @deprecated Use `endDeltaColorSet`, the end of a palette.
-     */
-    blackOrWhiteByContrastSet,
     endDeltaColorSet,
     colorSetAsOverlay,
     conditionalColorSet,
