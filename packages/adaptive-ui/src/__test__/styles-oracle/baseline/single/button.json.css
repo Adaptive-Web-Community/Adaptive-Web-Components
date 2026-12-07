@@ -43,9 +43,7 @@
 }
 .button.purpose-normal:disabled {
   background: var(--color-neutral-fill-subtle-disabled);
-  color: var(
-    --color-neutral-stroke-strong-on-color-neutral-fill-subtle-disabled
-  );
+  color: var(--color-neutral-stroke-strong-on-color-neutral-fill-subtle-disabled);
   border-color: var(--color-neutral-stroke-safety-disabled);
 }
 .button.purpose-normal.icon-only {
@@ -114,27 +112,19 @@
 }
 .button.purpose-critical:not(:disabled):focus-visible {
   background: var(--color-critical-fill-readable-focus);
-  color: var(
-    --color-blackOrWhite-readable-on-color-critical-fill-readable-focus
-  );
+  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable-focus);
 }
 .button.purpose-critical:not(:disabled):hover {
   background: var(--color-critical-fill-readable-hover);
-  color: var(
-    --color-blackOrWhite-readable-on-color-critical-fill-readable-hover
-  );
+  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable-hover);
 }
 .button.purpose-critical:not(:disabled):active {
   background: var(--color-critical-fill-readable-active);
-  color: var(
-    --color-blackOrWhite-readable-on-color-critical-fill-readable-active
-  );
+  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable-active);
 }
 .button.purpose-critical:disabled {
   background: var(--color-critical-fill-readable-disabled);
-  color: var(
-    --color-blackOrWhite-readable-on-color-critical-fill-readable-disabled
-  );
+  color: var(--color-blackOrWhite-readable-on-color-critical-fill-readable-disabled);
 }
 .button.purpose-critical.icon-only {
   padding-right: var(--density-control-vertical-padding);

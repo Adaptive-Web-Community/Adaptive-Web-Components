@@ -42,8 +42,6 @@ control {
 }
 :host([disabled]) control {
   background: var(--color-neutral-fill-subtle-disabled);
-  color: var(
-    --color-neutral-stroke-strong-on-color-neutral-fill-subtle-disabled
-  );
+  color: var(--color-neutral-stroke-strong-on-color-neutral-fill-subtle-disabled);
   border-color: var(--color-neutral-stroke-subtle-disabled);
 }

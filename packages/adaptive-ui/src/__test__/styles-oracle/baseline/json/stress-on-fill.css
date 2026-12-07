@@ -25,9 +25,7 @@
 }
 .stress-on-fill[disabled] {
   background: var(--color-accent-fill-subtle-disabled);
-  color: var(
-    --color-accent-stroke-readable-on-color-accent-fill-subtle-disabled
-  );
+  color: var(--color-accent-stroke-readable-on-color-accent-fill-subtle-disabled);
   border-color: var(--color-accent-stroke-safety-disabled);
 }
 .stress-on-fill .label {
@@ -37,27 +35,19 @@
 }
 .stress-on-fill:not([disabled]) .label:focus-visible {
   background: var(--color-accent-fill-subtle-focus);
-  color: var(
-    --color-critical-stroke-readable-on-color-accent-fill-subtle-focus
-  );
+  color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-focus);
 }
 .stress-on-fill:not([disabled]) .label:hover {
   background: var(--color-accent-fill-subtle-hover);
-  color: var(
-    --color-critical-stroke-readable-on-color-accent-fill-subtle-hover
-  );
+  color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-hover);
 }
 .stress-on-fill:not([disabled]) .label:active {
   background: var(--color-accent-fill-subtle-active);
-  color: var(
-    --color-critical-stroke-readable-on-color-accent-fill-subtle-active
-  );
+  color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-active);
 }
 .stress-on-fill[disabled] .label {
   background: var(--color-accent-fill-subtle-disabled);
-  color: var(
-    --color-critical-stroke-readable-on-color-accent-fill-subtle-disabled
-  );
+  color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle-disabled);
 }
 .stress-on-fill .badge {
   color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable);
@@ -70,14 +60,10 @@
   color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable-hover);
 }
 .stress-on-fill:not([disabled]) .badge:active {
-  color: var(
-    --color-blackOrWhite-readable-on-color-accent-fill-readable-active
-  );
+  color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable-active);
 }
 .stress-on-fill[disabled] .badge {
-  color: var(
-    --color-blackOrWhite-readable-on-color-accent-fill-readable-disabled
-  );
+  color: var(--color-blackOrWhite-readable-on-color-accent-fill-readable-disabled);
 }
 .stress-on-fill .icon {
   color: var(--color-neutral-stroke-readable);
