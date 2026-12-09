@@ -7,7 +7,7 @@ import type { DocRef } from "./doc-ref.js";
  */
 export interface DisambiguationEntry extends DocRef {
     /**
-     * Readable label of the related component or pattern, when it isn't the one made from its id (`textArea` is `Text Area`).
+     * Readable label of the related component or pattern. {@link defineDocumentation} writes the one made from the id when this is omitted (`textArea` is `Text Area`).
      */
     readonly label?: string;
 

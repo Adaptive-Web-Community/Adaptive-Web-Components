@@ -10,7 +10,7 @@ export interface Identity {
     readonly id: string;
 
     /**
-     * Readable label, when it isn't the one made from the id (`textField` is `Text Field`).
+     * Readable label. {@link defineDocumentation} writes the one made from the id when this is omitted (`textField` is `Text Field`).
      */
     readonly label?: string;
 

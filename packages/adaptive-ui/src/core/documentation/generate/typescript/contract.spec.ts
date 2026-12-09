@@ -48,6 +48,7 @@ describe("typeScriptContractConvention", () => {
     it("should map kebab-case module basenames to camelCase documentation exports", () => {
         expect(typeScriptContractConvention.documentationExportName("text-field")).to.equal("textFieldDocumentation");
         expect(typeScriptContractConvention.documentationExportName("button")).to.equal("buttonDocumentation");
+        expect(typeScriptContractConvention.generatedFileName("button")).to.equal("button.contract.generated.ts");
     });
 });
 
@@ -203,10 +204,10 @@ describe("generateTypeScriptContractSource", () => {
 
         it("should extend its generated contract, imported from its module, and list only its own properties", () => {
             const source = generateTypeScriptContractSource(textField, {
-                includeModules: { textInput: "../text-input/text-input.generated.js" },
+                includeModules: { textInput: "../text-input/text-input.contract.generated.js" },
             });
 
-            expect(source).to.include('import type { TextInputContract } from "../text-input/text-input.generated.js";');
+            expect(source).to.include('import type { TextInputContract } from "../text-input/text-input.contract.generated.js";');
             expect(source).to.include("export interface TextFieldContract extends TextInputContract {");
             expect(source).to.include("pattern: string;");
             expect(source).to.not.include("required: boolean;");
@@ -214,7 +215,7 @@ describe("generateTypeScriptContractSource", () => {
 
         it("should have the included slots in its slot names", () => {
             const source = generateTypeScriptContractSource(textField, {
-                includeModules: { textInput: "../text-input/text-input.generated.js" },
+                includeModules: { textInput: "../text-input/text-input.contract.generated.js" },
             });
 
             expect(source).to.include('label: "label"');

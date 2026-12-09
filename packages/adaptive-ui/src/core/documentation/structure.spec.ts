@@ -118,6 +118,54 @@ describe("defineDocumentation", () => {
             }),
         ).to.throw('Structure part "clear" is present when "value"');
     });
+
+    it("should write a label from the id when the author omits it, and keep one the author sets", () => {
+        const defined = defineDocumentation({
+            id: "textField",
+            disambiguation: [{ id: "textArea", use: "For more than one line." }],
+            structure: {
+                parts: {
+                    label: { slot: true, parts: { fallback: {} } },
+                    control: { parts: { stepUp: {} } },
+                },
+            },
+            contract: {
+                include: [{ id: "labelled", contract: { properties: [{ id: "hideLabel", kind: ContractPropertyKind.boolean }], slots: [] } }],
+                properties: [
+                    {
+                        id: "type",
+                        kind: ContractPropertyKind.enum,
+                        enumValues: [{ id: "text" }, { id: "password", label: "Password" }],
+                    },
+                    {
+                        id: "validity",
+                        kind: ContractPropertyKind.object,
+                        objectProperties: [{ id: "tooShort", kind: ContractPropertyKind.boolean }],
+                    },
+                ],
+                slots: [{ id: "start", label: "Before" }, { id: "label" }],
+            },
+        });
+
+        expect(defined.label).to.equal("Text Field");
+        expect(defined.disambiguation[0].label).to.equal("Text Area");
+        expect(defined.contract.slots[0].label).to.equal("Before");
+        expect(defined.contract.properties[0].label).to.equal("Type");
+        expect(defined.contract.properties[0].enumValues[0].label).to.equal("Text");
+        expect(defined.contract.properties[0].enumValues[1].label).to.equal("Password");
+        expect(defined.contract.properties[1].objectProperties[0].label).to.equal("Too Short");
+        expect(defined.contract.include[0].contract.properties[0].label).to.equal("Hide Label");
+        expect(defined.structure.parts.control.label).to.equal("Control");
+        expect(defined.structure.parts.control.parts.stepUp.label).to.equal("Step Up");
+        expect(defined.structure.parts.label.slot).to.equal(true);
+        expect("label" in defined.structure.parts.label).to.equal(false);
+        expect(defined.structure.parts.label.parts.fallback.label).to.equal("Fallback");
+
+        const authored: "UI Toggle" = defineDocumentation({ id: "uiToggle", label: "UI Toggle", contract: { properties: [], slots: [] } }).label;
+        expect(authored).to.equal("UI Toggle");
+        const propertyId: "type" = defined.contract.properties[0].id;
+        expect(propertyId).to.equal("type");
+    });
 });
 
 describe("structure nodes", () => {

@@ -497,8 +497,14 @@ export type CssSelectorsDocumentation = IdentitySection & {
 // @public
 export type CssSelectorsFor<TDoc extends CssSelectorsDocumentation> = CssSelectors<CssConditionSelectorsFor<TDoc["contract"]>, CssPartSelectorsFor<TDoc["structure"]>>;
 
+// Warning: (ae-forgotten-export) The symbol "WithLabel" needs to be exported by the entry point index.d.ts
+// Warning: (ae-forgotten-export) The symbol "WithLabeledSections" needs to be exported by the entry point index.d.ts
+//
 // @public
-export function defineDocumentation<const T extends Documentation>(documentation: T): T;
+export type DefinedDocumentation<T> = WithLabel<WithLabeledSections<T>>;
+
+// @public
+export function defineDocumentation<const T extends Documentation>(documentation: T): DefinedDocumentation<T>;
 
 // @public
 export function defineStyleRules<TStructure extends Structure, TContract extends Contract>(structure: TStructure, contract: TContract, rules: StyleRules<StructurePartId<TStructure>, TContract>): StyleRules<StructurePartId<TStructure>, TContract>;

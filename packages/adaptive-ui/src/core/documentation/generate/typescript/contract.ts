@@ -44,10 +44,10 @@ export const typeScriptContractConvention = {
     },
 
     /**
-     * Generated file name for `button.documentation.ts` → `button.generated.ts`.
+     * Generated file name for `button.documentation.ts` → `button.contract.generated.ts`.
      */
     generatedFileName(moduleBasename: string): string {
-        return `${moduleBasename}.generated.ts`;
+        return `${moduleBasename}.contract.generated.ts`;
     },
 
     /**

@@ -60,7 +60,7 @@ export type StructureNodes = Record<string, StructureNode>;
  */
 export interface ElementPartDefinition {
     /**
-     * Display label for docs.
+     * Display label for docs. {@link defineDocumentation} writes the one made from the part id when this is omitted (`stepUp` is `Step Up`).
      */
     readonly label?: string;
 
@@ -131,7 +131,7 @@ export interface ComponentPartDefinition {
     readonly component: DocRef;
 
     /**
-     * Display label for docs.
+     * Display label for docs. {@link defineDocumentation} writes the one made from the part id when this is omitted (`stepUp` is `Step Up`).
      */
     readonly label?: string;
 

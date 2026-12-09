@@ -23,7 +23,7 @@ export const markdownConvention = {
     documentationExportName: typeScriptContractConvention.documentationExportName,
     moduleBasename: typeScriptContractConvention.moduleBasename,
     generatedFileName(moduleBasename: string): string {
-        return `${moduleBasename}.generated.md`;
+        return `${moduleBasename}.documentation.generated.md`;
     },
 } as const;
 

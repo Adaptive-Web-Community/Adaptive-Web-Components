@@ -1,10 +1,10 @@
-// Generates `*.generated.ts` contract artifacts from `*.documentation` modules.
+// Generates `*.contract.generated.ts` contract artifacts from `*.documentation` modules.
 //
 // Single file:
 //   node --import tsx @adaptive-web/adaptive-ui/generate-typescript-contract \\
 //     <documentationModule> <exportName> <output.ts> [symbolPrefix]
 //
-// Scan a source tree (every `*.documentation.ts` → sibling `*.generated.ts`):
+// Scan a source tree (every `*.documentation.ts` → sibling `*.contract.generated.ts`):
 //   node --import tsx @adaptive-web/adaptive-ui/generate-typescript-contract --scan <srcDir>
 //
 // Documentation modules may be `.ts` when `tsx` is registered (see `--import tsx` above) or compiled `.js`.
