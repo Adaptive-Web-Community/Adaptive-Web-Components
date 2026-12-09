@@ -190,7 +190,7 @@ export interface ContractObjectField {
     readonly kind: ContractObjectFieldKind;
 
     /**
-     * Display label for docs tables.
+     * Display label for docs tables. {@link defineDocumentation} writes the one made from the id when this is omitted.
      */
     readonly label?: string;
 
@@ -217,7 +217,7 @@ export interface ContractProperty {
     readonly id: string;
 
     /**
-     * Consumer-facing name for tables and Storybook.
+     * Consumer-facing name for tables and Storybook. {@link defineDocumentation} writes the one made from the id when this is omitted.
      */
     readonly label?: string;
 
@@ -277,7 +277,7 @@ export interface ContractEnumValue {
     readonly id: string;
 
     /**
-     * Display label for the value.
+     * Display label for the value. {@link defineDocumentation} writes the one made from the id when this is omitted.
      */
     readonly label?: string;
 
@@ -305,7 +305,7 @@ export interface ContractSlot {
     readonly id: string;
 
     /**
-     * Display label for docs tables.
+     * Display label for docs tables. {@link defineDocumentation} writes the one made from the id when this is omitted.
      */
     readonly label?: string;
 

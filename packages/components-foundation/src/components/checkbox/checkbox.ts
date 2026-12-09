@@ -1,5 +1,5 @@
 import type { CheckableElement } from "../../base/checkable/checkable.js";
-import type { CheckboxContract } from "./checkbox.generated.js";
+import type { CheckboxContract } from "./checkbox.contract.generated.js";
 
 /**
  * A checkbox (`role="checkbox"`): a {@link CheckableElement} that the user checks and unchecks, and that can be indeterminate.

@@ -1,5 +1,5 @@
 import type { FormControlElement } from "../../utilities/form-control.js";
-import type { SliderContract } from "./slider.generated.js";
+import type { SliderContract } from "./slider.contract.generated.js";
 
 /**
  * A slider (`role="slider"`): a value in a range, which the user changes with the arrows or by dragging the thumb, as a native

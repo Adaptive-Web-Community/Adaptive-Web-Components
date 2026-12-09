@@ -1,4 +1,4 @@
-import type { AccordionItemContract } from "./accordion-item.generated.js";
+import type { AccordionItemContract } from "./accordion-item.contract.generated.js";
 
 /**
  * The levels of a heading, as `aria-level` has them.

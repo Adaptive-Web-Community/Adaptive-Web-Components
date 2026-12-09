@@ -24,6 +24,9 @@ export function labelFromId(id: string): string {
 /**
  * The label of something with an id, the label it gives or the one made from its id.
  *
+ * @remarks
+ * A record from {@link defineDocumentation} already holds this on `label`. This is the same reading for a value that has not been defined.
+ *
  * @param item - An id, and a label if it has its own
  * @returns The label
  *

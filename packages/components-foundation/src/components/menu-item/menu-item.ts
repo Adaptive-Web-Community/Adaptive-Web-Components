@@ -1,4 +1,4 @@
-import type { MenuItemContract } from "./menu-item.generated.js";
+import type { MenuItemContract } from "./menu-item.contract.generated.js";
 
 /**
  * The number of columns before the content of a {@link MenuItemElement}, which its menu gives so the contents of its items line up: one for

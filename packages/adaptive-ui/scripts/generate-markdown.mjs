@@ -1,10 +1,10 @@
-// Generates `*.generated.md` from `*.documentation` modules.
+// Generates `*.documentation.generated.md` from `*.documentation` modules.
 //
 // Single file:
 //   node --import tsx @adaptive-web/adaptive-ui/generate-markdown \\
 //     <documentationModule> <exportName> <output.md>
 //
-// Scan a source tree (every `*.documentation.ts` → sibling `*.generated.md`):
+// Scan a source tree (every `*.documentation.ts` → sibling `*.documentation.generated.md`):
 //   node --import tsx @adaptive-web/adaptive-ui/generate-markdown --scan <srcDir>
 //
 // Documentation modules may be `.ts` when `tsx` is registered (see `--import tsx` above) or compiled `.js`.

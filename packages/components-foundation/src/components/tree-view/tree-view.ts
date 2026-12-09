@@ -1,4 +1,4 @@
-import type { TreeViewContract } from "./tree-view.generated.js";
+import type { TreeViewContract } from "./tree-view.contract.generated.js";
 
 /**
  * A tree view (`role="tree"`) of tree items, which can have items of their own: a hierarchy that the user expands and collapses, and of

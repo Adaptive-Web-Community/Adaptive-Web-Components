@@ -1,5 +1,5 @@
 import type { TextInputElement } from "../../base/text-input/text-input.js";
-import type { NumberFieldContract } from "./number-field.generated.js";
+import type { NumberFieldContract } from "./number-field.contract.generated.js";
 
 /**
  * A number field: a {@link TextInputElement} around a native `<input type="number">`, which parses the number, steps it with the arrow

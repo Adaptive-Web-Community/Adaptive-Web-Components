@@ -1,5 +1,5 @@
 import type { Orientation } from "../../utilities/orientation.js";
-import type { SliderLabelContract } from "./slider-label.generated.js";
+import type { SliderLabelContract } from "./slider-label.contract.generated.js";
 
 /**
  * A label of a value along a slider's track, with a mark.

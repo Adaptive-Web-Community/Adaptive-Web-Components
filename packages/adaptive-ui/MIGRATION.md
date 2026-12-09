@@ -445,7 +445,7 @@ into a structure, selectors, and rules by `jsonToStyleSheet`, and that is what t
 | prose and Storybook beside style code | `defineDocumentation({ ... })` and slice types (`Structure`, `Contract`, `UsageSection`, …) in `core/documentation` |
 | “anatomy” as the whole component description | `Documentation` for the full doc; `Structure` for semantic parts and layout only; `ComponentAnatomy` is deprecated |
 | selector strings co-located with part names | `CssSelectors` (`partSelectors`, `conditionSelectors`, `selfSelector`), only when rendering CSS; structure carries part **ids** only. `PlatformBinding` is the old name |
-| ad hoc TypeScript for parts and attributes | `generateTypeScriptContractSource(structure, contract, options)` emits `*.generated.ts` from `*.documentation.ts`; `typeScriptContractConvention` names exports and files |
+| ad hoc TypeScript for parts and attributes | `generateTypeScriptContractSource(structure, contract, options)` emits `*.contract.generated.ts` from `*.documentation.ts`; `typeScriptContractConvention` names exports and files |
 | copy-pasted README sections | `renderMarkdown(documentation)` projects slices to Markdown |
 | a contract repeated by each component of a kind | `include: [textInputDocumentation]` on `Contract` (see decision 0022); `resolveContract(contract)` is the whole contract, `ContractProperties` its properties by type, and the generated contract extends the included one |
 | prose after the summary, on an interface or beside the definition | `remarks` on the identity (`Identity.remarks`), rendered by `renderMarkdown` and as the `@remarks` of the generated contract |
@@ -453,8 +453,11 @@ into a structure, selectors, and rules by `jsonToStyleSheet`, and that is what t
 | a condition for each contract property | A condition for each boolean and enumerated property, and no other (see decision 0022): `asCondition: false` on a `ContractProperty` leaves one out, `isConditionProperty(property)` tells, and `CssConditionSelectorsFor` types the selectors of the conditions only. `BindingConditionSelectorsFor` is the old name |
 
 Recommended layout for a reference component (for example in components-foundation): `{component}.documentation.ts` exporting
-`buttonDocumentation`, `{component}.selectors.ts` exporting `buttonSelectors`, and generated `{component}.generated.ts` beside them. Adaptive UI
+`buttonDocumentation`, `{component}.selectors.ts` exporting `buttonSelectors`, and generated `{component}.contract.generated.ts` beside them. Adaptive UI
 consumers import types and generators only; reference **instances** live in downstream packages.
+
+`defineDocumentation` writes each omitted `label` from its id (`textField` is `Text Field`), on the record and on its properties, slots, enum
+values, object fields, parts, and disambiguation entries. A reader uses `label`. `labelOf` is that same reading for a value that has not been defined.
 
 A style rule names ids, not selectors (decision 0025):
 
@@ -470,9 +473,10 @@ A style rule names ids, not selectors (decision 0025):
 
 | Task | 1.0 |
 | --- | --- |
-| Scan a package for `*.documentation.ts` and write sibling `*.generated.ts` | `npm run generate:typescript-contract -- --scan <srcDir>` in `packages/adaptive-ui`, or `node --import tsx @adaptive-web/adaptive-ui/generate-typescript-contract --scan <srcDir>` |
+| Scan a package for `*.documentation.ts` and write sibling `*.contract.generated.ts` | `npm run generate:typescript-contract -- --scan <srcDir>` in `packages/adaptive-ui`, or `node --import tsx @adaptive-web/adaptive-ui/generate-typescript-contract --scan <srcDir>` |
 | Emit one module (explicit paths) | `npm run generate:typescript-contract -- <module> <exportName> <output.ts> [symbolPrefix]` |
-| Regenerate foundation `*.generated.ts` on build | `npm run generate:contracts` in `packages/components-foundation` (runs before `build`) |
+| Regenerate foundation `*.contract.generated.ts` on build | `npm run generate:contracts` in `packages/components-foundation` (runs before `build`) |
+| Project a documentation record to Markdown | `renderMarkdown(documentation)` writes the body; `npm run generate:markdown -- --scan <srcDir>` writes sibling `*.documentation.generated.md` |
 
 Contract **conditions** in the typed `Contract` slice are the source of condition ids for styles; structure lists parts only. Property kinds
 (`ContractPropertyKind`) drive generated fields and docs tables.

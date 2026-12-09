@@ -1,7 +1,7 @@
 import { InvokerController } from "../../utilities/invoker.controller.js";
 import { SpacePressController } from "../../utilities/space-press.controller.js";
 import type { ButtonElement } from "./button.js";
-import { ButtonType } from "./button.generated.js";
+import { ButtonType } from "./button.contract.generated.js";
 
 /**
  * What the {@link ButtonController} uses of the element's `ElementInternals`.

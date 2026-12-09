@@ -1,6 +1,6 @@
 import type { ListboxOptionElement } from "../listbox-option/listbox-option.js";
 import type { FormControlElement } from "../../utilities/form-control.js";
-import type { ListboxContract } from "./listbox.generated.js";
+import type { ListboxContract } from "./listbox.contract.generated.js";
 
 /**
  * A listbox (`role="listbox"`): options of which one or any number are selected, as a native `<select>` that shows its options. Implements

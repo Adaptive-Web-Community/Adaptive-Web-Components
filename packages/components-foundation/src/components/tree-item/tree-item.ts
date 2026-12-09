@@ -1,7 +1,7 @@
 import type { DefaultAria } from "../../utilities/aria.js";
-import type { TreeItemContract } from "./tree-item.generated.js";
+import type { TreeItemContract } from "./tree-item.contract.generated.js";
 
-export { TreeItemParts, TreeItemSlots } from "./tree-item.generated.js";
+export { TreeItemParts, TreeItemSlots } from "./tree-item.contract.generated.js";
 
 /**
  * An item of a tree (`role="treeitem"`), which can have items of its own, shown when it is expanded. Implements the item of the

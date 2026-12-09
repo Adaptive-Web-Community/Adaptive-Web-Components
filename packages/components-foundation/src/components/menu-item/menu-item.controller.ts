@@ -1,7 +1,7 @@
 import "../../utilities/dom.js";
 import { SpacePressController } from "../../utilities/space-press.controller.js";
 import type { MenuItemElement } from "./menu-item.js";
-import { MenuItemType } from "./menu-item.generated.js";
+import { MenuItemType } from "./menu-item.contract.generated.js";
 
 /**
  * What a {@link MenuItemController} uses of the element's `ElementInternals`.

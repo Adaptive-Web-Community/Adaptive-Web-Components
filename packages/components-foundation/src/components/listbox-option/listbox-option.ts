@@ -1,5 +1,5 @@
 import type { DefaultAria } from "../../utilities/aria.js";
-import type { ListboxOptionContract } from "./listbox-option.generated.js";
+import type { ListboxOptionContract } from "./listbox-option.contract.generated.js";
 
 /**
  * An option of a listbox (`role="option"`), in a Listbox, a Select, or a Picker, as a native `<option>`.

@@ -1,5 +1,5 @@
-import type { ContentLabelledContract } from "./content-labelled/content-labelled.generated.js";
-import type { LabelledContract } from "./labelled/labelled.generated.js";
+import type { ContentLabelledContract } from "./content-labelled/content-labelled.contract.generated.js";
+import type { LabelledContract } from "./labelled/labelled.contract.generated.js";
 
 /**
  * An element labelled by a label of its own: a form control whose native element is labelled from outside, by a `<label>` (an `<input>`, a

@@ -1,6 +1,6 @@
-import type { AccordionContract } from "./accordion.generated.js";
+import type { AccordionContract } from "./accordion.contract.generated.js";
 
-export { AccordionExpandMode } from "./accordion.generated.js";
+export { AccordionExpandMode } from "./accordion.contract.generated.js";
 
 /**
  * An accordion: a list of {@link AccordionItemElement}s whose panels expand and collapse. Implements the

@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/progress-ring/progress-ring.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { ProgressContract } from "../progress/progress.generated.js";
+import type { ProgressContract } from "../progress/progress.contract.generated.js";
 
 /**
  * Part names of **Progress Ring**.

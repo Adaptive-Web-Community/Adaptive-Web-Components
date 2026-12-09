@@ -1,5 +1,5 @@
 import type { InvokerElement } from "../../utilities/invoker.js";
-import type { ButtonContract } from "./button.generated.js";
+import type { ButtonContract } from "./button.contract.generated.js";
 
 /**
  * A button. The element itself is the button, as a native `<button>` is: it has the `button` role, takes focus, and is a form control. See

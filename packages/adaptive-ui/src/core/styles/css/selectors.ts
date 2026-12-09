@@ -275,7 +275,10 @@ export interface CssSelectors<
     TParts extends CssPartSelectors = CssPartSelectors,
 > {
     /**
-     * Selector of self, the component, which is the top of the structure. The renderer's default when omitted.
+     * Selector of self, the component, which is the top of the structure.
+     *
+     * @remarks
+     * `:host` when omitted. {@link makeSelector} applies that while it builds a selector, and leaves this field omitted. The selector is the shadow host. A class name is whatever a selectors file writes here.
      */
     readonly selfSelector?: string;
 

@@ -1,7 +1,7 @@
 import type { ValuesOf } from "../../utilities/typings.js";
-import type { DialogContract } from "./dialog.generated.js";
+import type { DialogContract } from "./dialog.contract.generated.js";
 
-export { DialogParts, DialogSlots } from "./dialog.generated.js";
+export { DialogParts, DialogSlots } from "./dialog.contract.generated.js";
 
 /**
  * What closes a {@link DialogElement} besides its own controls, as the native `closedby` attribute has it.

@@ -5,7 +5,7 @@ import {
     RuleStance,
     type Documentation,
 } from "../../index.js";
-import { renderMarkdown } from "./markdown.js";
+import { markdownConvention, renderMarkdown } from "./markdown.js";
 
 const sampleDocumentation = {
     id: "sample",
@@ -63,6 +63,12 @@ const sampleDocumentation = {
         },
     ],
 } satisfies Documentation;
+
+describe("markdownConvention", () => {
+    it("should name the generated Markdown file beside the documentation module", () => {
+        expect(markdownConvention.generatedFileName("button")).to.equal("button.documentation.generated.md");
+    });
+});
 
 describe("renderMarkdown", () => {
     it("should render documentation with canonical section order", () => {

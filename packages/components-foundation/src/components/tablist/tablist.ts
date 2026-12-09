@@ -1,5 +1,5 @@
 import type { Orientation } from "../../utilities/orientation.js";
-import type { TablistContract } from "./tablist.generated.js";
+import type { TablistContract } from "./tablist.contract.generated.js";
 
 /**
  * A tablist (`role="tablist"`): tabs, of which one is selected, and the tab panels they show, which are elsewhere: together, in one
