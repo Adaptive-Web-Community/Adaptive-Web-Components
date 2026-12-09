@@ -1,5 +1,13 @@
 # Change Log - @adaptive-web/adaptive-ui
 
+## 1.0.0-beta.4
+
+### Major Changes
+
+-   [#382](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/382) [`ffae566`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/ffae566bdc7f3c27dd2a022a1333ef2c834da0fd) Thanks [@bheston](https://github.com/bheston)! - Generated documentation outputs are `*.contract.generated.ts` and `*.documentation.generated.md`. See `packages/adaptive-ui/MIGRATION.md`.
+
+-   [#382](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/382) [`ffae566`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/ffae566bdc7f3c27dd2a022a1333ef2c834da0fd) Thanks [@bheston](https://github.com/bheston)! - `defineDocumentation` writes an omitted `label` from the id. See `packages/adaptive-ui/MIGRATION.md`.
+
 ## 1.0.0-beta.3
 
 ### Major Changes

@@ -1,5 +1,12 @@
 # Change Log - @adaptive-web/adaptive-ui-designer-core
 
+## 1.0.0-beta.2
+
+### Patch Changes
+
+-   Updated dependencies [[`ffae566`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/ffae566bdc7f3c27dd2a022a1333ef2c834da0fd), [`ffae566`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/ffae566bdc7f3c27dd2a022a1333ef2c834da0fd)]:
+    -   @adaptive-web/adaptive-ui@1.0.0-beta.4
+
 ## 1.0.0-beta.1
 
 ### Patch Changes
