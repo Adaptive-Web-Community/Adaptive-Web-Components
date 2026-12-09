@@ -1,7 +1,7 @@
 import type { DataGridCellElement } from "../data-grid-cell/data-grid-cell.js";
 import type { DefaultAria } from "../../utilities/aria.js";
 import type { ValuesOf } from "../../utilities/typings.js";
-import type { DataGridRowContract } from "./data-grid-row.generated.js";
+import type { DataGridRowContract } from "./data-grid-row.contract.generated.js";
 
 /**
  * The kind of a {@link DataGridRowElement}.

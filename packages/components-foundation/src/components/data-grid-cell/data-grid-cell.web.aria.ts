@@ -1,5 +1,5 @@
 import type { DefaultAria } from "../../utilities/aria.js";
-import { DataGridCellCellType } from "./data-grid-cell.generated.js";
+import { DataGridCellCellType } from "./data-grid-cell.contract.generated.js";
 
 /**
  * HTML `cell-type` attribute value for each documented {@link DataGridCellCellType} on the web platform.

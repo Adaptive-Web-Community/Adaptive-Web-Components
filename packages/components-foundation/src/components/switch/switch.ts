@@ -1,5 +1,5 @@
 import type { CheckableElement } from "../../base/checkable/checkable.js";
-import type { SwitchContract } from "./switch.generated.js";
+import type { SwitchContract } from "./switch.contract.generated.js";
 
 /**
  * A switch (`role="switch"`): a {@link CheckableElement} that turns something on and off.

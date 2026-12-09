@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/breadcrumb-item/breadcrumb-item.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { AnchorContract } from "../anchor/anchor.generated.js";
+import type { AnchorContract } from "../anchor/anchor.contract.generated.js";
 
 /**
  * Part names of **Breadcrumb Item**.

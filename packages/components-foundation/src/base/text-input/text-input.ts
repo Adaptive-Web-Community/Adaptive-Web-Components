@@ -1,5 +1,5 @@
 import type { FormControlElement } from "../../utilities/form-control.js";
-import type { TextInputContract } from "./text-input.generated.js";
+import type { TextInputContract } from "./text-input.contract.generated.js";
 
 /**
  * A field the user types text in: a text field, a text area, a number field, or a search field. It wraps a native `<input>` or `<textarea>`

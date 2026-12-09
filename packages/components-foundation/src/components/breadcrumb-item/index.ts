@@ -5,5 +5,5 @@ export {
     BreadcrumbItemParts,
     BreadcrumbItemSlots,
     type BreadcrumbItemContract,
-} from "./breadcrumb-item.generated.js";
+} from "./breadcrumb-item.contract.generated.js";
 export { breadcrumbItemSelectors } from "./breadcrumb-item.selectors.js";

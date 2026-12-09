@@ -1,5 +1,5 @@
 import type { ValuesOf } from "../../utilities/typings.js";
-import type { TooltipContract } from "./tooltip.generated.js";
+import type { TooltipContract } from "./tooltip.contract.generated.js";
 
 /**
  * Where a {@link TooltipElement} is shown, next to its anchor, in the writing direction: `above` and `below` the anchor, `before` and

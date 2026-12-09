@@ -1,5 +1,5 @@
 import { type CssSelectorsFor, Focus, Interactivity } from "@adaptive-web/adaptive-ui";
-import { DataGridCellCellType } from "./data-grid-cell.generated.js";
+import { DataGridCellCellType } from "./data-grid-cell.contract.generated.js";
 import { dataGridCellTypeAttribute } from "./data-grid-cell.web.aria.js";
 import { dataGridCellDocumentation } from "./data-grid-cell.documentation.js";
 

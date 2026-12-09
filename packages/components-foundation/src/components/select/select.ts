@@ -1,5 +1,5 @@
 import type { FormControlElement } from "../../utilities/form-control.js";
-import type { SelectContract } from "./select.generated.js";
+import type { SelectContract } from "./select.contract.generated.js";
 
 /**
  * A select: a combobox that shows the selected option and opens a popup of its options, of which one is selected, as a native `<select>`.

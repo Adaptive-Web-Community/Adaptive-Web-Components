@@ -1,8 +1,8 @@
 import type { DataGridRowElement } from "../data-grid-row/data-grid-row.js";
 import type { ValuesOf } from "../../utilities/typings.js";
-import type { DataGridContract } from "./data-grid.generated.js";
+import type { DataGridContract } from "./data-grid.contract.generated.js";
 
-export { DataGridParts, DataGridSlots } from "./data-grid.generated.js";
+export { DataGridParts, DataGridSlots } from "./data-grid.contract.generated.js";
 
 /**
  * Whether a {@link DataGridElement} selects rows, one or several.

@@ -1,5 +1,5 @@
 import type { DefaultAria } from "../../utilities/aria.js";
-import type { ListItemContract } from "./list-item.generated.js";
+import type { ListItemContract } from "./list-item.contract.generated.js";
 
 /**
  * An item of a {@link ListElement} (`role="listitem"`).

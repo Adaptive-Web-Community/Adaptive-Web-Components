@@ -1,5 +1,5 @@
 import type { DefaultAria } from "../../utilities/aria.js";
-import type { SkeletonContract } from "./skeleton.generated.js";
+import type { SkeletonContract } from "./skeleton.contract.generated.js";
 
 /**
  * A skeleton: the shape of content that is loading, in its place. It is hidden from assistive technology (`aria-hidden`), since it has nothing

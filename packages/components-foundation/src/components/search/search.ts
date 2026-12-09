@@ -1,5 +1,5 @@
 import type { TextInputElement } from "../../base/text-input/text-input.js";
-import type { SearchContract } from "./search.generated.js";
+import type { SearchContract } from "./search.contract.generated.js";
 
 /**
  * A search field: a {@link TextInputElement} around a native `<input type="search">` (the `searchbox` role), with a clear button. The

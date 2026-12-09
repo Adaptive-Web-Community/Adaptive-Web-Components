@@ -1,6 +1,6 @@
 import type { AnchorElement } from "../anchor/anchor.js";
 import type { DefaultAria } from "../../utilities/aria.js";
-import type { BreadcrumbItemContract } from "./breadcrumb-item.generated.js";
+import type { BreadcrumbItemContract } from "./breadcrumb-item.contract.generated.js";
 
 /**
  * An item of a breadcrumb (`role="listitem"`): a link to a page of the path, and a separator after it. The link wraps a native `<a>`, as a

@@ -1,5 +1,5 @@
 import type { DefaultAria } from "../../utilities/aria.js";
-import type { AvatarContract } from "./avatar.generated.js";
+import type { AvatarContract } from "./avatar.contract.generated.js";
 
 /**
  * An avatar: the picture, initials, or icon of a person or an entity. It is an image (`role="img"`), whose accessible name is

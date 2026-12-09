@@ -1,5 +1,5 @@
 import type { FormControlElement } from "../../utilities/form-control.js";
-import type { CheckableContract } from "./checkable.generated.js";
+import type { CheckableContract } from "./checkable.contract.generated.js";
 
 /**
  * A control that is checked or not, as a native checkbox or radio is: a checkbox, a switch, or a radio. It is the host element, with its role

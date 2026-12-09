@@ -1,4 +1,4 @@
-export { ButtonParts, ButtonSlots, ButtonType, type ButtonContract } from "./button.generated.js";
+export { ButtonParts, ButtonSlots, ButtonType, type ButtonContract } from "./button.contract.generated.js";
 export type { ButtonElement } from "./button.js";
 export { ButtonController } from "./button.controller.js";
 export type { ButtonInternals } from "./button.controller.js";

@@ -1,5 +1,5 @@
 import type { DefaultAria } from "../../utilities/aria.js";
-import type { ProgressContract } from "./progress.generated.js";
+import type { ProgressContract } from "./progress.contract.generated.js";
 
 /**
  * A progress indicator (`role="progressbar"`): how much of a task is done, between {@link ProgressElement.min} and

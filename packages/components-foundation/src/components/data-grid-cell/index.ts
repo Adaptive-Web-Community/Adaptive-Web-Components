@@ -5,5 +5,5 @@ export {
     dataGridCellTypeFromAttribute,
 } from "./data-grid-cell.js";
 export type { DataGridCellElement } from "./data-grid-cell.js";
-export { DataGridCellCellType as DataGridCellType, type DataGridCellCellType } from "./data-grid-cell.generated.js";
+export { DataGridCellCellType as DataGridCellType, type DataGridCellCellType } from "./data-grid-cell.contract.generated.js";
 export { dataGridCellSelectors } from "./data-grid-cell.selectors.js";

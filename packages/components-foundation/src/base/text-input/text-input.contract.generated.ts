@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/base/text-input/text-input.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../labelled/labelled.generated.js";
+import type { LabelledContract } from "../labelled/labelled.contract.generated.js";
 
 /**
  * Slot names of **Text Input**.

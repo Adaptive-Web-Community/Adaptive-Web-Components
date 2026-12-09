@@ -1,6 +1,6 @@
 import { expect } from "chai";
 import type { ButtonElement } from "./button.js";
-import { ButtonType } from "./button.generated.js";
+import { ButtonType } from "./button.contract.generated.js";
 import { ButtonController } from "./button.controller.js";
 
 class TestButton extends HTMLElement implements ButtonElement {

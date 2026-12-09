@@ -1,6 +1,6 @@
 import type { ListboxOptionElement } from "../listbox-option/listbox-option.js";
 import type { FormControlElement } from "../../utilities/form-control.js";
-import type { PickerContract } from "./picker.generated.js";
+import type { PickerContract } from "./picker.contract.generated.js";
 
 /**
  * A picker: an input that suggests options as the user types, from a popup, and takes one value, or several, listed before the input. Implements the

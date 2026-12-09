@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/anchor/anchor.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { ContentLabelledContract } from "../../base/content-labelled/content-labelled.generated.js";
+import type { ContentLabelledContract } from "../../base/content-labelled/content-labelled.contract.generated.js";
 
 /**
  * Part names of **Anchor**.

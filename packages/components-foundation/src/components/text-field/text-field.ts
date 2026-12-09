@@ -1,5 +1,5 @@
 import type { TextInputElement } from "../../base/text-input/text-input.js";
-import type { TextFieldContract } from "./text-field.generated.js";
+import type { TextFieldContract } from "./text-field.contract.generated.js";
 
 /**
  * A text field: a {@link TextInputElement} of one line, around a native `<input>`.

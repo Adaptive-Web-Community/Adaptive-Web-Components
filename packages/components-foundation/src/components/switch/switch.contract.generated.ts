@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/switch/switch.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { CheckableContract } from "../../base/checkable/checkable.generated.js";
+import type { CheckableContract } from "../../base/checkable/checkable.contract.generated.js";
 
 /**
  * Part names of **Switch**.

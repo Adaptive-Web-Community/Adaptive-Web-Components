@@ -1,4 +1,4 @@
-export { ListboxParts, ListboxSlots, type ListboxContract } from "./listbox.generated.js";
+export { ListboxParts, ListboxSlots, type ListboxContract } from "./listbox.contract.generated.js";
 export type { ListboxElement } from "./listbox.js";
 export { ListboxController } from "./listbox.controller.js";
 export type { ListboxInternals } from "./listbox.controller.js";

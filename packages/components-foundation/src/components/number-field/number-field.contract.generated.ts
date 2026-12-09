@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/number-field/number-field.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { TextInputContract } from "../../base/text-input/text-input.generated.js";
+import type { TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
 
 /**
  * Part names of **Number Field**.

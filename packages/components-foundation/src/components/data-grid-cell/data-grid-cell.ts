@@ -1,4 +1,4 @@
-import type { DataGridCellContract } from "./data-grid-cell.generated.js";
+import type { DataGridCellContract } from "./data-grid-cell.contract.generated.js";
 
 /**
  * A cell of a data grid's row.

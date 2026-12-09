@@ -1,7 +1,7 @@
 import type { FormControlElement } from "../../utilities/form-control.js";
-import type { CalendarContract } from "./calendar.generated.js";
+import type { CalendarContract } from "./calendar.contract.generated.js";
 
-export { CalendarParts, CalendarSlots } from "./calendar.generated.js";
+export { CalendarParts, CalendarSlots } from "./calendar.contract.generated.js";
 
 /**
  * A calendar: a month as a grid of days, which the user moves through with the keys and selects one date in, or several. Implements the

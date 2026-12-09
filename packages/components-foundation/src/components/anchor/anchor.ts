@@ -1,4 +1,4 @@
-import type { AnchorContract } from "./anchor.generated.js";
+import type { AnchorContract } from "./anchor.contract.generated.js";
 
 /**
  * A link. Unlike a control, it wraps a native `<a>` (the `control` part), since what the browser does for a link (its context menu, opening it

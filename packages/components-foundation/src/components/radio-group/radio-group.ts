@@ -1,5 +1,5 @@
 import type { FormControlElement } from "../../utilities/form-control.js";
-import type { RadioGroupContract } from "./radio-group.generated.js";
+import type { RadioGroupContract } from "./radio-group.contract.generated.js";
 
 /**
  * A radio group (`role="radiogroup"`): radios of which one is checked. The arrow keys move the focus between the radios and check the one

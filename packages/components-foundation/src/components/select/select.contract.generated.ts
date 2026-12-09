@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/select/select.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../../base/labelled/labelled.generated.js";
+import type { LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
 
 /**
  * Part names of **Select**.

@@ -3,7 +3,7 @@ export {
     RadioGroupParts,
     RadioGroupSlots,
     type RadioGroupContract,
-} from "./radio-group.generated.js";
+} from "./radio-group.contract.generated.js";
 export type { RadioGroupElement } from "./radio-group.js";
 export { RadioGroupController } from "./radio-group.controller.js";
 export type { RadioGroupInternals } from "./radio-group.controller.js";

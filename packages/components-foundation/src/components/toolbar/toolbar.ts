@@ -1,4 +1,4 @@
-import type { ToolbarContract } from "./toolbar.generated.js";
+import type { ToolbarContract } from "./toolbar.contract.generated.js";
 
 /**
  * A toolbar (`role="toolbar"`): controls of which one is in the tab order, and the arrow keys move the focus between them. Implements the

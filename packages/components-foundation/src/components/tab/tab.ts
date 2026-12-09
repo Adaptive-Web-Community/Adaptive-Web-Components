@@ -1,6 +1,6 @@
 import type { TabPanelElement } from "../tab-panel/tab-panel.js";
 import type { DefaultAria } from "../../utilities/aria.js";
-import type { TabContract } from "./tab.generated.js";
+import type { TabContract } from "./tab.contract.generated.js";
 
 /**
  * A tab of a tablist (`role="tab"`), which shows its panel when it is selected. Implements the tab of the

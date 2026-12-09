@@ -1,4 +1,4 @@
-export { SelectParts, SelectSlots, type SelectContract } from "./select.generated.js";
+export { SelectParts, SelectSlots, type SelectContract } from "./select.contract.generated.js";
 export type { SelectElement } from "./select.js";
 export { SelectController } from "./select.controller.js";
 export type { SelectInternals } from "./select.controller.js";
