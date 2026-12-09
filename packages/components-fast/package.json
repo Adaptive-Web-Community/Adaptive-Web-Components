@@ -1,6 +1,6 @@
 {
   "name": "@adaptive-web/components-fast",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "description": "Standards based, framework agnostic web components built using FAST.",
   "type": "module",
   "sideEffects": false,
@@ -49,7 +49,7 @@
     "test": "npm run lint && npm run build:tsc && tsc -p ./tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@adaptive-web/adaptive-ui": "1.0.0-beta.3",
+    "@adaptive-web/adaptive-ui": "1.0.0-beta.4",
     "@adaptive-web/components-foundation": "^1.0.0-beta.1",
     "design-token-library": "^0.4.0",
     "tslib": "^2.5.0"
@@ -58,7 +58,7 @@
     "@microsoft/fast-element": "^3.1.2"
   },
   "devDependencies": {
-    "@adaptive-web/adaptive-ui-cli": "1.0.0-beta.2",
+    "@adaptive-web/adaptive-ui-cli": "1.0.0-beta.3",
     "@custom-elements-manifest/analyzer": "^0.11.0",
     "@microsoft/api-extractor": "^7.59.4",
     "@microsoft/fast-element": "^3.1.2",
