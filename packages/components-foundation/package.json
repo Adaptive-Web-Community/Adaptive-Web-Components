@@ -38,9 +38,9 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "generate:contracts": "node scripts/run-generate-contracts.mjs",
-    "generate:markdown": "node scripts/run-generate-markdown.mjs",
-    "prebuild": "npm run generate:contracts",
+    "generate:contract": "aui generate-contract-typescript src",
+    "generate:markdown": "aui generate-markdown src",
+    "prebuild": "npm run generate:contract",
     "build": "rimraf dist && tsc",
     "clean": "rimraf dist",
     "lint": "eslint .",
@@ -54,13 +54,13 @@
     "@adaptive-web/adaptive-ui": "^1.0.0-beta.3"
   },
   "devDependencies": {
+    "@adaptive-web/adaptive-ui-cli": "^1.0.0-beta.3",
     "@microsoft/api-extractor": "^7.59.4",
     "@types/chai": "^5.2.3",
     "@types/mocha": "^10.0.1",
     "chai": "^6.3.0",
     "jsdom": "^31.0.1",
     "jsdom-global": "3.0.2",
-    "mocha": "^12.0.3",
-    "tsx": "^4.23.0"
+    "mocha": "^12.0.3"
   }
 }

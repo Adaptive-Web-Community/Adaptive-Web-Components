@@ -23,6 +23,7 @@ import {
     serializeTokenOnFill,
 } from "@adaptive-web/adaptive-ui";
 import { referenceCompileContext } from "@adaptive-web/adaptive-ui/reference";
+import { generateContractTypeScript, generateMarkdown, type GenerateOptions, type GenerateResult } from "./generate.js";
 
 const context = referenceCompileContext();
 
@@ -39,6 +40,39 @@ const warnColor = "\x1b[33m";
 const compileWarn = (message: string) => {
     console.warn(warnColor, message);
 };
+
+function generateCommand(
+    name: string,
+    description: string,
+    generate: (options: GenerateOptions) => Promise<GenerateResult>,
+) {
+    program.command(`${name} <srcDir>`)
+        .description(description)
+        .option("--check", "Write nothing, and fail when a generated file is missing, stale or has no documentation.")
+        .action(async (srcDir: string, args: { check?: boolean }) => {
+            const { documented, problems } = await generate({ srcDir, check: args.check });
+            if (problems.length > 0) {
+                for (const { kind, file } of problems) {
+                    console.error(failColor, `${kind}: ${file}`);
+                }
+                console.error(failColor, `Run \`aui ${name} ${srcDir}\` and commit.`);
+                process.exitCode = 1;
+            } else {
+                console.log(successColor, args.check ? `${documented} documentation modules, generated files are up to date.` : `${documented} documentation modules generated.`);
+            }
+        });
+}
+
+generateCommand(
+    "generate-contract-typescript",
+    "Generate the TypeScript contract of each documentation module under <srcDir> (<name>.contract.generated.ts)",
+    generateContractTypeScript,
+);
+generateCommand(
+    "generate-markdown",
+    "Generate the Markdown of each documentation module under <srcDir> (<name>.documentation.generated.md)",
+    generateMarkdown,
+);
 
 program.command("compile-style <inFile> <outFile>")
     .description("Compile a single AUI stylesheet")

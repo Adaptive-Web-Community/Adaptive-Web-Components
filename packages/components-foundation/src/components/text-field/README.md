@@ -4,7 +4,7 @@ A field of one line that the user types text in. It wraps a native `<input>` (th
 (selection, input methods, spelling, autofill) can't be done for a custom element, and the host is the form control, through
 `ElementInternals`.
 
-- Contract: `TextFieldElement` (`text-field.ts`); `TextFieldContract`, `TextFieldType`, and `TextFieldParts` are generated in `text-field.contract.generated.ts` from `text-field.documentation.ts` (`npm run generate:contracts` scans all `*.documentation.ts` modules), on `TextInputElement` (`../../base/text-input/text-input.ts`), which the text area, the number field, and the search share.
+- Contract: `TextFieldElement` (`text-field.ts`); `TextFieldContract`, `TextFieldType`, and `TextFieldParts` are generated in `text-field.contract.generated.ts` from `text-field.documentation.ts` (`npm run generate:contract` scans all `*.documentation.ts` modules), on `TextInputElement` (`../../base/text-input/text-input.ts`), which the text area, the number field, and the search share.
 - Behavior: `TextFieldController` (`text-field.controller.ts`), on `TextInputController` (`../../base/text-input/text-input.controller.ts`).
 
 ## What was taken from where

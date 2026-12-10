@@ -290,3 +290,30 @@ export function renderMarkdown(documentation: Documentation): string {
     }
     return md.trimEnd() + "\n";
 }
+
+/**
+ * The options of {@link generateMarkdownSource}.
+ *
+ * @public
+ */
+export interface GenerateMarkdownOptions {
+    /**
+     * The module the Markdown is generated from, as the header of the file names it.
+     */
+    readonly sourceModule?: string;
+}
+
+/**
+ * Generates the Markdown file of a documentation: {@link renderMarkdown} under a comment that says where it comes from and that it is not
+ * to be edited.
+ *
+ * @remarks
+ * Run after documentation changes with `aui generate-markdown` (from `@adaptive-web/adaptive-ui-cli`) or by calling this function directly.
+ *
+ * @public
+ */
+export function generateMarkdownSource(documentation: Documentation, options?: GenerateMarkdownOptions): string {
+    const source = options?.sourceModule ?? "component documentation";
+    const header = ["<!--", `This file is generated from ${source}`, "by @adaptive-web/adaptive-ui. Do not edit directly.", "-->", ""].join("\n");
+    return header + renderMarkdown(documentation);
+}

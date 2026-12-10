@@ -2,10 +2,11 @@
     "extends": "../../tsconfig.json",
     "compilerOptions": {
         "importHelpers": false,
-        "types": ["node"],
+        "types": ["node", "mocha"],
         "lib": ["ES2020"],
         "skipLibCheck": true,
-        "declaration": false,
+        "declaration": true,
+        "declarationDir": "dist/dts",
         "outDir": "dist/esm",
         "rootDir": "src"
     },

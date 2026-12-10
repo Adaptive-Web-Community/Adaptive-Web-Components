@@ -1,7 +1,7 @@
 {
   "name": "@adaptive-web/adaptive-ui-cli",
   "version": "1.0.0-beta.3",
-  "description": "Command-line tools to compile Adaptive UI style rules to CSS",
+  "description": "Command-line tools to compile Adaptive UI style rules to CSS and to generate files from its documentation",
   "type": "module",
   "license": "MIT",
   "author": {
@@ -25,7 +25,8 @@
     "clean": "rimraf dist",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "test": "npm run lint && npm run build"
+    "test": "npm run lint && npm run build && npm run unit-tests",
+    "unit-tests": "mocha"
   },
   "dependencies": {
     "@adaptive-web/adaptive-ui": "1.0.0-beta.4",
@@ -38,12 +39,27 @@
     "postcss-merge-border-radius": "^1.0.1",
     "postcss-merge-longhand": "^7.0.7",
     "postcss-merge-rules": "^7.0.11",
-    "prettier": "^3.2.5"
+    "prettier": "^3.2.5",
+    "tsx": "^4.23.0"
   },
   "files": [
     "bin",
     "dist",
     "README.md",
-    "CHANGELOG.md"
-  ]
+    "CHANGELOG.md",
+    "!dist/**/*.spec.*"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/dts/generate.d.ts",
+      "default": "./dist/esm/generate.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "@types/chai": "^5.2.3",
+    "@types/mocha": "^10.0.1",
+    "chai": "^6.3.0",
+    "mocha": "^12.0.3"
+  }
 }

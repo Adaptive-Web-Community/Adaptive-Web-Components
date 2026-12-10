@@ -473,10 +473,11 @@ A style rule names ids, not selectors (decision 0025):
 
 | Task | 1.0 |
 | --- | --- |
-| Scan a package for `*.documentation.ts` and write sibling `*.contract.generated.ts` | `npm run generate:typescript-contract -- --scan <srcDir>` in `packages/adaptive-ui`, or `node --import tsx @adaptive-web/adaptive-ui/generate-typescript-contract --scan <srcDir>` |
-| Emit one module (explicit paths) | `npm run generate:typescript-contract -- <module> <exportName> <output.ts> [symbolPrefix]` |
-| Regenerate foundation `*.contract.generated.ts` on build | `npm run generate:contracts` in `packages/components-foundation` (runs before `build`) |
-| Project a documentation record to Markdown | `renderMarkdown(documentation)` writes the body; `npm run generate:markdown -- --scan <srcDir>` writes sibling `*.documentation.generated.md` |
+| Scan a package for `*.documentation.ts` and write sibling `*.contract.generated.ts` | `aui generate-contract-typescript <srcDir>` (`@adaptive-web/adaptive-ui-cli`); `aui generate-contract-typescript <srcDir> --check` writes nothing and fails when a file is missing, stale or has no documentation |
+| Emit one module (explicit paths) | `generateTypeScriptContractSource(documentation, options)`, which returns the source |
+| Regenerate foundation `*.contract.generated.ts` on build | `npm run generate:contract` in `packages/components-foundation` (runs `aui generate-contract-typescript` before `build`) |
+| Project a documentation record to Markdown | `renderMarkdown(documentation)` writes the body, `generateMarkdownSource(documentation, options)` the whole file; `aui generate-markdown <srcDir>` writes sibling `*.documentation.generated.md`, and takes `--check` |
+| `node --import tsx @adaptive-web/adaptive-ui/generate-typescript-contract` and `.../generate-markdown` | removed, with the single-file mode of both: use `aui generate-contract-typescript` and `aui generate-markdown`, which load the documentation modules with tsx themselves. They can import one another without an extension |
 
 Contract **conditions** in the typed `Contract` slice are the source of condition ids for styles; structure lists parts only. Property kinds
 (`ContractPropertyKind`) drive generated fields and docs tables.
