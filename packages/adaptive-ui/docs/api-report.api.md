@@ -725,6 +725,14 @@ export function fromCulori(color: Color_3): Color_2;
 export function fromDtcgGradient(gradient: DtcgGradient, angle?: number): LinearGradient_2;
 
 // @public
+export interface GenerateMarkdownOptions {
+    readonly sourceModule?: string;
+}
+
+// @public
+export function generateMarkdownSource(documentation: Documentation, options?: GenerateMarkdownOptions): string;
+
+// @public
 export interface GenerateTypeScriptContractOptions {
     readonly includeModules?: Readonly<Record<string, string>>;
     readonly sourceModule?: string;

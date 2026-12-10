@@ -50,6 +50,12 @@ describe("typeScriptContractConvention", () => {
         expect(typeScriptContractConvention.documentationExportName("button")).to.equal("buttonDocumentation");
         expect(typeScriptContractConvention.generatedFileName("button")).to.equal("button.contract.generated.ts");
     });
+
+    it("should take the module basename from a documentation file of any script extension", () => {
+        for (const extension of ["ts", "js", "mts", "mjs"]) {
+            expect(typeScriptContractConvention.moduleBasename(`text-field.documentation.${extension}`)).to.equal("text-field");
+        }
+    });
 });
 
 describe("generateTypeScriptContractSource", () => {

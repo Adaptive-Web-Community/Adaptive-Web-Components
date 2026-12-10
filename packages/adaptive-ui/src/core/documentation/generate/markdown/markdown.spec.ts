@@ -5,7 +5,7 @@ import {
     RuleStance,
     type Documentation,
 } from "../../index.js";
-import { markdownConvention, renderMarkdown } from "./markdown.js";
+import { generateMarkdownSource, markdownConvention, renderMarkdown } from "./markdown.js";
 
 const sampleDocumentation = {
     id: "sample",
@@ -67,6 +67,15 @@ const sampleDocumentation = {
 describe("markdownConvention", () => {
     it("should name the generated Markdown file beside the documentation module", () => {
         expect(markdownConvention.generatedFileName("button")).to.equal("button.documentation.generated.md");
+    });
+});
+
+describe("generateMarkdownSource", () => {
+    it("should put the rendered Markdown under a header that names its source", () => {
+        const source = generateMarkdownSource(sampleDocumentation, { sourceModule: "src/Sample/sample.documentation.ts" });
+
+        expect(source).to.match(/^<!--\nThis file is generated from src\/Sample\/sample\.documentation\.ts\nby @adaptive-web\/adaptive-ui\. Do not edit directly\.\n-->\n/);
+        expect(source.endsWith(renderMarkdown(sampleDocumentation))).to.equal(true);
     });
 });
 

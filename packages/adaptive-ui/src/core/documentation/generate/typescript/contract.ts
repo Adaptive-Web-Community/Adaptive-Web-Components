@@ -54,7 +54,7 @@ export const typeScriptContractConvention = {
      * Module basename from `button.documentation.ts` → `button`.
      */
     moduleBasename(documentationFileName: string): string {
-        return documentationFileName.replace(/\.documentation\.ts$/, "");
+        return documentationFileName.replace(/\.documentation\.(ts|js|mts|mjs)$/, "");
     },
 } as const;
 
@@ -132,7 +132,7 @@ type DocumentationForContractGeneration = IdentitySection & {
  * interface extends theirs, imported from the modules in {@link GenerateTypeScriptContractOptions.includeModules}. The slots of the
  * generated `Slots` are those of the whole contract, the included ones too.
  *
- * Run after documentation changes with the `generate-typescript-contract` package export or by calling this function directly.
+ * Run after documentation changes with `aui generate-contract-typescript` (from `@adaptive-web/adaptive-ui-cli`) or by calling this function directly.
  *
  * @public
  */
