@@ -142,16 +142,25 @@ describe("renderRules", () => {
         expect(rules.map(rule => rule.selector)).to.deep.equal([":host", ":host(:not([disabled]):hover)", ":host(:not([disabled]):active)"]);
     });
 
-    it("should make one rule of the states that have the same selector, where the later state wins", () => {
-        const rules = render(
-            { backgroundFill: { rest: "white", hover: "grey", active: "black" }, opacity: { hover: 0.5 } },
-            { ...Interactivity.disabledAttribute, part: "::before" }
-        );
+    it("should leave out a state whose selector does not select it, and warn, rather than let a later state replace it", () => {
+        const warnings: string[] = [];
+        const warn = console.warn;
+        console.warn = (message?: unknown) => warnings.push(String(message));
+        try {
+            const rules = render(
+                { backgroundFill: { rest: "white", hover: "grey", active: "black", disabled: "silver" }, opacity: { hover: 0.5 } },
+                { ...Interactivity.disabledAttribute, part: "::before" }
+            );
 
-        expect(rules).to.deep.equal([
-            { selector: "::before", declarations: { background: "white" } },
-            { selector: ":host(:not([disabled]))::before", declarations: { background: "black", opacity: "0.5" } },
-        ]);
+            expect(rules).to.deep.equal([
+                { selector: "::before", declarations: { background: "white" } },
+                { selector: ":host([disabled])::before", declarations: { background: "silver" } },
+            ]);
+            expect(warnings.join("\n")).to.include("::before");
+            expect(warnings.join("\n")).to.include("hover, active");
+        } finally {
+            console.warn = warn;
+        }
     });
 
     it("should merge the declarations of one state into one rule, in the order of the properties", () => {

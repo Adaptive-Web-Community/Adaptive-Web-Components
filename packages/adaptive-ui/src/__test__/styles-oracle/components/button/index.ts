@@ -10,6 +10,7 @@ const tokens = refs<ReferenceLibraryTokens>();
 const buttonDocumentation = defineDocumentation({
     id: "button",
     structure: {
+        interactive: true,
         parts: {
             control: {},
             content: {},

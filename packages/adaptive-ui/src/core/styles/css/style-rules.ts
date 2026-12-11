@@ -6,7 +6,7 @@ import { contentStyleProperties, StyleProperties, StyleValue, StyleValues } from
 import { StyleRule, StyleRules, StyleRuleTarget } from "../rule.js";
 import { Treatment, treatmentProperties } from "../treatment.js";
 import { TreatmentRef, TreatmentResolver } from "../treatment-token.js";
-import { contextFillOf, renderAboveRules, RenderedRules, renderElementRules, TokenPropertiesResolver, uniqueOnFills } from "./rules.js";
+import { assignFillStates, contextFillOf, FillAssignments, renderAboveRules, RenderedRules, renderElementRules, TokenPropertiesResolver, uniqueOnFills } from "./rules.js";
 import { SelectorAbove, SelectorParameters } from "./selector.js";
 import { CssConditionSelectors, CssFocusTarget, CssSelectors, Focus, FocusDefinition, Interactivity } from "./selectors.js";
 
@@ -269,6 +269,10 @@ interface EffectiveRule {
     // An authored rule, which can set the fill of its part for what is on it, with the conditions it matches on the context.
     readonly authored?: boolean;
     readonly conditions?: StyleRuleTarget["conditions"];
+    /**
+     * The part presents as interactive. Omitted for a rule the anatomy adds, which keeps the states the selector map allows.
+     */
+    readonly presentsAsInteractive?: boolean;
 }
 
 // The id of a part, or none where its selector is the selector of the context itself.
@@ -291,9 +295,36 @@ function effectiveRules(
         params: resolveTarget(rule.target, selectors),
         ...partOf(selectors, rule.target?.part),
         authored: true,
+        presentsAsInteractive: partIsInteractive(structure, rule.target?.part),
         ...(rule.target?.conditions !== undefined && { conditions: rule.target.conditions }),
     }));
     return [...leading, ...authored];
+}
+
+// The part presents as interactive: its own flag, or the part it is in when it doesn't say, and the component's omitted value is not interactive.
+// `true` presents as interactive even when the part it is in does not. The context, `*`, and a part the structure doesn't have use the component's value.
+function partIsInteractive(structure: Structure | undefined, partId: string | undefined): boolean {
+    if (structure === undefined || partId === undefined || partId === "*") {
+        return structure?.interactive === true;
+    }
+    const parts = new Map(structureParts(structure).map(part => [part.id, part]));
+    const visit = (id: string | undefined): boolean => {
+        if (id === undefined) {
+            return structure.interactive === true;
+        }
+        const node = parts.get(id);
+        if (node === undefined) {
+            return structure.interactive === true;
+        }
+        if (node.part.interactive === true) {
+            return true;
+        }
+        if (node.part.interactive === false) {
+            return false;
+        }
+        return visit(node.parent);
+    };
+    return visit(partId);
 }
 
 // The parent of each part, where a part at the top of the structure is in the context. A part that the structure doesn't have has none.
@@ -401,36 +432,47 @@ function aboveOf(target: SelectorParameters, fillRule: EffectiveRule, selectors:
     return { params, above: { part: `${part}${fillRule.params.partCondition ?? ""}`, stateOnContext: fillRule.params.stateOnContext } };
 }
 
-// Renders a rule, with what it has on a fill: its content on its own fill, and what isn't on its own fill on the nearest fill above.
+interface RuleRender extends RenderedRules {
+    /** The states of a fill, to be written on the part that owns the fill. */
+    readonly assignments: { owner: EffectiveRule; assignments: FillAssignments }[];
+}
+
+// Renders a rule, with what it has on a fill: its content on its own fill, and what isn't on its own fill as the on-fill custom property.
+// The fill's other states are assignments for the part that owns the fill.
 function renderRule(
     rule: EffectiveRule,
     tokens: TokenPropertiesResolver,
     selectors: CssSelectors | undefined,
     parents: Map<string, string | undefined>,
     fillRules: Map<string | undefined, { rule: EffectiveRule; fill: Library.Ref<unknown, never> }[]>
-): RenderedRules {
+): RuleRender {
     const properties = rule.properties;
     const ownFill = contextFillOf(properties, tokens);
     const above = nearestFillRules(rule.part, parents, fillRules).filter(({ rule: fillRule }) => canMatchAtOnce(rule, fillRule));
     const onAbove = new Map(
         Array.from(properties).filter(([key, value]) => (ownFill === undefined || !contentStyleProperties.has(key)) && isContextualValue(value, tokens))
     );
+    const interactive = rule.presentsAsInteractive;
     if (above.length === 0 || onAbove.size === 0) {
-        return renderElementRules(properties, rule.params, tokens, { content: ownFill });
+        return { ...renderElementRules(properties, rule.params, tokens, { content: ownFill }, { interactive }), assignments: [] };
     }
 
     // Where a fill above is set without a condition, it is always under the part, so a value on it doesn't need the token itself. A set
     // keeps its values that aren't on a fill.
     const always = above.some(({ rule: fillRule }) => !fillRule.params.contextCondition && !fillRule.params.partCondition);
     const own = always ? withoutContextual(properties, onAbove, tokens) : properties;
-    const rendered = [renderElementRules(own, rule.params, tokens, { content: ownFill })];
+    const rendered = [renderElementRules(own, rule.params, tokens, { content: ownFill }, { interactive })];
+    const assignments: RuleRender["assignments"] = [];
     for (const { rule: fillRule, fill } of above) {
         const { params, above: part } = aboveOf(rule.params, fillRule, selectors);
-        rendered.push(renderAboveRules(onAbove, params, tokens, part, fill));
+        const aboveRules = renderAboveRules(onAbove, params, tokens, part, fill, { interactive });
+        rendered.push(aboveRules);
+        assignments.push({ owner: fillRule, assignments: aboveRules.assignments });
     }
     return {
         rules: rendered.flatMap(({ rules }) => rules),
         onFills: uniqueOnFills(rendered.flatMap(({ onFills }) => onFills)),
+        assignments,
     };
 }
 
@@ -448,8 +490,9 @@ function renderRule(
  * - The content of an element, its foreground, is on the background fill of its own rule.
  *
  * - The box of an element, like its borders and its outline, and the content of a rule without a background fill, are on the fill of the
- *   nearest part above it in the structure that has a rule with a background fill, up to the context. The value is rendered for each of
- *   those rules, in the state of that part and with its conditions.
+ *   nearest part above it in the structure that has a rule with a background fill, up to the context. The element refers to
+ *   `--<token>-on-<fill>`. The part that owns the fill sets that custom property to the value of each state it has, so what is on the fill
+ *   changes with the fill.
  *
  * A background fill that isn't a token that can be the context, like a gradient, isn't the context of what is on it. Without a fill, a value
  * is the token itself, in the color context of the scope.
@@ -465,8 +508,23 @@ export function renderStyleRules(styleRules: StyleRules, options: StyleRulesOpti
     const parents = parentsOf(options.structure);
     const fillRules = fillRulesOf(rules, options.tokens);
     const rendered = rules.map(rule => renderRule(rule, options.tokens, options.selectors, parents, fillRules));
+    const byOwner = new Map<EffectiveRule, FillAssignments>();
+    for (const result of rendered) {
+        for (const { owner, assignments } of result.assignments) {
+            const merged = byOwner.get(owner) ?? new Map();
+            for (const [state, declarations] of assignments) {
+                merged.set(state, { ...merged.get(state), ...declarations });
+            }
+            byOwner.set(owner, merged);
+        }
+    }
+    const css = rendered.map(result => result.rules);
+    for (const [owner, assignments] of byOwner) {
+        const index = rules.indexOf(owner);
+        css[index] = assignFillStates(css[index], owner.params, assignments, owner.presentsAsInteractive !== false);
+    }
     return {
-        rules: rendered.flatMap(({ rules }) => rules),
+        rules: css.flat(),
         onFills: uniqueOnFills(rendered.flatMap(({ onFills }) => onFills)),
     };
 }

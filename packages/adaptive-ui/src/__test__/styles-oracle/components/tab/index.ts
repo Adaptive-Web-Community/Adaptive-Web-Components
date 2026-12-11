@@ -9,7 +9,7 @@ const tokens = refs<ReferenceLibraryTokens>();
 
 const tabDocumentation = defineDocumentation({
     id: "tab",
-    structure: { parts: {} },
+    structure: { interactive: true, parts: {} },
     contract: { properties: [], slots: [] },
 });
 

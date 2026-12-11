@@ -149,7 +149,10 @@ const capabilities: Capability[] = [
     {
         name: "uses a custom selector for the focus indicator state",
         file: "code/stress-selectors.css",
-        includes: [".stress-selectors .content.is-focused { outline-offset: 1px;", ".stress-selectors.is-hovered .content.is-focused { outline-color:"],
+        includes: [
+            ".stress-selectors .content.is-focused { outline-offset: 1px;",
+            "--color-focusStroke-on-color-neutral-fill-subtle: var(--color-focusStroke-on-color-neutral-fill-subtle-hover);",
+        ],
     },
     {
         name: "adds `fill: currentcolor` for the foreground at rest",
@@ -171,7 +174,7 @@ const capabilities: Capability[] = [
         file: "code/stress-selectors.css",
         includes: [
             ".stress-selectors .content { background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle); }",
-            ".stress-selectors.is-active .content.is-focused { outline-color: var(--color-focusStroke-on-color-neutral-fill-subtle-active); }",
+            "--color-focusStroke-on-color-neutral-fill-subtle: var(--color-focusStroke-on-color-neutral-fill-subtle-active);",
         ],
     },
     {
@@ -179,13 +182,16 @@ const capabilities: Capability[] = [
         file: "code/stress-selectors.css",
         includes: [
             ".stress-selectors[aria-selected=\"true\"] .content {",
-            ".stress-selectors[aria-selected=\"true\"]:not(.locked).is-hovered .content {",
+            "--color-neutral-fill-subtle-on-color-neutral-fill-subtle: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-hover);",
         ],
     },
     {
         name: "applies the state to the context element instead of the part",
         file: "code/stress-selectors.css",
-        includes: [".stress-selectors:not(.locked).is-hovered .label { color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover); }"],
+        includes: [
+            ".stress-selectors .label { color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle);",
+            "--color-neutral-stroke-readable-on-color-neutral-fill-subtle: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover);",
+        ],
     },
     {
         name: "supports a condition on the part",
@@ -197,8 +203,8 @@ const capabilities: Capability[] = [
         file: "code/stress-selectors.css",
         includes: [
             ".stress-selectors::before { background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle); }",
-            ".stress-selectors:not(.locked).is-hovered::part(icon) { color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-hover); }",
-            ".stress-selectors.locked::part(icon) { color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-disabled); }",
+            ".stress-selectors::part(icon) { color: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle);",
+            "--color-neutral-stroke-readable-on-color-neutral-fill-subtle: var(--color-neutral-stroke-readable-on-color-neutral-fill-subtle-disabled);",
         ],
     },
     {
@@ -214,7 +220,7 @@ const capabilities: Capability[] = [
     {
         name: "ignores the interactive condition when requested for the target",
         file: "code/stress-selectors.css",
-        includes: [".stress-selectors.is-hovered .content { background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle-hover); }"],
+        includes: [".stress-selectors .content { background: var(--color-neutral-fill-subtle-on-color-neutral-fill-subtle); }"],
     },
     {
         name: "uses the directory name and `:host` when the anatomy has no name or context",
@@ -432,7 +438,7 @@ const capabilities: Capability[] = [
         file: "json/stress-on-fill.css",
         includes: [
             ".stress-on-fill .icon { color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle);",
-            ".stress-on-fill:not([disabled]):hover .icon { color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-hover); }",
+            "--color-neutral-stroke-readable-on-color-accent-fill-subtle: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-hover);",
         ],
         excludes: [".missing"],
     },

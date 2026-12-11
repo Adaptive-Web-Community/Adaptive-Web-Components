@@ -7,7 +7,7 @@ import { isGradient, isPaint } from "../../color/paint.js";
 import { contextualTokensOf, OnFillContext, TokenOnFill, valueOnFill } from "../on-fill.js";
 import { contentStyleProperties, StyleProperty, StyleValue, StyleValues } from "../properties.js";
 import { stylePropertyToCssProperty } from "./css.js";
-import { makeSelector, SelectorAbove, SelectorParameters } from "./selector.js";
+import { makeSelector, SelectorAbove, SelectorParameters, selectorSelectsState } from "./selector.js";
 
 /**
  * A rule of CSS: a selector, and the value of each of its properties, in order. It is plain data, which {@link formatRules} writes.
@@ -269,6 +269,51 @@ function hasState(params: SelectorParameters, state: InteractiveState): boolean 
     }
 }
 
+// Hover, active, and focus are how a part presents as interactive. A part that doesn't has its rest, and its disabled when it can be.
+const presentedStates: readonly InteractiveState[] = [InteractiveState.hover, InteractiveState.active, InteractiveState.focus];
+
+/**
+ * Whether the target has `state`. A part that does not present as interactive has its rest, and its disabled when the selector map has one.
+ *
+ * @internal
+ */
+export function targetHasState(params: SelectorParameters, state: InteractiveState, interactive: boolean): boolean {
+    if (!hasState(params, state)) {
+        return false;
+    }
+    return interactive || state === InteractiveState.rest || state === InteractiveState.disabled;
+}
+
+function targetLabel(params: SelectorParameters): string {
+    return params.part ?? params.context ?? ":host";
+}
+
+// The states of a value that this target writes. A property set to a token has every state it has when the part presents as interactive,
+// and otherwise its rest and its disabled. Hover, active, or focus named on a part that does not present as interactive are left out.
+function statesOfValue(
+    value: StyleValues,
+    fill: Library.Ref<unknown, never> | undefined,
+    render: Render,
+    interactive: boolean,
+    named: Set<InteractiveState>
+): Map<InteractiveState, string> {
+    const values = valuesByState(value, fill, render);
+    if (interactive) {
+        return values;
+    }
+    if (isInteractiveSet(value)) {
+        for (const state of presentedStates) {
+            if (values.has(state)) {
+                named.add(state);
+            }
+        }
+    }
+    for (const state of presentedStates) {
+        values.delete(state);
+    }
+    return values;
+}
+
 interface Render {
     readonly tokens: TokenPropertiesResolver;
     readonly onFills: TokenOnFill[];
@@ -313,6 +358,20 @@ export function contextFillOf(properties: ReadonlyMap<string, StyleValues>, toke
 }
 
 /**
+ * How the states of a target are chosen. Omitted, the target presents as interactive, as {@link renderRules} does. The part's flag is passed
+ * by the style rules.
+ *
+ * @internal
+ */
+export interface ElementRuleOptions {
+    /**
+     * The part presents as interactive. When it does not, a property set to a token has its rest and its disabled, and hover, active, or
+     * focus named in a set are not written.
+     */
+    readonly interactive?: boolean;
+}
+
+/**
  * Renders the properties of an element on the fills given, see {@link renderRules}.
  *
  * @internal
@@ -321,15 +380,18 @@ export function renderElementRules(
     properties: Iterable<readonly [string, StyleValues]>,
     params: SelectorParameters,
     tokens: TokenPropertiesResolver,
-    fills: ElementFills
+    fills: ElementFills,
+    options?: ElementRuleOptions
 ): RenderedRules {
     const render: Render = { tokens, onFills: [] };
+    const interactive = options?.interactive !== false;
+    const named = new Set<InteractiveState>();
     const rules = new Map<InteractiveState, Record<string, string>>();
     for (const [key, value] of properties) {
         const cssProperty = isStyleProperty(key) ? stylePropertyToCssProperty(key) : key;
         const fill = contentStyleProperties.has(key) ? fills.content : fills.box;
-        for (const [state, css] of valuesByState(value, fill, render)) {
-            if (!hasState(params, state)) {
+        for (const [state, css] of statesOfValue(value, fill, render, interactive, named)) {
+            if (!targetHasState(params, state, interactive)) {
                 continue;
             }
             const declarations = rules.get(state) ?? {};
@@ -340,32 +402,58 @@ export function renderElementRules(
             rules.set(state, declarations);
         }
     }
-    // States that have the same selector, like those of a pseudo-element, which can't follow a state, are one rule: the later state wins.
-    const bySelector = new Map<string, Record<string, string>>();
-    for (const state of ruleStates) {
-        const declarations = rules.get(state);
-        if (declarations) {
-            const selector = makeSelector(params, state);
-            bySelector.set(selector, { ...bySelector.get(selector), ...declarations });
-        }
+    if (named.size > 0) {
+        console.warn(`"${targetLabel(params)}" is not interactive, so ${listed(named)} are not written.`);
     }
-    return {
-        rules: Array.from(bySelector, ([selector, declarations]) => ({ selector, declarations })),
-        onFills: uniqueOnFills(render.onFills),
-    };
+    const { rules: cssRules, dropped } = rulesBySelector(rules, params);
+    if (dropped.size > 0) {
+        console.warn(`"${targetLabel(params)}" has no selector for ${listed(dropped)}, so those states are not written.`);
+    }
+    return { rules: cssRules, onFills: uniqueOnFills(render.onFills) };
 }
 
-// A state that is disabled and one that is interactive can't be matched at once.
-const canBeAtOnce = (a: InteractiveState, b: InteractiveState): boolean =>
-    a === InteractiveState.rest || b === InteractiveState.rest || (a === InteractiveState.disabled) === (b === InteractiveState.disabled);
+function listed(states: Iterable<InteractiveState>): string {
+    return ruleStates.filter(state => new Set(states).has(state)).join(", ");
+}
+
+// One rule for each selector. A state whose selector does not select it, such as the hover of a pseudo-element, is left out: the later
+// state does not replace an earlier one that shares its selector.
+function rulesBySelector(
+    rules: ReadonlyMap<InteractiveState, Record<string, string>>,
+    params: SelectorParameters
+): { rules: CssRule[]; dropped: Set<InteractiveState> } {
+    const bySelector = new Map<string, Record<string, string>>();
+    const dropped = new Set<InteractiveState>();
+    for (const state of ruleStates) {
+        const declarations = rules.get(state);
+        if (declarations === undefined) {
+            continue;
+        }
+        const selector = makeSelector(params, state);
+        if (!selectorSelectsState(params, state, selector) || bySelector.has(selector)) {
+            dropped.add(state);
+            continue;
+        }
+        bySelector.set(selector, declarations);
+    }
+    return { rules: Array.from(bySelector, ([selector, declarations]) => ({ selector, declarations })), dropped };
+}
 
 /**
- * Renders the values of an element that are on the fill of a part above it, or of the context, in each state of the fill.
+ * The custom properties a fill's owner sets, one record of declarations for each state of the fill. The rest is the custom property a child
+ * refers to, so it is not set again.
+ *
+ * @internal
+ */
+export type FillAssignments = Map<InteractiveState, Record<string, string>>;
+
+/**
+ * Renders the values of an element that are on the fill of a part above it, or of the context.
  *
  * @remarks
- * A value on a fill follows the fill: in each state of the fill, which is matched on the part above, it is the token made on the fill in
- * that state. A set of refs keeps its own states as well, on the element as its rule has them, like the focus of a focus indicator. Where
- * the two states are matched on the same element, only the same state, or the rest of the set, is.
+ * The element refers to the on-fill custom property, `--<token>-on-<fill>`, and does not repeat the fill's states in its selector. A set
+ * keeps the states it names, on the element. {@link assignFillStates} writes each other state of the fill onto the part that owns it, as an
+ * assignment of that custom property.
  *
  * @internal
  */
@@ -374,45 +462,126 @@ export function renderAboveRules(
     params: SelectorParameters,
     tokens: TokenPropertiesResolver,
     above: Omit<SelectorAbove, "state">,
-    fill: Library.Ref<unknown, never>
-): RenderedRules {
+    fill: Library.Ref<unknown, never>,
+    options?: ElementRuleOptions
+): RenderedRules & { readonly assignments: FillAssignments } {
+    const interactive = options?.interactive !== false;
     const onFills: TokenOnFill[] = [];
-    const sameElement = (above.part === undefined || above.stateOnContext === true) && (!params.part || params.stateOnContext === true);
-    const bySelector = new Map<string, Record<string, string>>();
-    for (const fillState of ruleStates) {
-        if (!hasState(params, fillState)) {
-            continue;
-        }
-        for (const state of ruleStates) {
-            if (!hasState(params, state) || !canBeAtOnce(state, fillState) || (sameElement && state !== InteractiveState.rest && state !== fillState)) {
+    const named = new Set<InteractiveState>();
+    const assignments: FillAssignments = new Map();
+    const rules = new Map<InteractiveState, Record<string, string>>();
+    for (const [key, value] of properties) {
+        const cssProperty = isStyleProperty(key) ? stylePropertyToCssProperty(key) : key;
+        for (const [state, member] of membersOnFill(value, interactive, named)) {
+            if (tokens(pathOf(member)).contextual !== true || !targetHasState(params, state, interactive)) {
                 continue;
             }
-            const declarations: Record<string, string> = {};
-            for (const [key, value] of properties) {
-                const member = isRef(value) ? (state === InteractiveState.rest ? value : undefined) : isInteractiveSet<StyleValue>(value) ? value[state] : undefined;
-                if (!isRef(member) || tokens(pathOf(member)).contextual !== true) {
+            const pair = tokens(pathOf(member), pathOf(fill));
+            const base = stateProperty(pair, InteractiveState.rest);
+            if (base === undefined) {
+                continue;
+            }
+            onFills.push({ token: member, fill });
+            const declarations = rules.get(state) ?? {};
+            declarations[cssProperty] = `var(${base})`;
+            if (key === StyleProperty.foregroundFill && state === InteractiveState.rest) {
+                declarations.fill = "currentcolor";
+            }
+            rules.set(state, declarations);
+            for (const fillState of pair.states ?? []) {
+                if (fillState === InteractiveState.rest) {
                     continue;
                 }
-                const property = stateProperty(tokens(pathOf(member), pathOf(fill)), fillState);
+                const property = stateProperty(pair, fillState);
                 if (property === undefined) {
                     continue;
                 }
-                onFills.push({ token: member, fill });
-                declarations[isStyleProperty(key) ? stylePropertyToCssProperty(key) : key] = `var(${property})`;
-                if (key === StyleProperty.foregroundFill && state === InteractiveState.rest && fillState === InteractiveState.rest) {
-                    declarations.fill = "currentcolor";
-                }
-            }
-            if (Object.keys(declarations).length > 0) {
-                const selector = makeSelector({ ...params, above: { ...above, state: fillState } }, state);
-                bySelector.set(selector, { ...bySelector.get(selector), ...declarations });
+                const assigned = assignments.get(fillState) ?? {};
+                assigned[base] = `var(${property})`;
+                assignments.set(fillState, assigned);
             }
         }
     }
-    return {
-        rules: Array.from(bySelector, ([selector, declarations]) => ({ selector, declarations })),
-        onFills: uniqueOnFills(onFills),
-    };
+    if (named.size > 0) {
+        console.warn(`"${targetLabel(params)}" is not interactive, so ${listed(named)} are not written.`);
+    }
+    const { rules: cssRules, dropped } = rulesBySelector(rules, { ...params, above: { ...above, state: InteractiveState.rest } });
+    if (dropped.size > 0) {
+        console.warn(`"${targetLabel(params)}" has no selector for ${listed(dropped)}, so those states are not written.`);
+    }
+    return { rules: cssRules, onFills: uniqueOnFills(onFills), assignments };
+}
+
+// A property set to a token is the rest of that token. A set names its states, and hover, active, or focus named on a part that does not
+// present as interactive are left out.
+function membersOnFill(
+    value: StyleValues,
+    interactive: boolean,
+    named: Set<InteractiveState>
+): [InteractiveState, Library.Ref<unknown, never>][] {
+    if (isRef(value)) {
+        return [[InteractiveState.rest, value]];
+    }
+    if (!isInteractiveSet<StyleValue>(value)) {
+        return [];
+    }
+    const members: [InteractiveState, Library.Ref<unknown, never>][] = [];
+    for (const state of ruleStates) {
+        const member = value[state];
+        if (!isRef(member)) {
+            continue;
+        }
+        if (!interactive && presentedStates.includes(state)) {
+            named.add(state);
+            continue;
+        }
+        members.push([state, member]);
+    }
+    return members;
+}
+
+/**
+ * Writes the states of a fill onto the rules of the part that owns it: in each state, the on-fill custom property a child refers to is set
+ * to the value of that state.
+ *
+ * @internal
+ */
+export function assignFillStates(
+    rules: readonly CssRule[],
+    params: SelectorParameters,
+    assignments: ReadonlyMap<InteractiveState, Readonly<Record<string, string>>>,
+    interactive: boolean
+): CssRule[] {
+    const bySelector = new Map<string, Record<string, string>>(rules.map(rule => [rule.selector, { ...rule.declarations }]));
+    for (const state of ruleStates) {
+        const declarations = assignments.get(state);
+        if (declarations === undefined || !targetHasState(params, state, interactive)) {
+            continue;
+        }
+        const selector = makeSelector(params, state);
+        if (!selectorSelectsState(params, state, selector)) {
+            continue;
+        }
+        bySelector.set(selector, { ...bySelector.get(selector), ...declarations });
+    }
+    const seen = new Set<string>();
+    const result: CssRule[] = [];
+    for (const rule of rules) {
+        if (seen.has(rule.selector)) {
+            continue;
+        }
+        seen.add(rule.selector);
+        result.push({ selector: rule.selector, declarations: bySelector.get(rule.selector)! });
+    }
+    for (const state of ruleStates) {
+        const selector = makeSelector(params, state);
+        if (seen.has(selector) || !bySelector.has(selector)) {
+            continue;
+        }
+        seen.add(selector);
+        result.push({ selector, declarations: bySelector.get(selector)! });
+    }
+    return result;
 }
 
 /**
@@ -438,8 +607,8 @@ export function uniqueOnFills(onFills: Iterable<TokenOnFill>): TokenOnFill[] {
  * A property of Adaptive UI, like `backgroundFill`, is written as its CSS property, and any other key as it is. The properties are the
  * effective ones, with the shorthands expanded. The declarations of a state are one rule, and the rules are in the order rest, focus, hover,
  * active, disabled, whatever order the properties give their states: the rules of two states can match at once with the same specificity
- * (a pressed element is also hovered), and the later one wins. States that have the same selector, like those of a pseudo-element, are one
- * rule, where the later state wins. A foreground fill also sets `fill` to `currentcolor` at rest, for icons.
+ * (a pressed element is also hovered), and the later one wins. A state is written only when its selector selects that state, so the hover
+ * of a pseudo-element is not written over the rest. A foreground fill also sets `fill` to `currentcolor` at rest, for icons.
  *
  * The background fill of the element is the color context of its content: a foreground that depends on the color context is made on it, as
  * `--<token>-on-<fill>`, when the background fill is a token that can be the context. What is on the box of the element, like its borders,

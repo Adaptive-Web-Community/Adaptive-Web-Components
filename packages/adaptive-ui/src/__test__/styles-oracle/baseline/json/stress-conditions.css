@@ -27,15 +27,19 @@
 }
 .stress-conditions.selected:not([aria-busy="true"]):focus-visible {
   background: var(--color-accent-fill-ideal-focus);
+  --color-accent-stroke-readable-on-color-accent-fill-ideal: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-focus);
 }
 .stress-conditions.selected:not([aria-busy="true"]):hover {
   background: var(--color-accent-fill-ideal-hover);
+  --color-accent-stroke-readable-on-color-accent-fill-ideal: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-hover);
 }
 .stress-conditions.selected:not([aria-busy="true"]):active {
   background: var(--color-accent-fill-ideal-active);
+  --color-accent-stroke-readable-on-color-accent-fill-ideal: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-active);
 }
 .stress-conditions.selected[aria-busy="true"] {
   background: var(--color-accent-fill-ideal-disabled);
+  --color-accent-stroke-readable-on-color-accent-fill-ideal: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-disabled);
 }
 .stress-conditions:not(.selected) {
   background: var(--color-neutral-fill-subtle);
@@ -85,28 +89,4 @@
   .content {
   color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal);
   fill: currentcolor;
-}
-.stress-conditions.size-small[emphasis="high"].selected:not(
-    [aria-busy="true"]
-  ):not([aria-busy="true"]):focus-visible
-  .content {
-  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-focus);
-}
-.stress-conditions.size-small[emphasis="high"].selected:not(
-    [aria-busy="true"]
-  ):not([aria-busy="true"]):hover
-  .content {
-  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-hover);
-}
-.stress-conditions.size-small[emphasis="high"].selected:not(
-    [aria-busy="true"]
-  ):not([aria-busy="true"]):active
-  .content {
-  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-active);
-}
-.stress-conditions.size-small[emphasis="high"].selected:not(
-    [aria-busy="true"]
-  )[aria-busy="true"]
-  .content {
-  color: var(--color-accent-stroke-readable-on-color-accent-fill-ideal-disabled);
 }

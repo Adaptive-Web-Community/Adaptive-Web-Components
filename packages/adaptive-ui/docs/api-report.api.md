@@ -79,6 +79,11 @@ export interface AnatomyTreatments {
 // @public
 export function asOverlay(intendedColor: Color_2, reference: Color_2): OverlayColor;
 
+// Warning: (ae-internal-missing-underscore) The name "assignFillStates" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function assignFillStates(rules: readonly CssRule[], params: SelectorParameters, assignments: ReadonlyMap<InteractiveState, Readonly<Record<string, string>>>, interactive: boolean): CssRule[];
+
 // Warning: (ae-internal-missing-underscore) The name "atName" should be prefixed with an underscore because the declaration is marked as @internal
 //
 // @internal
@@ -650,6 +655,13 @@ export interface ElementPartDefinition {
     readonly when?: PartWhen | readonly PartWhen[];
 }
 
+// Warning: (ae-internal-missing-underscore) The name "ElementRuleOptions" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export interface ElementRuleOptions {
+    readonly interactive?: boolean;
+}
+
 // @public
 export function endDeltaColorSet(palette: Palette, references: InteractivePaintSet, minContrast: number, deltas: InteractiveSet<number>, options?: Omit<ColorSetOptions, "zeroAsTransparent">): InteractiveColorSet;
 
@@ -672,6 +684,11 @@ export type ExpressionToken = DesignToken.Custom<typeof AdaptiveDesignToken.expr
 
 // @public
 export const extensionKey = "adaptive-ui";
+
+// Warning: (ae-internal-missing-underscore) The name "FillAssignments" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export type FillAssignments = Map<InteractiveState, Record<string, string>>;
 
 // @public
 export const Focus: {
@@ -1143,7 +1160,9 @@ export function relativeLuminance(paint: Paint): number;
 // Warning: (ae-internal-missing-underscore) The name "renderAboveRules" should be prefixed with an underscore because the declaration is marked as @internal
 //
 // @internal
-export function renderAboveRules(properties: ReadonlyMap<string, StyleValues>, params: SelectorParameters, tokens: TokenPropertiesResolver, above: Omit<SelectorAbove, "state">, fill: Library.Ref<unknown, never>): RenderedRules;
+export function renderAboveRules(properties: ReadonlyMap<string, StyleValues>, params: SelectorParameters, tokens: TokenPropertiesResolver, above: Omit<SelectorAbove, "state">, fill: Library.Ref<unknown, never>, options?: ElementRuleOptions): RenderedRules & {
+    readonly assignments: FillAssignments;
+};
 
 // @public
 export interface RenderedRules {
@@ -1154,7 +1173,7 @@ export interface RenderedRules {
 // Warning: (ae-internal-missing-underscore) The name "renderElementRules" should be prefixed with an underscore because the declaration is marked as @internal
 //
 // @internal
-export function renderElementRules(properties: Iterable<readonly [string, StyleValues]>, params: SelectorParameters, tokens: TokenPropertiesResolver, fills: ElementFills): RenderedRules;
+export function renderElementRules(properties: Iterable<readonly [string, StyleValues]>, params: SelectorParameters, tokens: TokenPropertiesResolver, fills: ElementFills, options?: ElementRuleOptions): RenderedRules;
 
 // @public
 export function renderMarkdown(documentation: Documentation): string;
@@ -1232,6 +1251,11 @@ export interface SelectorParameters extends InteractivityDefinition {
     readonly partCondition?: string;
     readonly stateOnContext?: boolean;
 }
+
+// Warning: (ae-internal-missing-underscore) The name "selectorSelectsState" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function selectorSelectsState(params: SelectorParameters, state: InteractiveState, selector: string): boolean;
 
 // @beta @deprecated (undocumented)
 export interface SerializableAnatomy {
@@ -1320,6 +1344,11 @@ export interface SlotPlacement {
     readonly slot: true;
     readonly when?: PartWhen | readonly PartWhen[];
 }
+
+// Warning: (ae-internal-missing-underscore) The name "stateSelectorOf" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function stateSelectorOf(params: SelectorParameters, state: InteractiveState): string;
 
 // @public
 export function stepCountFor(stepSize: number): number;
@@ -1547,6 +1576,11 @@ export const swatchAsOverlay: typeof colorAsOverlay;
 
 // @public
 export function swatchAt(palette: Palette, index: number): Color_2;
+
+// Warning: (ae-internal-missing-underscore) The name "targetHasState" should be prefixed with an underscore because the declaration is marked as @internal
+//
+// @internal
+export function targetHasState(params: SelectorParameters, state: InteractiveState, interactive: boolean): boolean;
 
 // Warning: (ae-internal-missing-underscore) The name "toCulori" should be prefixed with an underscore because the declaration is marked as @internal
 //

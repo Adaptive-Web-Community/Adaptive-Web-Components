@@ -11,6 +11,7 @@ const { density } = tokens;
 const textFieldDocumentation = defineDocumentation({
     id: "textField",
     structure: {
+        interactive: true,
         parts: {
             label: {},
             root: {},
