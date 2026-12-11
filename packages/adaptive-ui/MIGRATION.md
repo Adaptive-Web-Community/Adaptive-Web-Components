@@ -406,10 +406,18 @@ refer to the token. A part under a fill that named it, like `onFill(color.neutra
   (was `-value`), and `--color-accent-stroke-readable-on-color-accent-fill-subtle` (was `--color-accent-stroke-readable-on-accent-fill-subtle-rest`).
 - A set has only the states that it has a value for (decision 0006), so a foreground of an element that isn't interactive, with a rest and a
   disabled, has no rules for the hover, the active, and the focus, which repeated the rest.
-- The rules of the states are in the order rest, focus, hover, active, disabled. States that have the same selector, like those of a
-  pseudo-element, are one rule, where the later state wins, as before.
-- A token on a fill has the states of the fill: a part on the fill of a component, like its label, follows the hover of the component, with
-  the state of the part above in its selector (`.control:hover .button`). A pseudo-element and an exported part take the states of the context.
+- A property set to a token — the value is the token, not a set that names states such as `{ rest: token }` — has the states of the part
+  (decision [0031](../../docs/decisions/0031-a-part-presents-as-interactive-when-it-says-so.md)). The part presents as interactive when it,
+  or a part it is in, says so. The component's omitted value is not interactive. Then the property has hover, active, and focus. Otherwise
+  it has its rest, and its disabled when the component can be disabled. Hover, active, or focus named on a part that is not interactive
+  warns, and those states are not written. `{ rest: token }` and the `*Element` treatments (`foregroundStrongElement` and the others) are
+  the old way to hold a value at rest. Write the token on a part whose flag already says whether it is interactive.
+- The rules of the states are in the order rest, focus, hover, active, disabled. A state is written only when its selector selects that
+  state. A pseudo-element, an exported part, and `*` have no selector for hover, active, or focus, so those states are not written, and a
+  warning names them. The later state does not win.
+- A value on a fill refers to `--<token>-on-<fill>`. The part that owns the fill sets that custom property in each state it has
+  (`--<token>-on-<fill>: var(--<token>-on-<fill>-hover)` when it is hovered). What is on the fill changes with the fill, and has no selector
+  for the owner's state.
 - The `aui` CLI (package `@adaptive-web/adaptive-ui-cli`) renders with the reference library and needs no DOM. An anatomy written as JSON names its treatments in `treatments` (was
   `styles`), by their path, and a name of 0.14 still finds one, with a warning to update it; an unknown name is a warning. A property names
   a token by its path, and `<token>.rest` of an interactive token is its rest.

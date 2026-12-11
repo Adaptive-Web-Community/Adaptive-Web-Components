@@ -1,6 +1,6 @@
 # 0030. A fill is the color context of what is on it, found as the styles are rendered
 
-- Status: Accepted
+- Status: Accepted. The selectors a child grew for each state of a fill are superseded by [0031](0031-a-part-presents-as-interactive-when-it-says-so.md)
 - Date: 2026-12-02
 - Package: adaptive-ui
 - Supersedes: in [0013](0013-a-value-on-a-fill-is-made-in-the-context-of-the-fill.md), the value on a fill that a treatment says
