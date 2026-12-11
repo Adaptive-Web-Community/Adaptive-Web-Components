@@ -1,5 +1,18 @@
 # @adaptive-web/adaptive-ui-cli
 
+## 1.0.0-beta.4
+
+### Major Changes
+
+-   [#384](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/384) [`9952252`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/9952252d0b466e65d03d41d9723fd581664fd556) Thanks [@bheston](https://github.com/bheston)! - `aui generate-contract-typescript <srcDir>` and `aui generate-markdown <srcDir>` write the files generated from the documentation modules, remove those whose documentation is gone, and with `--check` write nothing and fail when one is out of date. The documentation modules are loaded with tsx, which the CLI depends on, so they can import one another without an extension. `generateContractTypeScript` and `generateMarkdown` are the package's exports, for a script of your own.
+
+-   [#387](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/387) [`5d14806`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/5d1480682c713d21fbc7eb94a22e0f359600c19a) Thanks [@bheston](https://github.com/bheston)! - `aui compile-style` and `compile-styles` load TypeScript, and write each stylesheet beside its source file or into `--out-dir`. See the [migration guide](../adaptive-ui/MIGRATION.md).
+
+### Patch Changes
+
+-   Updated dependencies [[`9952252`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/9952252d0b466e65d03d41d9723fd581664fd556)]:
+    -   @adaptive-web/adaptive-ui@1.0.0-beta.5
+
 ## 1.0.0-beta.3
 
 ### Patch Changes
