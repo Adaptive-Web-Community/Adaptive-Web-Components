@@ -24,6 +24,7 @@ import {
 } from "@adaptive-web/adaptive-ui";
 import { referenceCompileContext } from "@adaptive-web/adaptive-ui/reference";
 import { generateContractTypeScript, generateMarkdown, type GenerateOptions, type GenerateResult } from "./generate.js";
+import { registerTypeScriptLoader } from "./loader.js";
 
 const context = referenceCompileContext();
 
@@ -82,6 +83,7 @@ program.command("compile-style <inFile> <outFile>")
     .option("--components <module>", "Module that exports each component's documentation and selectors. A rules file `button.styles.rules` uses `buttonDocumentation` and `buttonSelectors`.")
     .option("--on-fills <file>", "Write the values on a fill of the compiled styles to a JSON file, for the CSS of the tokens of each scope.")
     .action(async (inFile, outFile, exportNames: { c: string; structure: string; s: string; components?: string; onFills?: string }) => {
+        await registerTypeScriptLoader();
         const cwd = process.cwd();
         const inFilePath = path.resolve(cwd, inFile);
         const outFilePath = path.resolve(cwd, outFile);
@@ -103,33 +105,35 @@ program.command("compile-styles <glob>")
     .option("-s <name>, --styles <name>", "The name of the styles exports. This option supports wildcards.", "styles")
     .option("--components <module>", "Module that exports each component's documentation and selectors. A rules file `button.styles.rules` uses `buttonDocumentation` and `buttonSelectors`.")
     .option("-e <extension>, --extension <extension>", "The file extension of the file to write.", ".css")
+    .option("--out-dir <dir>", "Write the stylesheets into this directory. Beside each source file when omitted.")
     .option("--on-fills <file>", "Write the values on a fill of the compiled styles to a JSON file, for the CSS of the tokens of each scope.")
-    .action(async (globPath, args: { c: string; structure: string; s: string; components?: string; e: string; onFills?: string }) => {
+    .action(async (globPath, args: { c: string; structure: string; s: string; components?: string; e: string; outDir?: string; onFills?: string }) => {
+        await registerTypeScriptLoader();
         const paths = await glob(globPath, { absolute: true });
         const components = args.components === undefined ? undefined : await loadComponents(args.components);
-        const onFills: SerializableTokenOnFill[] = [];
+        const planned: { inFilePath: string; outFilePath: string }[] = [];
+        const claimed = new Map<string, string>();
 
-        await Promise.all(paths.map(async (inFilePath) => {
+        for (const inFilePath of paths) {
             ensureFileExists(inFilePath);
-
-            let outFilePath: string | undefined;
-
-            if (isJsonAnatomyFile(inFilePath)) {
-                const jsonData = JSON.parse((await fsp.readFile(inFilePath)).toString()) as SerializableAnatomyWithImports;
-                if (!jsonData.name) {
-                    console.warn(warnColor, `Skipping ${inFilePath}: JSON anatomy has no name property.`);
-                    return;
-                }
-
-                outFilePath = resolveStylesheetOutputPath(inFilePath, jsonData.name, args.e);
+            const anatomyName = isJsonAnatomyFile(inFilePath) ? (await readJsonAnatomyWithImports(inFilePath)).name : undefined;
+            if (isJsonAnatomyFile(inFilePath) && !anatomyName) {
+                console.warn(warnColor, `Skipping ${inFilePath}: JSON anatomy has no name property.`);
+                continue;
             }
+            const outFilePath = resolveStylesheetOutputPath(inFilePath, args.e, args.outDir, anatomyName);
+            const previous = claimed.get(outFilePath);
+            if (previous !== undefined) {
+                console.error(failColor, `${outFilePath} would be written by ${previous} and ${inFilePath}.`);
+                process.exit(1);
+            }
+            claimed.set(outFilePath, inFilePath);
+            planned.push({ inFilePath, outFilePath });
+        }
 
+        const onFills: SerializableTokenOnFill[] = [];
+        await Promise.all(planned.map(async ({ inFilePath, outFilePath }) => {
             const compiled = await compileFile(inFilePath, args.s, args.c, args.structure, components, outFilePath);
-
-            if (!outFilePath) {
-                outFilePath = resolveStylesheetOutputPath(inFilePath, compiled.anatomyName, args.e);
-            }
-
             writeStyleFile(compiled.css, outFilePath);
             onFills.push(...compiled.onFills);
         }));
@@ -144,7 +148,7 @@ program.command("compile-json-anatomy <anatomyPath>")
     .action(async (jsonPath: string, args: { onFills?: string }) => {
         const jsonData = await readJsonAnatomyWithImports(jsonPath);
         const styles = jsonToStyleSheet(jsonData, context, compileWarn);
-        const outFilePath = resolveStylesheetOutputPath(jsonPath, jsonData.name, ".css");
+        const outFilePath = resolveStylesheetOutputPath(jsonPath, ".css", undefined, jsonData.name);
         const { css, onFills } = await compileStylesheet(styles, jsonPath, outFilePath);
 
         writeOnFillsFile(onFills, args.onFills, false);
@@ -163,8 +167,27 @@ function ensureFileExists(inFilePath: string) {
     }
 }
 
-function resolveStylesheetOutputPath(inFilePath: string, anatomyName: string, extension: string): string {
-    return path.resolve(path.dirname(inFilePath), `../stylesheets/${kebabCase(anatomyName)}${extension}`);
+function isStylesRulesFile(inFilePath: string): boolean {
+    return /\.styles\.rules\.(js|mjs|cjs|ts|mts|cts)$/.test(path.basename(inFilePath));
+}
+
+/** The stylesheet name: a JSON anatomy's name, the component of a `*.styles.rules` file, or the source file's directory. */
+function outputStem(inFilePath: string, anatomyName?: string): string {
+    if (anatomyName !== undefined) {
+        return kebabCase(anatomyName);
+    }
+    if (isStylesRulesFile(inFilePath)) {
+        return kebabCase(componentBaseName(inFilePath));
+    }
+    return kebabCase(stylesheetName(inFilePath));
+}
+
+function resolveStylesheetOutputPath(inFilePath: string, extension: string, outDir?: string, anatomyName?: string): string {
+    const fileName = `${outputStem(inFilePath, anatomyName)}${extension}`;
+    if (outDir !== undefined) {
+        return path.resolve(process.cwd(), outDir, fileName);
+    }
+    return path.resolve(path.dirname(inFilePath), fileName);
 }
 
 function stylesheetName(inFilePath: string): string {
@@ -230,7 +253,7 @@ async function compileStylesheet(
 
 // `button.styles.rules.js` is the component `button`; `accordion-item.styles.rules.js` is `accordionItem`.
 function componentBaseName(filePath: string): string {
-    const base = path.basename(filePath).replace(/\.styles\.rules\.(js|mjs|cjs|ts)$/, "");
+    const base = path.basename(filePath).replace(/\.styles\.rules\.(js|mjs|cjs|ts|mts|cts)$/, "");
     return base.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 }
 

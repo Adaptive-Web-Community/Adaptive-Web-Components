@@ -18,8 +18,9 @@ The CLI depends on `@adaptive-web/adaptive-ui` for the compile API and on its `r
 - **`aui generate-markdown <srcDir> [--check]`**: write `<name>.documentation.generated.md` beside them.
 - **`aui compile-json-anatomy <anatomyPath>`** — Compile a JSON anatomy and write CSS to stdout. Deprecated.
 
-Use `--selectors`, `--structure`, and `--styles` to match export names (wildcards supported). `--components <module>` loads `<name>Documentation` and `<name>Selectors` from that module instead, named from a `*.styles.rules` file (`button.styles.rules` uses `buttonDocumentation` and `buttonSelectors`). With `--on-fills <file>`, the CLI writes the values on a fill of
-the compiled styles as JSON for token CSS.
+Use `--selectors`, `--structure`, and `--styles` to match export names (wildcards supported). `--components <module>` loads `<name>Documentation` and `<name>Selectors` from that module instead, named from a `*.styles.rules` file (`button.styles.rules` uses `buttonDocumentation` and `buttonSelectors`). That module can be a separate package from the rules. With `--on-fills <file>`, the CLI writes the values on a fill of the compiled styles as JSON for token CSS. `compile-styles` writes each stylesheet beside its source file. `--out-dir <dir>` writes them into that directory instead, one file per component (`button.css`).
+
+The rules file and `--components` can be TypeScript. The command registers [tsx](https://tsx.is), as the generate commands do, so don't pass `--import tsx`. A rules package can import the documentation package, with or without a file extension. A `.js` specifier that is the TypeScript source (`from './tokens.js'`) resolves to the `.ts` file.
 
 Today the CLI uses the reference token library. A configurable library is planned; see
 [docs/decisions/0021-the-aui-cli-is-its-own-package.md](../../docs/decisions/0021-the-aui-cli-is-its-own-package.md).

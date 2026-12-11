@@ -8,6 +8,7 @@ import {
     markdownConvention,
     typeScriptContractConvention,
 } from "@adaptive-web/adaptive-ui";
+import { registerTypeScriptLoader } from "./loader.js";
 
 /**
  * The options of {@link generateContractTypeScript} and {@link generateMarkdown}.
@@ -134,20 +135,6 @@ const markdown: Generator = {
     render: (documentation, { sourceModule }) => generateMarkdownSource(documentation, { sourceModule }),
 };
 
-let loaderRegistered = false;
-
-/**
- * Documentation modules are TypeScript, and one that includes another imports it without an extension, as a bundler
- * resolves it and Node alone doesn't. tsx loads both.
- */
-async function registerLoader(): Promise<void> {
-    if (!loaderRegistered) {
-        const { register } = await import("tsx/esm/api");
-        register();
-        loaderRegistered = true;
-    }
-}
-
 async function load(modulePath: string, exportName: string): Promise<Documentation> {
     const documentationModule = (await import(pathToFileURL(modulePath).href)) as Record<string, unknown>;
     const documentation = documentationModule[exportName];
@@ -169,7 +156,7 @@ async function generate(generator: Generator, options: GenerateOptions): Promise
         .sort()
         .map((file) => path.resolve(srcDir, file));
     if (modules.length > 0) {
-        await registerLoader();
+        await registerTypeScriptLoader();
     }
 
     // Load them all first: a contract that includes another imports the module generated from it.
