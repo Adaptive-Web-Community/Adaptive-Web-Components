@@ -1,6 +1,6 @@
 {
   "name": "@adaptive-web/adaptive-ui-cli",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0-beta.4",
   "description": "Command-line tools to compile Adaptive UI style rules to CSS and to generate files from its documentation",
   "type": "module",
   "license": "MIT",
@@ -29,7 +29,7 @@
     "unit-tests": "mocha"
   },
   "dependencies": {
-    "@adaptive-web/adaptive-ui": "1.0.0-beta.4",
+    "@adaptive-web/adaptive-ui": "1.0.0-beta.5",
     "change-case": "^5.4.4",
     "commander": "^15.1.0",
     "deepmerge-ts": "^8.0.2",

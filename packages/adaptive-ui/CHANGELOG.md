@@ -1,5 +1,11 @@
 # Change Log - @adaptive-web/adaptive-ui
 
+## 1.0.0-beta.5
+
+### Major Changes
+
+-   [#384](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/384) [`9952252`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/9952252d0b466e65d03d41d9723fd581664fd556) Thanks [@bheston](https://github.com/bheston)! - The `generate-typescript-contract` and `generate-markdown` scripts and their package exports are removed; `aui generate-contract-typescript` and `aui generate-markdown` (`@adaptive-web/adaptive-ui-cli`) take their place. `generateMarkdownSource` writes the whole Markdown file, and the module basename of a documentation can be `.js`, `.mts` or `.mjs`. See the [migration guide](./MIGRATION.md).
+
 ## 1.0.0-beta.4
 
 ### Major Changes

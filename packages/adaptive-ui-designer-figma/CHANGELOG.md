@@ -1,5 +1,14 @@
 # Change Log - @adaptive-web/adaptive-ui-designer-figma
 
+## 1.0.0-beta.3
+
+### Patch Changes
+
+-   Updated dependencies [[`9952252`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/9952252d0b466e65d03d41d9723fd581664fd556), [`5d14806`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/5d1480682c713d21fbc7eb94a22e0f359600c19a), [`9952252`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/9952252d0b466e65d03d41d9723fd581664fd556)]:
+    -   @adaptive-web/adaptive-ui-cli@1.0.0-beta.4
+    -   @adaptive-web/adaptive-ui@1.0.0-beta.5
+    -   @adaptive-web/adaptive-ui-designer-core@1.0.0-beta.3
+
 ## 1.0.0-beta.2
 
 ### Patch Changes
