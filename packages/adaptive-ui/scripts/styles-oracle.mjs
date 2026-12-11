@@ -53,9 +53,23 @@ if (!fs.existsSync(path.join(cliRoot, "dist/esm/aui.js"))) {
     process.exit(1);
 }
 
-// Generate into a clean directory. The JSON anatomies are copied because the compiler writes the stylesheets next to them.
+// Generate into a clean directory. The JSON anatomies are copied because the compiler writes each stylesheet beside its source.
 for (const dir of ["anatomies", "stylesheets", "single", "on-fills", "output", "components/stylesheets"]) {
     fs.rmSync(path.join(outDir, dir), { recursive: true, force: true });
+}
+const componentsDir = path.join(outDir, "components");
+if (fs.existsSync(componentsDir)) {
+    for (const component of fs.readdirSync(componentsDir)) {
+        const dir = path.join(componentsDir, component);
+        if (!fs.statSync(dir).isDirectory()) {
+            continue;
+        }
+        for (const file of fs.readdirSync(dir)) {
+            if (file.endsWith(".css") || file.endsWith(".scss")) {
+                fs.rmSync(path.join(dir, file));
+            }
+        }
+    }
 }
 fs.mkdirSync(path.join(outDir, "anatomies"), { recursive: true });
 fs.cpSync(path.join(sourceDir, "anatomies"), path.join(outDir, "anatomies"), { recursive: true });
@@ -84,11 +98,26 @@ if (failed) {
     process.exit(1);
 }
 
-// The compiler writes the stylesheets in a `stylesheets` directory next to the source directory. Collect everything
-// to compare in a single directory, with the same structure as the baseline.
+// Each stylesheet is written beside its source. Collect them into the baseline's layout.
 const resultDir = path.join(outDir, "output");
-fs.cpSync(path.join(outDir, "components/stylesheets"), path.join(resultDir, "code"), { recursive: true });
-fs.cpSync(path.join(outDir, "stylesheets"), path.join(resultDir, "json"), { recursive: true });
+fs.mkdirSync(path.join(resultDir, "code"), { recursive: true });
+for (const component of fs.readdirSync(componentsDir)) {
+    const dir = path.join(componentsDir, component);
+    if (!fs.statSync(dir).isDirectory()) {
+        continue;
+    }
+    for (const file of fs.readdirSync(dir)) {
+        if (file.endsWith(".css") || file.endsWith(".scss")) {
+            fs.copyFileSync(path.join(dir, file), path.join(resultDir, "code", file));
+        }
+    }
+}
+fs.mkdirSync(path.join(resultDir, "json"), { recursive: true });
+for (const file of fs.readdirSync(path.join(outDir, "anatomies"))) {
+    if (file.endsWith(".css")) {
+        fs.copyFileSync(path.join(outDir, "anatomies", file), path.join(resultDir, "json", file));
+    }
+}
 fs.cpSync(path.join(outDir, "single"), path.join(resultDir, "single"), { recursive: true });
 fs.cpSync(path.join(outDir, "on-fills"), path.join(resultDir, "on-fills"), { recursive: true });
 
