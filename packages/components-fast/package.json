@@ -34,7 +34,7 @@
     "!dist/**/*.map"
   ],
   "scripts": {
-    "build:styles": "aui compile-styles './dist/esm/components/**/*.styles.rules.js' -s '*StyleRules' --components @adaptive-web/components-foundation",
+    "build:styles": "aui compile-styles './dist/esm/components/**/*.styles.rules.js' -s '*StyleRules' --components @adaptive-web/components-foundation --out-dir dist/esm/components/stylesheets",
     "build:tsc": "tsc -p ./tsconfig.build.json",
     "build:bundle": "rollup -c",
     "build": "rimraf dist && npm run build:tsc && npm run build:bundle && npm run cem:analyze",

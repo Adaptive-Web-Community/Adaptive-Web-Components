@@ -557,7 +557,7 @@ The `aui` command is not published from `@adaptive-web/adaptive-ui` any more (de
 | a module that exports an anatomy | a module that exports the structure (`*Structure`), the CSS selectors (`*Selectors`), and the rules (`*StyleRules`): `aui compile-styles <glob> -c '*Selectors' --structure '*Structure' -s '*StyleRules'` |
 | `compile-json-anatomy`, and a JSON file passed to `compile-styles` | still compiled, and deprecated. `jsonToStyleSheet` reads that JSON into a structure, selectors, and rules, and the same compiler renders them. Author those directly instead |
 
-`compile-style` and `compile-styles` take `--selectors` and `--structure` instead of `--anatomy`. `compile-json-anatomy` and `--on-fills` still work; `--on-fills` writes the values on a fill that the compiled styles refer to, `{ token, fill }`.
+`compile-style` and `compile-styles` take `--selectors` and `--structure` instead of `--anatomy`. They load TypeScript: the command registers tsx, so the rules and the `--components` module can be `.ts` files in two packages, and one can import the other. A stylesheet is written beside its source file (`button.styles.rules.ts` writes `button.css` there). `--out-dir <dir>` writes every stylesheet into that directory instead. `compile-json-anatomy` and `--on-fills` still work; `--on-fills` writes the values on a fill that the compiled styles refer to, `{ token, fill }`. The theme appends those pairs to the CSS of the tokens with `onFillCSS`, as above.
 
 ## The custom types of the tokens
 
