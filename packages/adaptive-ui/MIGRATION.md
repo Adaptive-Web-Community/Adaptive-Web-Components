@@ -410,8 +410,10 @@ refer to the token. A part under a fill that named it, like `onFill(color.neutra
   (decision [0031](../../docs/decisions/0031-a-part-presents-as-interactive-when-it-says-so.md)). The part presents as interactive when it,
   or a part it is in, says so. The component's omitted value is not interactive. Then the property has hover, active, and focus. Otherwise
   it has its rest, and its disabled when the component can be disabled. Hover, active, or focus named on a part that is not interactive
-  warns, and those states are not written. `{ rest: token }` and the `*Element` treatments (`foregroundStrongElement` and the others) are
-  the old way to hold a value at rest. Write the token on a part whose flag already says whether it is interactive.
+  warns, and those states are not written. `{ rest: token }` was the old way to hold a value off hover, and a part whose flag already says
+  whether it is interactive can take the token bare. A `{ rest: token }` that does not depict the component stays: the rule between items,
+  and a shadow whose disabled value would remove it.
+  An `*Element` treatment (`foregroundStrongElement` and the others) names rest and disabled, so that paint depicts disabled without taking hover.
 - The rules of the states are in the order rest, focus, hover, active, disabled. A state is written only when its selector selects that
   state. A pseudo-element, an exported part, and `*` have no selector for hover, active, or focus, so those states are not written, and a
   warning names them. The later state does not win.

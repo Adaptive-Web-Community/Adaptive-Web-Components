@@ -11,6 +11,7 @@ export const styleRules: StyleRulesFor<typeof accordionItemDocumentation> = [
     {
         treatments: [tokens.treatments.textPlain],
         properties: {
+            // The division between this item and the next, so it has no disabled appearance. See docs/decisions/0031-a-part-presents-as-interactive-when-it-says-so.md.
             borderFillBottom: { rest: tokens.color.neutral.stroke.subtle },
             borderStyleBottom: "solid",
             borderThicknessBottom: tokens.shape.strokeThickness.default,

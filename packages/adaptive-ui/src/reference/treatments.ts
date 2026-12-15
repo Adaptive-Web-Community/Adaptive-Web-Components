@@ -1618,6 +1618,7 @@ export const treatments: Library.Config<ReferenceTreatmentTokens, ReferenceLibra
                 $root: treatment(
                     {
                         properties: {
+                            // Rest only: the disabled value removes the shadow. See docs/decisions/0031-a-part-presents-as-interactive-when-it-says-so.md.
                             shadow: { rest: elevation.card.$root },
                         },
                     },

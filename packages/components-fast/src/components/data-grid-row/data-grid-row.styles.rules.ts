@@ -10,6 +10,7 @@ import { tokens } from "../../styles/tokens.js";
 export const styleRules: StyleRulesFor<typeof dataGridRowDocumentation> = [
     {
         properties: {
+            // The division between this row and the next, so it has no disabled appearance. See docs/decisions/0031-a-part-presents-as-interactive-when-it-says-so.md.
             borderFillBottom: { rest: tokens.color.neutral.stroke.subtle },
             borderStyleBottom: "solid",
             borderThicknessBottom: tokens.shape.strokeThickness.default,
