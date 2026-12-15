@@ -12,21 +12,33 @@
   background: var(--color-accent-fill-subtle-focus);
   color: var(--color-accent-stroke-readable-on-color-accent-fill-subtle-focus);
   border-color: var(--color-accent-stroke-safety-focus);
+  --color-accent-fill-subtle-on-color-accent-fill-subtle: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-focus);
+  --color-accent-fill-readable-on-color-accent-fill-subtle: var(--color-accent-fill-readable-on-color-accent-fill-subtle-focus);
+  --color-neutral-stroke-readable-on-color-accent-fill-subtle: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-focus);
 }
 .stress-on-fill:not([disabled]):hover {
   background: var(--color-accent-fill-subtle-hover);
   color: var(--color-accent-stroke-readable-on-color-accent-fill-subtle-hover);
   border-color: var(--color-accent-stroke-safety-hover);
+  --color-accent-fill-subtle-on-color-accent-fill-subtle: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-hover);
+  --color-accent-fill-readable-on-color-accent-fill-subtle: var(--color-accent-fill-readable-on-color-accent-fill-subtle-hover);
+  --color-neutral-stroke-readable-on-color-accent-fill-subtle: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-hover);
 }
 .stress-on-fill:not([disabled]):active {
   background: var(--color-accent-fill-subtle-active);
   color: var(--color-accent-stroke-readable-on-color-accent-fill-subtle-active);
   border-color: var(--color-accent-stroke-safety-active);
+  --color-accent-fill-subtle-on-color-accent-fill-subtle: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-active);
+  --color-accent-fill-readable-on-color-accent-fill-subtle: var(--color-accent-fill-readable-on-color-accent-fill-subtle-active);
+  --color-neutral-stroke-readable-on-color-accent-fill-subtle: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-active);
 }
 .stress-on-fill[disabled] {
   background: var(--color-accent-fill-subtle-disabled);
   color: var(--color-accent-stroke-readable-on-color-accent-fill-subtle-disabled);
   border-color: var(--color-accent-stroke-safety-disabled);
+  --color-accent-fill-subtle-on-color-accent-fill-subtle: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-disabled);
+  --color-accent-fill-readable-on-color-accent-fill-subtle: var(--color-accent-fill-readable-on-color-accent-fill-subtle-disabled);
+  --color-neutral-stroke-readable-on-color-accent-fill-subtle: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-disabled);
 }
 .stress-on-fill .label {
   color: var(--color-critical-stroke-readable-on-color-accent-fill-subtle);
@@ -47,18 +59,6 @@
 .stress-on-fill .label {
   background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle);
 }
-.stress-on-fill:not([disabled]):focus-visible .label {
-  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-focus);
-}
-.stress-on-fill:not([disabled]):hover .label {
-  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-hover);
-}
-.stress-on-fill:not([disabled]):active .label {
-  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-active);
-}
-.stress-on-fill[disabled] .label {
-  background: var(--color-accent-fill-subtle-on-color-accent-fill-subtle-disabled);
-}
 .stress-on-fill .badge {
   color: var(--color-accent-foreground-end-readable-on-color-accent-fill-readable);
   fill: currentcolor;
@@ -78,31 +78,7 @@
 .stress-on-fill .badge {
   background: var(--color-accent-fill-readable-on-color-accent-fill-subtle);
 }
-.stress-on-fill:not([disabled]):focus-visible .badge {
-  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-focus);
-}
-.stress-on-fill:not([disabled]):hover .badge {
-  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-hover);
-}
-.stress-on-fill:not([disabled]):active .badge {
-  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-active);
-}
-.stress-on-fill[disabled] .badge {
-  background: var(--color-accent-fill-readable-on-color-accent-fill-subtle-disabled);
-}
 .stress-on-fill .icon {
   color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle);
   fill: currentcolor;
-}
-.stress-on-fill:not([disabled]):focus-visible .icon {
-  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-focus);
-}
-.stress-on-fill:not([disabled]):hover .icon {
-  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-hover);
-}
-.stress-on-fill:not([disabled]):active .icon {
-  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-active);
-}
-.stress-on-fill[disabled] .icon {
-  color: var(--color-neutral-stroke-readable-on-color-accent-fill-subtle-disabled);
 }

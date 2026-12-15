@@ -27,7 +27,7 @@ interface Tokens {
 const tokens = refs<Tokens>();
 const library = Library.create<Tokens>({
     focus: { $type: DesignToken.Type.Color, $value: hex("#0000ff") },
-    fill: { $type: AdaptiveDesignToken.interactive, $value: { rest: hex("#ffffff"), hover: hex("#eeeeee"), focus: hex("#dddddd") } },
+    fill: { $type: AdaptiveDesignToken.interactive, $value: { rest: hex("#ffffff"), hover: hex("#eeeeee"), focus: hex("#dddddd"), disabled: hex("#cccccc") } },
     treatments: {
         disabled: treatment({ properties: { cursor: "not-allowed" } }),
         focusIndicator: treatment({ properties: { outlineColor: tokens.focus, outlineStyle: "solid" } }),
@@ -50,10 +50,27 @@ const selectors = (overrides: Partial<CssSelectors> = {}): CssSelectors => ({
 });
 
 const disabled = tokens.treatments.disabled;
-const render = (styleRules: StyleRules, cssSelectors?: CssSelectors<any, any>, anatomyTreatments?: AnatomyTreatments): string[] =>
-    formatRules(renderStyleRules(styleRules, { tokens: libraryTokenProperties(library), treatments, structure: { parts: {} }, selectors: cssSelectors, anatomyTreatments }).rules)
+const render = (
+    styleRules: StyleRules,
+    cssSelectors?: CssSelectors<any, any>,
+    anatomyTreatments?: AnatomyTreatments,
+    structure: Structure = { interactive: true, parts: {} }
+): string[] =>
+    formatRules(renderStyleRules(styleRules, { tokens: libraryTokenProperties(library), treatments, structure, selectors: cssSelectors, anatomyTreatments }).rules)
         .split("\n")
         .filter(line => line !== "");
+
+const warningsOf = (renderWarnings: () => void): string[] => {
+    const warnings: string[] = [];
+    const warn = console.warn;
+    console.warn = (message?: unknown) => warnings.push(String(message));
+    try {
+        renderWarnings();
+    } finally {
+        console.warn = warn;
+    }
+    return warnings;
+};
 
 describe("renderStyleRules", () => {
     it("should render each rule, its treatments and then its properties", () => {
@@ -74,6 +91,7 @@ describe("renderStyleRules", () => {
             ":host { background: var(--fill); }",
             ":host(:not([disabled]):focus-visible) { background: var(--fill-focus); }",
             ":host(:not([disabled]):hover) { background: var(--fill-hover); }",
+            ":host([disabled]) { background: var(--fill-disabled); }",
         ]);
     });
 
@@ -184,6 +202,52 @@ describe("renderStyleRules", () => {
         });
     });
 
+    describe("whether a part presents as interactive", () => {
+        const quiet: Structure = { parts: {} };
+        const nesting: Structure = {
+            interactive: true,
+            parts: {
+                group: {
+                    interactive: false,
+                    parts: { action: { interactive: true }, label: {} },
+                },
+            },
+        };
+        const partSelectors = { ...selectors().partSelectors, group: ".group", action: ".action" };
+
+        it("should write the rest and the disabled of a property set to a token when the part does not present as interactive", () => {
+            expect(render([{ properties: { backgroundFill: tokens.fill } }], selectors(), undefined, quiet)).to.deep.equal([
+                ":host { background: var(--fill); }",
+                ":host([disabled]) { background: var(--fill-disabled); }",
+            ]);
+        });
+
+        it("should give an omitted part the value of the part it is in, and an omitted component no interactive states", () => {
+            const css = selectors({ partSelectors });
+
+            expect(render([{ target: { part: "label" }, properties: { backgroundFill: tokens.fill } }], css, undefined, nesting)).to.deep.equal([
+                " .label { background: var(--fill); }",
+                ":host([disabled]) .label { background: var(--fill-disabled); }",
+            ]);
+            expect(render([{ target: { part: "action" }, properties: { backgroundFill: tokens.fill } }], css, undefined, nesting)).to.deep.equal([
+                " .action { background: var(--fill); }",
+                ":host(:not([disabled])) .action:focus-visible { background: var(--fill-focus); }",
+                ":host(:not([disabled])) .action:hover { background: var(--fill-hover); }",
+                ":host([disabled]) .action { background: var(--fill-disabled); }",
+            ]);
+        });
+
+        it("should warn and not write hover, active, or focus named on a part that does not present as interactive", () => {
+            const warnings = warningsOf(() => {
+                expect(
+                    render([{ properties: { backgroundFill: { rest: "white", hover: "grey", disabled: "silver" } } }], selectors(), undefined, quiet)
+                ).to.deep.equal([":host { background: white; }", ":host([disabled]) { background: silver; }"]);
+            });
+
+            expect(warnings.join("\n")).to.include("hover");
+        });
+    });
+
     it("should render the rules of the anatomy before the style rules", () => {
         expect(render([{ properties: { opacity: 1 } }], selectors(), { disabled })).to.deep.equal([
             ":host([disabled]) { cursor: not-allowed; }",
@@ -228,10 +292,15 @@ describe("the values on a fill of renderStyleRules", () => {
         treatments: { fillOn: treatment({ properties: { backgroundFill: t.fill, foregroundFill: t.contrast } }) },
     }, { types: adaptiveTokenTypes });
     const contextTokens = libraryTokenProperties(contextLibrary, { context: t.context, contextStates: t.contextStates });
-    const structure: Structure = { parts: { control: { parts: { button: {} } }, label: {} } };
-    const renderOnFills = (styleRules: StyleRules, cssSelectors: CssSelectors<any, any> = selectors(), anatomyTreatments?: AnatomyTreatments) =>
-        renderStyleRules(styleRules, { tokens: contextTokens, treatments: libraryTreatments(contextLibrary), structure, selectors: cssSelectors, anatomyTreatments });
-    const lines = (styleRules: StyleRules, cssSelectors?: CssSelectors<any, any>) => formatRules(renderOnFills(styleRules, cssSelectors).rules).split("\n");
+    const structure: Structure = { interactive: true, parts: { control: { parts: { button: {} } }, label: {} } };
+    const renderOnFills = (
+        styleRules: StyleRules,
+        cssSelectors: CssSelectors<any, any> = selectors(),
+        anatomyTreatments?: AnatomyTreatments,
+        parts: Structure = structure
+    ) => renderStyleRules(styleRules, { tokens: contextTokens, treatments: libraryTreatments(contextLibrary), structure: parts, selectors: cssSelectors, anatomyTreatments });
+    const lines = (styleRules: StyleRules, cssSelectors?: CssSelectors<any, any>, parts?: Structure) =>
+        formatRules(renderOnFills(styleRules, cssSelectors, undefined, parts).rules).split("\n");
     const names = (styleRules: StyleRules) =>
         renderOnFills(styleRules).onFills.map(({ token, fill }) => `${pathOf(token).join(".")} on ${pathOf(fill).join(".")}`);
 
@@ -257,9 +326,21 @@ describe("the values on a fill of renderStyleRules", () => {
             { target: { part: "label" }, properties: { foregroundFill: t.contrast } },
         ])).to.deep.equal([
             ":host { background: var(--fill); }",
-            ":host(:not([disabled]):hover) { background: var(--fill-hover); }",
+            ":host(:not([disabled]):hover) { background: var(--fill-hover); --contrast-on-fill: var(--contrast-on-fill-hover); }",
             " .label { color: var(--contrast-on-fill); fill: currentcolor; }",
-            ":host(:not([disabled]):hover) .label { color: var(--contrast-on-fill-hover); }",
+        ]);
+    });
+
+    it("should leave a part that is not interactive with the on-fill property, which the fill's owner sets", () => {
+        const still: Structure = { interactive: true, parts: { label: { interactive: false } } };
+
+        expect(lines([
+            { properties: { backgroundFill: t.fill } },
+            { target: { part: "label" }, properties: { foregroundFill: t.contrast } },
+        ], selectors(), still)).to.deep.equal([
+            ":host { background: var(--fill); }",
+            ":host(:not([disabled]):hover) { background: var(--fill-hover); --contrast-on-fill: var(--contrast-on-fill-hover); }",
+            " .label { color: var(--contrast-on-fill); fill: currentcolor; }",
         ]);
     });
 
@@ -284,9 +365,8 @@ describe("the values on a fill of renderStyleRules", () => {
             { target: { part: "button", partState: InteractiveState.hover }, properties: { backgroundFill: t.subtle } },
         ])).to.deep.equal([
             " .control { background: var(--fill); }",
-            ":host(:not([disabled])) .control:hover { background: var(--fill-hover); }",
+            ":host(:not([disabled])) .control:hover { background: var(--fill-hover); --subtle-on-fill: var(--subtle-on-fill-hover); }",
             " .control button:hover { background: var(--subtle-on-fill); }",
-            ":host(:not([disabled])) .control:hover button:hover { background: var(--subtle-on-fill-hover); }",
         ]);
     });
 

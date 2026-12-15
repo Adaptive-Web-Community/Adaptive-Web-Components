@@ -10,6 +10,7 @@ const { color } = refs<ReferenceLibraryTokens>();
 const stressAlwaysDocumentation = defineDocumentation({
     id: "stressAlways",
     structure: {
+        interactive: true,
         parts: {
             root: {},
             control: {},

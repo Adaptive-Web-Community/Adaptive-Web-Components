@@ -71,6 +71,11 @@ export interface ElementPartDefinition {
 
     /**
      * The part does something when the user acts on it (for example handles a click), so it can present as interactive.
+     *
+     * @remarks
+     * An explicit value is the part's own. Omitted, the part has the value of the part it is in, and the component's omitted value is not
+     * interactive. A consumer uses that effective value. The style renderer is one such consumer: it follows the value when it chooses the
+     * states of a property set to a token.
      */
     readonly interactive?: boolean;
 

@@ -11,6 +11,7 @@ const { density } = tokens;
 const anchorDocumentation = defineDocumentation({
     id: "anchor",
     structure: {
+        interactive: true,
         parts: {
             control: {},
             content: {},

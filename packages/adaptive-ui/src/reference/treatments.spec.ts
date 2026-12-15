@@ -96,7 +96,7 @@ describe("the reference treatments", () => {
     it("should have the custom properties of the pairs that the treatments have, once each", () => {
         const { onFills: pairs } = renderStyleRules(
             treatmentNames.map(name => ({ treatments: [treatmentAt(library, name)] })),
-            { tokens, treatments, structure: { parts: {} } }
+            { tokens, treatments, structure: { interactive: true, parts: {} } }
         );
         const css = onFillCSS(library, pairs, { context: color.context, contextStates: color.contextStates });
 

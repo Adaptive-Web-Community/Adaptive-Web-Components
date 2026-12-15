@@ -11,6 +11,7 @@ export const styleRules: StyleRulesFor<typeof accordionDocumentation> = [
     {
         treatments: [tokens.treatments.textPlain],
         properties : {
+            // The rule at the top of the accordion, so it has no disabled appearance. See docs/decisions/0031-a-part-presents-as-interactive-when-it-says-so.md.
             borderFillTop: { rest: tokens.color.neutral.stroke.subtle },
             borderStyleTop: "solid",
             borderThicknessTop: tokens.shape.strokeThickness.default,

@@ -80,6 +80,32 @@ const DefaultInteractiveSelectors: InteractiveSet<string> = {
 };
 
 /**
+ * The selector of one state, the default when the parameters don't name one. The rest has none, and the disabled state has one only when
+ * the parameters do.
+ *
+ * @internal
+ */
+export function stateSelectorOf(params: SelectorParameters, state: InteractiveState): string {
+    if (state === InteractiveState.rest || state === InteractiveState.disabled) {
+        return state === InteractiveState.disabled ? params.disabled ?? "" : "";
+    }
+    return params[state] || DefaultInteractiveSelectors[state] || "";
+}
+
+/**
+ * Whether a selector matches `state`, which it does when the selector of that state is part of it. The rest matches any selector.
+ *
+ * @internal
+ */
+export function selectorSelectsState(params: SelectorParameters, state: InteractiveState, selector: string): boolean {
+    if (state === InteractiveState.rest) {
+        return true;
+    }
+    const stateSelector = stateSelectorOf(params, state);
+    return stateSelector !== "" && selector.includes(stateSelector);
+}
+
+/**
  * Creates a single css selector for the provided `params` and `state`.
  *
  * @param params - Parameters for the selector.
@@ -91,9 +117,9 @@ const DefaultInteractiveSelectors: InteractiveSet<string> = {
 export function makeSelector(params: SelectorParameters, state: InteractiveState): string {
     const selectors: string[] = [];
 
-    const stateSelectorOf = (of: InteractiveState): string =>
-        of === InteractiveState.disabled ? "" : params[of] || DefaultInteractiveSelectors[of] || "";
-    const stateSelector = stateSelectorOf(state);
+    // The disabled selector is a condition of the context (`[disabled]`), not a suffix of the part the way `:hover` is.
+    const matchedState = (of: InteractiveState): string => (of === InteractiveState.disabled ? "" : stateSelectorOf(params, of));
+    const stateSelector = matchedState(state);
     const context = params.context && params.context !== defaultContext ? params.context : defaultContext;
     const { above } = params;
     const aboveOnContext = above !== undefined && (above.part === undefined || above.stateOnContext === true);
@@ -117,7 +143,7 @@ export function makeSelector(params: SelectorParameters, state: InteractiveState
         contextCondition += params.disabled || "";
     }
     if (params.contextCondition || params.interactive !== undefined) {
-        contextCondition += onContext.map(stateSelectorOf).join("");
+        contextCondition += onContext.map(matchedState).join("");
     }
 
     if (contextCondition !== "") {
@@ -132,7 +158,7 @@ export function makeSelector(params: SelectorParameters, state: InteractiveState
 
     // Add the part above, in its state unless the state is on the context.
     if (above?.part !== undefined) {
-        selectors.push(` ${above.part}${aboveOnContext ? "" : stateSelectorOf(above.state)}`);
+        selectors.push(` ${above.part}${aboveOnContext ? "" : matchedState(above.state)}`);
     }
 
     // Add the part selector

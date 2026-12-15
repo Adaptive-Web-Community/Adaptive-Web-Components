@@ -18,6 +18,9 @@ function knownPart(anatomy: SerializableAnatomy, part: string | undefined): bool
  * Reads a JSON anatomy into the one compile shape: a structure of part ids, CSS selectors, and style rules. The same compiler renders that
  * shape. The names and treatments come from a {@link CompileContext}.
  *
+ * A JSON anatomy has no `interactive` flag. The component presents as interactive when `interactivity.interactive` is set, including an
+ * empty selector. Otherwise the flag is omitted, and the component does not present as interactive. Parts inherit that value.
+ *
  * @deprecated An anatomy written as JSON. Author structure, rules, and {@link CssSelectors}, and compile those.
  * @public
  */
@@ -92,6 +95,7 @@ export function jsonToStyleSheet(
 
     const sheet: CompileStyleSheet = {
         structure: {
+            ...(obj.interactivity?.interactive !== undefined ? { interactive: true } : {}),
             parts: Object.fromEntries(Object.keys(obj.parts).map(id => [id, {}])),
         },
         selectors: {

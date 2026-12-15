@@ -10,6 +10,7 @@ const { color } = refs<ReferenceLibraryTokens>();
 const stressFocusDocumentation = defineDocumentation({
     id: "stressFocus",
     structure: {
+        interactive: true,
         parts: {
             indicator: {},
             handle: {},

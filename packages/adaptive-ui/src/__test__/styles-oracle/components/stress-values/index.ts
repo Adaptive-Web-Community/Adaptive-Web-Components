@@ -11,7 +11,7 @@ const { color, global, shape } = refs<ReferenceLibraryTokens>();
 
 const stressValuesDocumentation = defineDocumentation({
     id: "stressValues",
-    structure: { parts: {} },
+    structure: { interactive: true, parts: {} },
     contract: { properties: [], slots: [] },
 });
 

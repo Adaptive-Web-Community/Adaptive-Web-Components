@@ -18,16 +18,21 @@ export const accordionItemDocumentation = defineDocumentation({
         parts: {
             heading: {
                 description: "The heading row with the button, slots, and icon.",
-            },
-            button: {
-                description: "The native button that expands and collapses the panel.",
-                interactive: true,
-            },
-            headingContent: {
-                description: "Content from the `heading` slot inside the button.",
-            },
-            icon: {
-                description: "Collapsed and expanded icons.",
+                parts: {
+                    button: {
+                        description: "The native button that expands and collapses the panel.",
+                        interactive: true,
+                        indicatesFocus: true,
+                        parts: {
+                            headingContent: {
+                                description: "Content from the `heading` slot inside the button.",
+                            },
+                        },
+                    },
+                    icon: {
+                        description: "Collapsed and expanded icons.",
+                    },
+                },
             },
             panel: {
                 description: "The region controlled by the button, hidden when collapsed.",
