@@ -363,6 +363,13 @@ export interface ContractInclude {
 }
 
 // @public
+export type ContractIncludedProperties<TContract extends Contract> = TContract extends {
+    readonly include: readonly (infer TInclude)[];
+} ? TInclude extends {
+    readonly contract: infer TIncluded extends Contract;
+} ? ContractProperties<TIncluded> : never : never;
+
+// @public
 export type ContractObjectDefault = {
     readonly [field: string]: boolean | string | number;
 };
@@ -377,6 +384,11 @@ export interface ContractObjectField {
 
 // @public
 export type ContractObjectFieldKind = Exclude<ContractPropertyKind, "enum" | "object">;
+
+// @public
+export type ContractOwnConditionProperties<TContract extends Contract> = ConditionProperty<Exclude<ContractProperties<TContract>, {
+    readonly id: ContractIncludedProperties<TContract>["id"];
+}>>;
 
 // @public
 export type ContractProperties<TContract extends Contract> = TContract["properties"][number] | (TContract extends {
@@ -470,7 +482,7 @@ export type CssConditionSelectors = Record<string, CssConditionSelector>;
 
 // @public
 export type CssConditionSelectorsFor<TContract extends Contract> = {
-    readonly [TProperty in ContractConditionProperties<TContract> as TProperty["id"]]: CssConditionSelectorFor<TProperty>;
+    readonly [TProperty in ContractOwnConditionProperties<TContract> as TProperty["id"]]: CssConditionSelectorFor<TProperty>;
 };
 
 // @public
@@ -1233,6 +1245,12 @@ export function renderStyleRules(styleRules: StyleRules, options: StyleRulesOpti
 
 // @public
 export function resolveContract(contract: Contract): ResolvedContract;
+
+// @public
+export function resolveCssSelectors(documentation: {
+    readonly id: string;
+    readonly contract: Contract;
+}, selectors: CssSelectors, selectorsById: Readonly<Record<string, Pick<CssSelectors, "conditionSelectors"> | undefined>>): CssSelectors;
 
 // @public
 export type ResolvedContract = Pick<Contract, "properties" | "slots">;

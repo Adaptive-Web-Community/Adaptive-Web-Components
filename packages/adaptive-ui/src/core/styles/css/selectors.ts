@@ -1,4 +1,4 @@
-import type { Contract, ContractConditionProperties } from "../../documentation/contract.js";
+import { type Contract, type ContractOwnConditionProperties, isConditionProperty, resolveContract } from "../../documentation/contract.js";
 import type { IdentitySection } from "../../documentation/identity.js";
 import type { Structure, StructurePartId } from "../../documentation/structure.js";
 import { InteractiveState } from "../../interactive.js";
@@ -28,12 +28,16 @@ export type CssConditionSelectorFor<TProperty> = TProperty extends {
       : string;
 
 /**
- * CSS selectors for the conditions of a contract, one entry per condition (see {@link ContractProperty.asCondition}).
+ * CSS selectors for the conditions a contract adds, one entry per condition (see {@link ContractProperty.asCondition}).
+ *
+ * @remarks
+ * The conditions of the included contracts are not here: their selectors are defined once, with the included documentation, and
+ * {@link resolveCssSelectors} adds them. A component can't define them again.
  *
  * @public
  */
 export type CssConditionSelectorsFor<TContract extends Contract> = {
-    readonly [TProperty in ContractConditionProperties<TContract> as TProperty["id"]]: CssConditionSelectorFor<TProperty>;
+    readonly [TProperty in ContractOwnConditionProperties<TContract> as TProperty["id"]]: CssConditionSelectorFor<TProperty>;
 };
 
 /**
@@ -320,3 +324,56 @@ export type CssSelectorsFor<TDoc extends CssSelectorsDocumentation> = CssSelecto
     CssConditionSelectorsFor<TDoc["contract"]>,
     CssPartSelectorsFor<TDoc["structure"]>
 >;
+
+/**
+ * The CSS selectors of a documentation record with the selectors of what its contract includes added, so a condition that is defined
+ * once, with the included documentation, applies to every component that includes it.
+ *
+ * @remarks
+ * The included selectors are found by the id of the included documentation, as the documentation names them in {@link Contract.include}, so
+ * the include is declared once. Only conditions are inherited: the parts, the interactivity, the focus and the cursor of an included
+ * documentation belong to it.
+ *
+ * @param documentation - The documentation record of the component
+ * @param selectors - The selectors of the component, with its own conditions
+ * @param selectorsById - The selectors of every documentation record that can be included, by documentation id
+ * @returns The selectors with the conditions of the included contracts, at any depth, added
+ * @throws If an included documentation has no selectors, or none for one of its conditions, or the component defines one it includes
+ *
+ * @public
+ */
+export function resolveCssSelectors(
+    documentation: { readonly id: string; readonly contract: Contract },
+    selectors: CssSelectors,
+    selectorsById: Readonly<Record<string, Pick<CssSelectors, "conditionSelectors"> | undefined>>,
+): CssSelectors {
+    const inherited: Record<string, CssConditionSelector> = {};
+
+    const collect = (contract: Contract): void => {
+        for (const included of contract.include ?? []) {
+            collect(included.contract);
+            const definitions = selectorsById[included.id]?.conditionSelectors;
+            if (definitions === undefined) {
+                throw new Error(`"${documentation.id}" includes "${included.id}", which has no selectors.`);
+            }
+            // Its own conditions: what it includes is defined by the documentation that it includes (collected above).
+            const includedIds = new Set((included.contract.include ?? []).flatMap(nested => resolveContract(nested.contract).properties.map(property => property.id)));
+            for (const property of included.contract.properties.filter(isConditionProperty).filter(property => !includedIds.has(property.id))) {
+                const selector = definitions[property.id];
+                if (selector === undefined) {
+                    throw new Error(`The selectors of "${included.id}" have no condition "${property.id}", which "${documentation.id}" includes.`);
+                }
+                inherited[property.id] = selector;
+            }
+        }
+    };
+    collect(documentation.contract);
+
+    for (const id of Object.keys(selectors.conditionSelectors)) {
+        if (id in inherited) {
+            throw new Error(`"${documentation.id}" defines the condition "${id}" that it includes; define it once, with the included documentation.`);
+        }
+    }
+
+    return { ...selectors, conditionSelectors: { ...inherited, ...selectors.conditionSelectors } };
+}

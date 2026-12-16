@@ -78,6 +78,29 @@ type ConditionProperty<TProperty> = TProperty extends { readonly kind: "boolean"
 export type ContractConditionProperties<TContract extends Contract> = ConditionProperty<ContractProperties<TContract>>;
 
 /**
+ * The properties of everything a {@link Contract} includes, and not its own.
+ *
+ * @public
+ */
+export type ContractIncludedProperties<TContract extends Contract> = TContract extends { readonly include: readonly (infer TInclude)[] }
+    ? TInclude extends { readonly contract: infer TIncluded extends Contract }
+        ? ContractProperties<TIncluded>
+        : never
+    : never;
+
+/**
+ * The conditions of a {@link Contract} that it adds: those of {@link ContractConditionProperties} that no included contract has.
+ *
+ * @remarks
+ * A property of the same id as an included one describes it for this component and adds no condition, so it is not here.
+ *
+ * @public
+ */
+export type ContractOwnConditionProperties<TContract extends Contract> = ConditionProperty<
+    Exclude<ContractProperties<TContract>, { readonly id: ContractIncludedProperties<TContract>["id"] }>
+>;
+
+/**
  * Whether a property is a condition: it is a boolean or enumerated property, and not `asCondition: false`.
  *
  * @param property - The contract property
