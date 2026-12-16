@@ -150,6 +150,25 @@ describe("generateTypeScriptContractSource", () => {
         expect(source).to.include('default: "",');
     });
 
+    it("should have an optional property for each slot, typed by the content type the interface takes", () => {
+        const source = generateTypeScriptContractSource({
+            id: "button",
+            contract: { properties: [], slots: [{ id: "default" }, { id: "start", description: "The start." }, { id: "step-up-glyph" }] },
+        });
+
+        expect(source).to.include("export interface ButtonContract<TSlot = unknown> {");
+        expect(source).to.include("children?: TSlot;");
+        expect(source).to.include("slotStart?: TSlot;");
+        expect(source).to.include("slotStepUpGlyph?: TSlot;");
+    });
+
+    it("should not take a content type when the contract has no slots", () => {
+        const source = generateTypeScriptContractSource({ id: "switch", contract: { properties: [], slots: [] } });
+
+        expect(source).to.include("export interface SwitchContract {");
+        expect(source).to.not.include("TSlot");
+    });
+
     it("should key a part by its structure id, with a kebab-case DOM name as its value", () => {
         const source = generateTypeScriptContractSource({
             id: "numberField",
@@ -218,7 +237,7 @@ describe("generateTypeScriptContractSource", () => {
                 'import { TextInputDefaults, type TextInputContract } from "../text-input/text-input.contract.generated.js";',
             );
             expect(source).to.include("...TextInputDefaults,");
-            expect(source).to.include("export interface TextFieldContract extends TextInputContract {");
+            expect(source).to.include("export interface TextFieldContract<TSlot = unknown> extends TextInputContract<TSlot> {");
             expect(source).to.include("pattern: string;");
             expect(source).to.not.include("required: boolean;");
         });

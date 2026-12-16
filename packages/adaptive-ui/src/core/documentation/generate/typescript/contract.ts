@@ -75,6 +75,15 @@ function slotKey(slotId: string): string {
     return moduleBasenameToCamelCase(slotId);
 }
 
+/** The property of a slot in the generated interface: `slot` and its id in PascalCase (`slotStart`), and `children` for the default slot. */
+function slotPropertyName(slotId: string): string {
+    if (slotId === "default") {
+        return "children";
+    }
+    const key = slotKey(slotId);
+    return `slot${key.charAt(0).toUpperCase()}${key.slice(1)}`;
+}
+
 /** Light-DOM slot `name` for a contract slot id (`default` is the unnamed slot). */
 function contractSlotName(slotId: string): string {
     return slotId === "default" ? "" : slotId;
@@ -142,7 +151,8 @@ type DocumentationForContractGeneration = IdentitySection & {
  * Generated sources have no imports, so they can live in any consumer package layout, except for a contract that includes others: its
  * interface extends theirs, and its `Defaults` spread theirs, imported from the modules in
  * {@link GenerateTypeScriptContractOptions.includeModules}. The slots of the generated `Slots` are those of the whole contract, the included
- * ones too. `Defaults` is every property's {@link ContractProperty.default}. A binding applies it with `applyContractDefaults` and does not
+ * ones too. The interface has a property for each slot of its own contract, typed by its `TSlot` parameter, the content type of the platform (`ReactNode`
+ * in React): `slot` and the id in PascalCase (`slotStart`), and `children` for the default slot. `Defaults` is every property's {@link ContractProperty.default}. A binding applies it with `applyContractDefaults` and does not
  * write the value again. A property that has one is documented with `@defaultValue`.
  *
  * Run after documentation changes with `aui generate-contract-typescript` (from `@adaptive-web/adaptive-ui-cli`) or by calling this function directly.
@@ -286,8 +296,16 @@ export function generateTypeScriptContractSource(
         }
     }
     lines.push(" *", " * @public", " */");
-    const extendsClause = includes.length > 0 ? ` extends ${includes.map((included) => `${idToSymbolPrefix(included.id)}Contract`).join(", ")}` : "";
-    lines.push(`export interface ${contractName}${extendsClause} {`);
+    // The interface takes the type of a slot's content, which the platform decides (`ReactNode` in React), when the whole contract has slots.
+    const hasSlots = slots.length > 0;
+    const slotTypeParameter = hasSlots ? "<TSlot = unknown>" : "";
+    const extendsClause =
+        includes.length > 0
+            ? ` extends ${includes
+                  .map((included) => `${idToSymbolPrefix(included.id)}Contract${resolveContract(included.contract).slots.length > 0 ? "<TSlot>" : ""}`)
+                  .join(", ")}`
+            : "";
+    lines.push(`export interface ${contractName}${slotTypeParameter}${extendsClause} {`);
     for (let i = 0; i < contract.properties.length; i++) {
         const property = contract.properties[i];
         if (i > 0) {
@@ -303,6 +321,15 @@ export function generateTypeScriptContractSource(
         }
         lines.push("     */");
         lines.push(`    ${property.id}: ${typeName};`);
+    }
+    for (let i = 0; i < contract.slots.length; i++) {
+        const slot = contract.slots[i];
+        if (i > 0 || contract.properties.length > 0) {
+            lines.push("");
+        }
+        const slotDoc = escapeTsDoc(slot.description ?? slot.label ?? slot.id);
+        lines.push("    /**", `     * ${slotDoc}`, "     */");
+        lines.push(`    ${slotPropertyName(slot.id)}?: TSlot;`);
     }
     lines.push("}", "");
 
