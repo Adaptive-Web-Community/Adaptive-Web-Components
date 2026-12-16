@@ -11,7 +11,7 @@
         "url": "git+https://github.com/adaptive-web-community/adaptive-web-components.git"
     },
     "scripts": {
-        "version": "changeset version",
+        "version-packages": "changeset version && npm install --package-lock-only --ignore-scripts --no-audit --no-fund",
         "change": "changeset",
         "publish:ci": "changeset publish",
         "clean": "npm run clean --workspace=@adaptive-web/adaptive-ui --workspace=@adaptive-web/adaptive-ui-cli --workspace=@adaptive-web/adaptive-ui-designer-core --workspace=@adaptive-web/adaptive-ui-designer-figma --workspace=@adaptive-web/components-foundation --workspace=@adaptive-web/components-fast --workspace=@adaptive-web/adaptive-ui-explorer --workspace=@adaptive-web/adaptive-ui-designer-figma-plugin --if-present",
