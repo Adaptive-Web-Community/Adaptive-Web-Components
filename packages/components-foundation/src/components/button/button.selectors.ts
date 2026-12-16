@@ -17,7 +17,6 @@ export const buttonSelectors = {
             submit: '[type="submit"]',
             reset: '[type="reset"]',
         },
-        hideLabel: "[hide-label]",
     },
     partSelectors: {
         content: ".content",

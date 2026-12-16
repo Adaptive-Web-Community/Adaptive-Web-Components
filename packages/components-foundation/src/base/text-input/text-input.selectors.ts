@@ -11,7 +11,6 @@ import { textInputDocumentation } from "./text-input.documentation.js";
  * @public
  */
 export const textInputConditionSelectors = {
-    hideLabel: "[hide-label]",
     disabled: ":has(.control:disabled)",
     readOnly: "[readonly]",
     required: "[required]",

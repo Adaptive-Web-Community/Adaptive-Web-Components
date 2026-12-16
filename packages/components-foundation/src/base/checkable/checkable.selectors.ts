@@ -7,7 +7,6 @@ import { checkableDocumentation } from "./checkable.documentation.js";
  * @public
  */
 export const checkableConditionSelectors = {
-    hideLabel: "[hide-label]",
     checked: ":state(checked)",
     disabled: ":disabled",
 } satisfies CssConditionSelectorsFor<typeof checkableDocumentation.contract>;
