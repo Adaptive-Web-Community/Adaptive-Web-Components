@@ -74,3 +74,10 @@ export interface TreeItemContract {
      */
     nested: boolean;
 }
+
+/**
+ * Defaults of **Tree Item**. A binding applies one when the author omits the property (`applyContractDefaults(TreeItemDefaults, props)`).
+ *
+ * @public
+ */
+export const TreeItemDefaults = {} as const satisfies Partial<TreeItemContract>;

@@ -63,3 +63,10 @@ export interface ToolbarContract {
      */
     orientation: ToolbarOrientation;
 }
+
+/**
+ * Defaults of **Toolbar**. A binding applies one when the author omits the property (`applyContractDefaults(ToolbarDefaults, props)`).
+ *
+ * @public
+ */
+export const ToolbarDefaults = {} as const satisfies Partial<ToolbarContract>;

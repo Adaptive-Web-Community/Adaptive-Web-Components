@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/slider/slider.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
+import { LabelledDefaults, type LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
 
 /**
  * Part names of **Slider**.
@@ -118,3 +118,12 @@ export interface SliderContract extends LabelledContract {
      */
     readOnly: boolean;
 }
+
+/**
+ * Defaults of **Slider**. A binding applies one when the author omits the property (`applyContractDefaults(SliderDefaults, props)`).
+ *
+ * @public
+ */
+export const SliderDefaults = {
+    ...LabelledDefaults,
+} as const satisfies Partial<SliderContract>;

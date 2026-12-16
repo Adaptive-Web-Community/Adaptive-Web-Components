@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/listbox/listbox.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
+import { LabelledDefaults, type LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
 
 /**
  * Part names of **Listbox**.
@@ -68,3 +68,12 @@ export interface ListboxContract extends LabelledContract {
      */
     value: string;
 }
+
+/**
+ * Defaults of **Listbox**. A binding applies one when the author omits the property (`applyContractDefaults(ListboxDefaults, props)`).
+ *
+ * @public
+ */
+export const ListboxDefaults = {
+    ...LabelledDefaults,
+} as const satisfies Partial<ListboxContract>;

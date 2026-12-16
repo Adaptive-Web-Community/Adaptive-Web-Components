@@ -67,3 +67,10 @@ export interface SkeletonContract {
      */
     pattern: string | null;
 }
+
+/**
+ * Defaults of **Skeleton**. A binding applies one when the author omits the property (`applyContractDefaults(SkeletonDefaults, props)`).
+ *
+ * @public
+ */
+export const SkeletonDefaults = {} as const satisfies Partial<SkeletonContract>;

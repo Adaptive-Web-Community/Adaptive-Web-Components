@@ -44,3 +44,10 @@ export interface AvatarContract {
      */
     name: string | null;
 }
+
+/**
+ * Defaults of **Avatar**. A binding applies one when the author omits the property (`applyContractDefaults(AvatarDefaults, props)`).
+ *
+ * @public
+ */
+export const AvatarDefaults = {} as const satisfies Partial<AvatarContract>;

@@ -41,3 +41,10 @@ export interface ListContract {
      */
     orientation: ListOrientation;
 }
+
+/**
+ * Defaults of **List**. A binding applies one when the author omits the property (`applyContractDefaults(ListDefaults, props)`).
+ *
+ * @public
+ */
+export const ListDefaults = {} as const satisfies Partial<ListContract>;

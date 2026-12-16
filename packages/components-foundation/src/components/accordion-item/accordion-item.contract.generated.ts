@@ -80,3 +80,10 @@ export interface AccordionItemContract {
      */
     collapsible: boolean;
 }
+
+/**
+ * Defaults of **Accordion Item**. A binding applies one when the author omits the property (`applyContractDefaults(AccordionItemDefaults, props)`).
+ *
+ * @public
+ */
+export const AccordionItemDefaults = {} as const satisfies Partial<AccordionItemContract>;

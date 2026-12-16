@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/base/checkable/checkable.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../labelled/labelled.contract.generated.js";
+import { LabelledDefaults, type LabelledContract } from "../labelled/labelled.contract.generated.js";
 
 /**
  * Slot names of **Checkable**.
@@ -49,3 +49,12 @@ export interface CheckableContract extends LabelledContract {
      */
     value: string;
 }
+
+/**
+ * Defaults of **Checkable**. A binding applies one when the author omits the property (`applyContractDefaults(CheckableDefaults, props)`).
+ *
+ * @public
+ */
+export const CheckableDefaults = {
+    ...LabelledDefaults,
+} as const satisfies Partial<CheckableContract>;

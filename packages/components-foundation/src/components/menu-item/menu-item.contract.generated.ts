@@ -96,3 +96,10 @@ export interface MenuItemContract {
      */
     expanded: boolean;
 }
+
+/**
+ * Defaults of **Menu Item**. A binding applies one when the author omits the property (`applyContractDefaults(MenuItemDefaults, props)`).
+ *
+ * @public
+ */
+export const MenuItemDefaults = {} as const satisfies Partial<MenuItemContract>;

@@ -21,3 +21,10 @@ export const TreeViewSlots = {
  */
 export interface TreeViewContract {
 }
+
+/**
+ * Defaults of **Tree View**. A binding applies one when the author omits the property (`applyContractDefaults(TreeViewDefaults, props)`).
+ *
+ * @public
+ */
+export const TreeViewDefaults = {} as const satisfies Partial<TreeViewContract>;

@@ -70,3 +70,10 @@ export interface SliderLabelContract {
      */
     orientation: SliderLabelOrientation;
 }
+
+/**
+ * Defaults of **Slider Label**. A binding applies one when the author omits the property (`applyContractDefaults(SliderLabelDefaults, props)`).
+ *
+ * @public
+ */
+export const SliderLabelDefaults = {} as const satisfies Partial<SliderLabelContract>;

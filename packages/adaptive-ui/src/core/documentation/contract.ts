@@ -19,8 +19,8 @@ export interface Contract {
      *
      * @remarks
      * Included by value, so the literal ids stay. A property or slot of the same id here overrides the
-     * included one, to describe it for this component: it may change the label and the description, and nothing of its type (see
-     * {@link resolveContract}). Use {@link resolveContract} for the whole contract.
+     * included one, to describe it for this component: it may change the label and the description, and nothing of its type or its
+     * {@link ContractProperty.default} (see {@link resolveContract}). Use {@link resolveContract} for the whole contract.
      */
     readonly include?: readonly ContractInclude[];
 
@@ -86,7 +86,43 @@ export type ContractConditionProperties<TContract extends Contract> = ConditionP
  * @public
  */
 export function isConditionProperty(property: ContractProperty): boolean {
-    return (property.kind === ContractPropertyKind.boolean || property.kind === ContractPropertyKind.enum) && property.asCondition !== false;
+    switch (property.kind) {
+        case ContractPropertyKind.boolean:
+        case ContractPropertyKind.enum:
+            return property.asCondition !== false;
+        case ContractPropertyKind.string:
+        case ContractPropertyKind.number:
+        case ContractPropertyKind.object:
+            return false;
+        default: {
+            const exhaustive: never = property;
+            return exhaustive;
+        }
+    }
+}
+
+/**
+ * Whether a property can be `null` (see {@link StringContractProperty.nullable}). A boolean is never nullable.
+ *
+ * @param property - The contract property
+ * @returns Whether the property can be `null`
+ *
+ * @public
+ */
+export function isNullableProperty(property: ContractProperty): boolean {
+    switch (property.kind) {
+        case ContractPropertyKind.boolean:
+            return false;
+        case ContractPropertyKind.string:
+        case ContractPropertyKind.number:
+        case ContractPropertyKind.enum:
+        case ContractPropertyKind.object:
+            return property.nullable === true;
+        default: {
+            const exhaustive: never = property;
+            return exhaustive;
+        }
+    }
 }
 
 /**
@@ -101,12 +137,13 @@ export type ResolvedContract = Pick<Contract, "properties" | "slots">;
  *
  * @remarks
  * What is included comes first, in the order of `include`, then the contract's own. A property or slot of an id that was included takes its
- * place and its text (`label`, `description`), and may not change what it is: the same kind, nullability, and `asCondition`, so the component
- * can't diverge from the interface that it includes.
+ * place and its text (`label`, `description`), and may not change what it is: the same kind, nullability, `asCondition`, and
+ * {@link ContractProperty.default}, so the component can't diverge from the interface that it includes. An override that omits the default
+ * keeps the included one.
  *
  * @param contract - The contract, with or without `include`
  * @returns The properties and slots of the whole contract
- * @throws If an own property overrides an included one with another kind, nullability, or `asCondition`
+ * @throws If an own property overrides an included one with another kind, nullability, `asCondition`, or default, or a default is not a value of its property
  *
  * @public
  */
@@ -119,18 +156,20 @@ export function resolveContract(contract: Contract): ResolvedContract {
             add(included.contract);
         }
         for (const property of source.properties) {
+            validatePropertyDefault(property);
             const base = properties.get(property.id);
             if (
                 base !== undefined &&
                 (base.kind !== property.kind ||
-                    (base.nullable ?? false) !== (property.nullable ?? false) ||
-                    isConditionProperty(base) !== isConditionProperty(property))
+                    isNullableProperty(base) !== isNullableProperty(property) ||
+                    isConditionProperty(base) !== isConditionProperty(property) ||
+                    (property.default !== undefined && base.default !== undefined && !sameDefault(property.default, base.default)))
             ) {
                 throw new Error(
-                    `Contract property "${property.id}" overrides the included one with another kind, nullability, or asCondition; it may change only its text.`,
+                    `Contract property "${property.id}" overrides the included one with another kind, nullability, asCondition, or default; it may change only its text.`,
                 );
             }
-            properties.set(property.id, property);
+            properties.set(property.id, propertyWithIncludedDefault(property, base));
         }
         for (const slot of source.slots) {
             slots.set(slot.id, slot);
@@ -201,11 +240,11 @@ export interface ContractObjectField {
 }
 
 /**
- * One author-facing property, attribute, or state on the component contract.
+ * Fields shared by every {@link ContractProperty}.
  *
  * @public
  */
-export interface ContractProperty {
+export interface ContractPropertyBase {
     /**
      * Stable camelCase id.
      *
@@ -225,24 +264,95 @@ export interface ContractProperty {
      * Semantics of the property or state (Markdown).
      */
     readonly description?: string;
+}
+
+/**
+ * A boolean contract property. It is `false` when it isn't set, so it has no {@link StringContractProperty.nullable}.
+ *
+ * @public
+ */
+export interface BooleanContractProperty extends ContractPropertyBase {
+    /**
+     * Documented type of the property.
+     */
+    readonly kind: typeof ContractPropertyKind.boolean;
 
     /**
-     * Documented type of the property. Use `enum` with {@link ContractProperty.enumValues}; use `object` with
-     * {@link ContractProperty.objectProperties}.
+     * `false` when the property declines the role of a condition (see {@link EnumContractProperty.asCondition}).
      */
-    readonly kind: ContractPropertyKind;
+    readonly asCondition?: false;
+
+    /**
+     * The value the property has when the author omits it. A binding applies this (see {@link applyContractDefaults}); it is not written again
+     * on the component.
+     *
+     * @remarks
+     * This is the property's own value (`disabled` is `false`). It is not `defaultChecked` or `defaultValue`, which is how an element
+     * initializes the value the user changes and restores it on reset (see decision 0022).
+     */
+    readonly default?: boolean;
+}
+
+/**
+ * A string contract property.
+ *
+ * @public
+ */
+export interface StringContractProperty extends ContractPropertyBase {
+    /**
+     * Documented type of the property.
+     */
+    readonly kind: typeof ContractPropertyKind.string;
 
     /**
      * Whether the property can be `null`: it has no value, like an attribute that isn't set. `null` is the one way a property says so;
      * `undefined` isn't a state of a property of an element, which always has a value.
-     *
-     * @remarks
-     * Not for a boolean, which is `false` when it isn't set.
      */
     readonly nullable?: boolean;
 
     /**
-     * `false` when a boolean or enumerated property declines the role of a condition. Each of the others is one (`checked`, `orientation`).
+     * The value the property has when the author omits it, as {@link BooleanContractProperty.default} is. `null` only when
+     * {@link StringContractProperty.nullable} is set.
+     */
+    readonly default?: string | null;
+}
+
+/**
+ * A number contract property.
+ *
+ * @public
+ */
+export interface NumberContractProperty extends ContractPropertyBase {
+    /**
+     * Documented type of the property.
+     */
+    readonly kind: typeof ContractPropertyKind.number;
+
+    /**
+     * Whether the property can be `null`, as {@link StringContractProperty.nullable} is.
+     */
+    readonly nullable?: boolean;
+
+    /**
+     * The value the property has when the author omits it, as {@link BooleanContractProperty.default} is. `null` only when
+     * {@link NumberContractProperty.nullable} is set.
+     */
+    readonly default?: number | null;
+}
+
+/**
+ * An enumerated contract property.
+ *
+ * @public
+ */
+export interface EnumContractProperty extends ContractPropertyBase {
+    /**
+     * Documented type of the property.
+     */
+    readonly kind: typeof ContractPropertyKind.enum;
+
+    /**
+     * `false` when the property declines the role of a condition.
      *
      * @remarks
      * A boolean or an enumerated property is a condition: a state the component presents and styles key on, so its values are a known set.
@@ -251,15 +361,69 @@ export interface ContractProperty {
     readonly asCondition?: false;
 
     /**
-     * Allowed values when {@link ContractProperty.kind} is `enum`.
+     * Whether the property can be `null`, as {@link StringContractProperty.nullable} is.
+     */
+    readonly nullable?: boolean;
+
+    /**
+     * Allowed values.
      */
     readonly enumValues?: readonly ContractEnumValue[];
 
     /**
-     * Field definitions when {@link ContractProperty.kind} is `object`.
+     * The value the property has when the author omits it: the id of one of {@link EnumContractProperty.enumValues}, or `null` when
+     * {@link EnumContractProperty.nullable} is set. See {@link BooleanContractProperty.default}.
+     */
+    readonly default?: string | null;
+}
+
+/**
+ * A default for an {@link ObjectContractProperty}: one value per field, of that field's kind.
+ *
+ * @public
+ */
+export type ContractObjectDefault = { readonly [field: string]: boolean | string | number };
+
+/**
+ * An object contract property.
+ *
+ * @public
+ */
+export interface ObjectContractProperty extends ContractPropertyBase {
+    /**
+     * Documented type of the property.
+     */
+    readonly kind: typeof ContractPropertyKind.object;
+
+    /**
+     * Whether the property can be `null`, as {@link StringContractProperty.nullable} is.
+     */
+    readonly nullable?: boolean;
+
+    /**
+     * Field definitions.
      */
     readonly objectProperties?: readonly ContractObjectField[];
+
+    /**
+     * The value the property has when the author omits it, as {@link BooleanContractProperty.default} is. `null` only when
+     * {@link ObjectContractProperty.nullable} is set. Each field of {@link ObjectContractProperty.objectProperties} has its value.
+     */
+    readonly default?: ContractObjectDefault | null;
 }
+
+/**
+ * One author-facing property, attribute, or state on the component contract. The `kind` says which property it is, and the default is a value
+ * of that kind.
+ *
+ * @public
+ */
+export type ContractProperty =
+    | BooleanContractProperty
+    | StringContractProperty
+    | NumberContractProperty
+    | EnumContractProperty
+    | ObjectContractProperty;
 
 /**
  * One allowed or documented value for an enum {@link ContractProperty}.
@@ -313,4 +477,206 @@ export interface ContractSlot {
      * What authors should place in this slot (Markdown).
      */
     readonly description?: string;
+}
+
+/**
+ * A generated contract as a binding receives it. A property that has a {@link ContractProperty.default} may be omitted.
+ *
+ * @remarks
+ * The generated `Defaults` const holds those values (`ButtonDefaults`). {@link applyContractDefaults} applies them, so the component uses the
+ * value the interface documents. Omitting a property is `undefined`, which is not a value the property has. `null` is, when the property is nullable.
+ *
+ * @public
+ */
+export type WithContractDefaults<TContract, TDefaults extends Partial<TContract>> = Omit<TContract, keyof TDefaults> &
+    Partial<Pick<TContract, Extract<keyof TDefaults, keyof TContract>>>;
+
+/**
+ * The text of a {@link ContractProperty.default}, as the generated interface and the Markdown write it.
+ *
+ * @param property - The contract property
+ * @returns The default, or `undefined` when the property has none
+ *
+ * @public
+ */
+export function contractDefaultText(property: ContractProperty): string | undefined {
+    if (property.default === undefined) {
+        return undefined;
+    }
+    switch (property.kind) {
+        case ContractPropertyKind.enum:
+            return property.default === null ? "null" : property.default;
+        case ContractPropertyKind.object: {
+            if (property.default === null) {
+                return "null";
+            }
+            const value = property.default;
+            const fields = (property.objectProperties ?? []).map(field => `${field.id}: ${JSON.stringify(value[field.id])}`);
+            return `{ ${fields.join(", ")} }`;
+        }
+        case ContractPropertyKind.boolean:
+        case ContractPropertyKind.string:
+        case ContractPropertyKind.number:
+            return JSON.stringify(property.default);
+        default: {
+            const exhaustive: never = property;
+            return exhaustive;
+        }
+    }
+}
+
+/**
+ * Applies a contract's defaults to the properties a binding received, and returns the contract.
+ *
+ * @remarks
+ * A property left out, or passed as `undefined`, gets its default. Any other value, including `null`, is the one the author set. Pass the
+ * generated `Defaults` (`applyContractDefaults(ButtonDefaults, props)`), so the component does not write the value again.
+ *
+ * @param defaults - The generated defaults (`ButtonDefaults`)
+ * @param props - The properties the binding received
+ * @returns The contract, with a value for each property
+ *
+ * @public
+ */
+export function applyContractDefaults<TContract extends object, TDefaults extends Partial<TContract>>(
+    defaults: TDefaults,
+    props: WithContractDefaults<TContract, TDefaults>,
+): TContract {
+    const merged: Record<string, unknown> = { ...defaults, ...props };
+    for (const key of Object.keys(defaults)) {
+        if (merged[key] === undefined) {
+            merged[key] = defaultsRecord(defaults)[key];
+        }
+    }
+    return merged as TContract;
+}
+
+function defaultsRecord(defaults: object): Record<string, unknown> {
+    return defaults as Record<string, unknown>;
+}
+
+function propertyWithIncludedDefault(property: ContractProperty, base: ContractProperty | undefined): ContractProperty {
+    if (base === undefined || base.default === undefined || property.default !== undefined) {
+        return property;
+    }
+    switch (property.kind) {
+        case ContractPropertyKind.boolean:
+            return base.kind === ContractPropertyKind.boolean ? { ...property, default: base.default } : property;
+        case ContractPropertyKind.string:
+            return base.kind === ContractPropertyKind.string ? { ...property, default: base.default } : property;
+        case ContractPropertyKind.number:
+            return base.kind === ContractPropertyKind.number ? { ...property, default: base.default } : property;
+        case ContractPropertyKind.enum:
+            return base.kind === ContractPropertyKind.enum ? { ...property, default: base.default } : property;
+        case ContractPropertyKind.object:
+            return base.kind === ContractPropertyKind.object ? { ...property, default: base.default } : property;
+        default: {
+            const exhaustive: never = property;
+            return exhaustive;
+        }
+    }
+}
+
+function sameDefault(
+    left: Exclude<ContractProperty["default"], undefined>,
+    right: Exclude<ContractProperty["default"], undefined>,
+): boolean {
+    if (left === right) {
+        return true;
+    }
+    if (typeof left !== "object" || typeof right !== "object" || left === null || right === null) {
+        return false;
+    }
+    const leftKeys = Object.keys(left);
+    const rightKeys = Object.keys(right);
+    return leftKeys.length === rightKeys.length && leftKeys.every(key => left[key] === right[key]);
+}
+
+function validatePropertyDefault(property: ContractProperty): void {
+    if (property.default === undefined) {
+        return;
+    }
+    switch (property.kind) {
+        case ContractPropertyKind.boolean:
+            if (typeof property.default !== "boolean") {
+                throw defaultKindError(property.id, property.default, "boolean");
+            }
+            return;
+        case ContractPropertyKind.string:
+        case ContractPropertyKind.number:
+            validateScalarDefault(property);
+            return;
+        case ContractPropertyKind.enum:
+            validateEnumDefault(property);
+            return;
+        case ContractPropertyKind.object:
+            validateObjectDefault(property);
+            return;
+        default: {
+            const exhaustive: never = property;
+            throw new Error(exhaustive);
+        }
+    }
+}
+
+function defaultKindError(id: string, value: unknown, kind: string): Error {
+    return new Error(`Contract property "${id}" has a default of ${JSON.stringify(value)}, and it is a ${kind}.`);
+}
+
+function validateScalarDefault(property: StringContractProperty | NumberContractProperty): void {
+    if (property.default === null) {
+        if (property.nullable !== true) {
+            throw new Error(`Contract property "${property.id}" defaults to null, and it always has a value.`);
+        }
+        return;
+    }
+    if (typeof property.default !== property.kind) {
+        throw defaultKindError(property.id, property.default, property.kind);
+    }
+}
+
+function validateEnumDefault(property: EnumContractProperty): void {
+    if (property.default === null) {
+        if (property.nullable !== true) {
+            throw new Error(`Contract property "${property.id}" defaults to null, and it always has a value.`);
+        }
+        return;
+    }
+    const values = new Set((property.enumValues ?? []).map(value => value.id));
+    if (property.default === undefined || !values.has(property.default)) {
+        throw new Error(`Contract property "${property.id}" defaults to "${String(property.default)}", which is not one of its values.`);
+    }
+}
+
+function validateObjectDefault(property: ObjectContractProperty): void {
+    if (property.default === null) {
+        if (property.nullable !== true) {
+            throw new Error(`Contract property "${property.id}" defaults to null, and it always has a value.`);
+        }
+        return;
+    }
+    const value = property.default;
+    if (value === undefined || typeof value !== "object" || Array.isArray(value)) {
+        throw defaultKindError(property.id, value, "object");
+    }
+    const fields = property.objectProperties ?? [];
+    if (fields.length === 0) {
+        throw new Error(`Contract property "${property.id}" has a default and no fields.`);
+    }
+    for (const field of fields) {
+        if (!Object.prototype.hasOwnProperty.call(value, field.id)) {
+            throw new Error(`Contract property "${property.id}" defaults without "${field.id}".`);
+        }
+        const fieldValue = value[field.id];
+        if (typeof fieldValue !== field.kind) {
+            throw new Error(
+                `Contract property "${property.id}" field "${field.id}" has a default of ${JSON.stringify(fieldValue)}, and it is a ${field.kind}.`,
+            );
+        }
+    }
+    for (const key of Object.keys(value)) {
+        if (!fields.some(field => field.id === key)) {
+            throw new Error(`Contract property "${property.id}" defaults with "${key}", which is not one of its fields.`);
+        }
+    }
 }

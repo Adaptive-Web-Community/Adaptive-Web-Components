@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/progress-ring/progress-ring.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { ProgressContract } from "../progress/progress.contract.generated.js";
+import { ProgressDefaults, type ProgressContract } from "../progress/progress.contract.generated.js";
 
 /**
  * Part names of **Progress Ring**.
@@ -48,3 +48,12 @@ export const ProgressRingSlots = {
  */
 export interface ProgressRingContract extends ProgressContract {
 }
+
+/**
+ * Defaults of **Progress Ring**. A binding applies one when the author omits the property (`applyContractDefaults(ProgressRingDefaults, props)`).
+ *
+ * @public
+ */
+export const ProgressRingDefaults = {
+    ...ProgressDefaults,
+} as const satisfies Partial<ProgressRingContract>;

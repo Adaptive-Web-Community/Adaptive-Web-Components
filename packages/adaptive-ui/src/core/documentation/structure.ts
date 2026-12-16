@@ -1,4 +1,4 @@
-import { type Contract, type ContractProperty, resolveContract } from "./contract.js";
+import { type Contract, type ContractProperty, isNullableProperty, resolveContract } from "./contract.js";
 import type { DocRef } from "./doc-ref.js";
 
 /**
@@ -521,7 +521,7 @@ function validatePartWhen(subject: string, clause: PartWhen, properties: Readonl
         return;
     }
     if (operator === "nonNull") {
-        if (property.nullable !== true) {
+        if (!isNullableProperty(property)) {
             throw new Error(`Structure ${subject} tests whether "${clause.property}" is null, and it always has a value.`);
         }
         return;

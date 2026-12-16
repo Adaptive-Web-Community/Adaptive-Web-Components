@@ -1,7 +1,7 @@
 import type { AccessibilitySection } from "./accessibility.js";
 import type { CapabilitiesSection } from "./capabilities.js";
 import type { ChangelogSection } from "./changelog.js";
-import type { Contract, ContractSection } from "./contract.js";
+import { type Contract, ContractPropertyKind, type ContractSection, resolveContract } from "./contract.js";
 import type { DisambiguationSection } from "./disambiguation.js";
 import { labelFromId } from "./doc-common.js";
 import type { GovernanceSection } from "./governance.js";
@@ -113,11 +113,14 @@ function assignContractLabels(contract: Contract): void {
     }
     for (const property of contract.properties) {
         assignLabel(property);
-        for (const value of property.enumValues ?? []) {
-            assignLabel(value);
-        }
-        for (const field of property.objectProperties ?? []) {
-            assignLabel(field);
+        if (property.kind === ContractPropertyKind.enum) {
+            for (const value of property.enumValues ?? []) {
+                assignLabel(value);
+            }
+        } else if (property.kind === ContractPropertyKind.object) {
+            for (const field of property.objectProperties ?? []) {
+                assignLabel(field);
+            }
         }
     }
     for (const slot of contract.slots) {
@@ -146,11 +149,14 @@ function assignStructureLabels(structure: Structure): void {
  * @param documentation - The documentation record
  * @returns The same record, with its literal types and its labels
  * @throws If a part is present when a property the contract doesn't have, or by an operator that property can't be tested with, or if the
- * structure places a slot that the contract doesn't have
+ * structure places a slot that the contract doesn't have, or a property's default is not a value of that property, or an override changes an included default
  *
  * @public
  */
 export function defineDocumentation<const T extends Documentation>(documentation: T): DefinedDocumentation<T> {
+    if (documentation.contract !== undefined) {
+        resolveContract(documentation.contract);
+    }
     if (documentation.structure !== undefined) {
         validatePartWhens(documentation.structure, documentation.contract);
         validateStructureSlots(documentation.structure, documentation.contract);

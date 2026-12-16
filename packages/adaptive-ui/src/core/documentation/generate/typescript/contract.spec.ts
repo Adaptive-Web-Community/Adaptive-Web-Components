@@ -71,6 +71,7 @@ describe("generateTypeScriptContractSource", () => {
         expect(source).to.include("export type ButtonType = (typeof ButtonType)");
         expect(source).to.not.include("import ");
         expect(source).to.include("export interface ButtonContract");
+        expect(source).to.include("export const ButtonDefaults = {} as const satisfies Partial<ButtonContract>;");
         expect(source).to.include("disabled: boolean");
         expect(source).to.include("type: ButtonType");
         expect(source).to.include("hideLabel: boolean");
@@ -213,7 +214,10 @@ describe("generateTypeScriptContractSource", () => {
                 includeModules: { textInput: "../text-input/text-input.contract.generated.js" },
             });
 
-            expect(source).to.include('import type { TextInputContract } from "../text-input/text-input.contract.generated.js";');
+            expect(source).to.include(
+                'import { TextInputDefaults, type TextInputContract } from "../text-input/text-input.contract.generated.js";',
+            );
+            expect(source).to.include("...TextInputDefaults,");
             expect(source).to.include("export interface TextFieldContract extends TextInputContract {");
             expect(source).to.include("pattern: string;");
             expect(source).to.not.include("required: boolean;");
@@ -226,6 +230,33 @@ describe("generateTypeScriptContractSource", () => {
 
             expect(source).to.include('label: "label"');
             expect(source).to.include('start: "start"');
+        });
+
+        it("should document a default on the interface and emit it on the defaults, using the enum const", () => {
+            const source = generateTypeScriptContractSource({
+                id: "button",
+                contract: {
+                    properties: [
+                        { id: "disabled", kind: ContractPropertyKind.boolean, description: "Cannot be activated.", default: false },
+                        {
+                            id: "type",
+                            kind: ContractPropertyKind.enum,
+                            enumValues: [{ id: "button" }, { id: "submit" }],
+                            default: "button",
+                        },
+                        { id: "name", kind: ContractPropertyKind.string, nullable: true, default: null },
+                    ],
+                    slots: [],
+                },
+            });
+
+            expect(source).to.include("     * Cannot be activated.\n     *\n     * @defaultValue false");
+            expect(source).to.include("@defaultValue button");
+            expect(source).to.include("@defaultValue null");
+            expect(source).to.include("disabled: false,");
+            expect(source).to.include("type: ButtonType.button,");
+            expect(source).to.include("name: null,");
+            expect(source).to.include("} as const satisfies Partial<ButtonContract>;");
         });
 
         it("should throw when the module of an included contract isn't given", () => {

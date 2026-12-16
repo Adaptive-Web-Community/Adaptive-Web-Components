@@ -62,3 +62,10 @@ export interface DataGridContract {
      */
     gridTemplateColumns: string | null;
 }
+
+/**
+ * Defaults of **Data Grid**. A binding applies one when the author omits the property (`applyContractDefaults(DataGridDefaults, props)`).
+ *
+ * @public
+ */
+export const DataGridDefaults = {} as const satisfies Partial<DataGridContract>;

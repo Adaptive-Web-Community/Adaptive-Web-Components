@@ -74,6 +74,9 @@ export interface AnatomyTreatments {
     readonly focusReset?: TreatmentRef;
 }
 
+// @public
+export function applyContractDefaults<TContract extends object, TDefaults extends Partial<TContract>>(defaults: TDefaults, props: WithContractDefaults<TContract, TDefaults>): TContract;
+
 // Warning: (ae-forgotten-export) The symbol "Color_2" needs to be exported by the entry point index.d.ts
 //
 // @public
@@ -121,6 +124,13 @@ export function blackOrWhiteByContrastSet(set: InteractivePaintSet, minContrast:
 
 // @public
 export type BooleanCondition = string;
+
+// @public
+export interface BooleanContractProperty extends ContractPropertyBase {
+    readonly asCondition?: false;
+    readonly default?: boolean;
+    readonly kind: typeof ContractPropertyKind.boolean;
+}
 
 // @public
 export type BooleanToken = DesignToken.Custom<typeof AdaptiveDesignToken.boolean, boolean>;
@@ -282,7 +292,9 @@ export type ConditionMatch<TContract extends Contract = Contract> = {
         readonly enumValues: readonly (infer TValue extends {
             readonly id: string;
         })[];
-    } ? TValue["id"] : boolean;
+    } ? TValue["id"] : TProperty extends {
+        readonly kind: "enum";
+    } ? string : boolean;
 };
 
 // @public
@@ -335,6 +347,9 @@ export interface Contract {
 export type ContractConditionProperties<TContract extends Contract> = ConditionProperty<ContractProperties<TContract>>;
 
 // @public
+export function contractDefaultText(property: ContractProperty): string | undefined;
+
+// @public
 export interface ContractEnumValue {
     readonly description?: string;
     readonly id: string;
@@ -346,6 +361,11 @@ export interface ContractInclude {
     readonly contract: Contract;
     readonly id: string;
 }
+
+// @public
+export type ContractObjectDefault = {
+    readonly [field: string]: boolean | string | number;
+};
 
 // @public
 export interface ContractObjectField {
@@ -366,15 +386,13 @@ export type ContractProperties<TContract extends Contract> = TContract["properti
 } ? ContractProperties<TIncluded> : never : never);
 
 // @public
-export interface ContractProperty {
-    readonly asCondition?: false;
+export type ContractProperty = BooleanContractProperty | StringContractProperty | NumberContractProperty | EnumContractProperty | ObjectContractProperty;
+
+// @public
+export interface ContractPropertyBase {
     readonly description?: string;
-    readonly enumValues?: readonly ContractEnumValue[];
     readonly id: string;
-    readonly kind: ContractPropertyKind;
     readonly label?: string;
-    readonly nullable?: boolean;
-    readonly objectProperties?: readonly ContractObjectField[];
 }
 
 // @public
@@ -443,7 +461,9 @@ export type CssConditionSelectorFor<TProperty> = TProperty extends {
     })[];
 } ? {
     readonly [K in TValue["id"]]: string;
-} : string;
+} : TProperty extends {
+    readonly kind: "enum";
+} ? CssConditionSelector : string;
 
 // @public
 export type CssConditionSelectors = Record<string, CssConditionSelector>;
@@ -664,6 +684,15 @@ export interface ElementRuleOptions {
 
 // @public
 export function endDeltaColorSet(palette: Palette, references: InteractivePaintSet, minContrast: number, deltas: InteractiveSet<number>, options?: Omit<ColorSetOptions, "zeroAsTransparent">): InteractiveColorSet;
+
+// @public
+export interface EnumContractProperty extends ContractPropertyBase {
+    readonly asCondition?: false;
+    readonly default?: string | null;
+    readonly enumValues?: readonly ContractEnumValue[];
+    readonly kind: typeof ContractPropertyKind.enum;
+    readonly nullable?: boolean;
+}
 
 // @public
 export function evaluate(value: ConfiguredOperand, library: Library.Library<any>): Evaluated;
@@ -933,6 +962,9 @@ export function isGradient(paint: Paint): paint is Gradient | DtcgGradient;
 export function isInteractiveSet<T>(value: unknown): value is InteractiveSet<T>;
 
 // @public
+export function isNullableProperty(property: ContractProperty): boolean;
+
+// @public
 export function isPaint(value: unknown): value is Paint;
 
 // @public
@@ -1046,6 +1078,21 @@ export const min: (...args: ConfiguredOperand[]) => ConfiguredExpression;
 
 // @public
 export const multiply: (...args: ConfiguredOperand[]) => ConfiguredExpression;
+
+// @public
+export interface NumberContractProperty extends ContractPropertyBase {
+    readonly default?: number | null;
+    readonly kind: typeof ContractPropertyKind.number;
+    readonly nullable?: boolean;
+}
+
+// @public
+export interface ObjectContractProperty extends ContractPropertyBase {
+    readonly default?: ContractObjectDefault | null;
+    readonly kind: typeof ContractPropertyKind.object;
+    readonly nullable?: boolean;
+    readonly objectProperties?: readonly ContractObjectField[];
+}
 
 // @public
 export interface OnFillContext {
@@ -1355,6 +1402,13 @@ export function stepCountFor(stepSize: number): number;
 
 // @public
 export type StringCondition = Record<string, string>;
+
+// @public
+export interface StringContractProperty extends ContractPropertyBase {
+    readonly default?: string | null;
+    readonly kind: typeof ContractPropertyKind.string;
+    readonly nullable?: boolean;
+}
 
 // @public
 export interface Structure extends Omit<ElementPartDefinition, "when" | "component" | "slot"> {
@@ -1848,6 +1902,9 @@ export const _white: DesignToken;
 
 // @public
 export function withAlpha(color: Color_2, alpha: number): Color_2;
+
+// @public
+export type WithContractDefaults<TContract, TDefaults extends Partial<TContract>> = Omit<TContract, keyof TDefaults> & Partial<Pick<TContract, Extract<keyof TDefaults, keyof TContract>>>;
 
 // @public
 export function withFormerNames<C extends object>(config: C, namesOf: (path: readonly string[]) => readonly string[]): C;

@@ -18,7 +18,9 @@ export type ConditionMatch<TContract extends Contract = Contract> = {
         readonly enumValues: readonly (infer TValue extends { readonly id: string })[];
     }
         ? TValue["id"]
-        : boolean;
+        : TProperty extends { readonly kind: "enum" }
+          ? string
+          : boolean;
 };
 
 /**

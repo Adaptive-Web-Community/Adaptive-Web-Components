@@ -57,3 +57,10 @@ export interface ProgressContract {
      */
     max: number;
 }
+
+/**
+ * Defaults of **Progress**. A binding applies one when the author omits the property (`applyContractDefaults(ProgressDefaults, props)`).
+ *
+ * @public
+ */
+export const ProgressDefaults = {} as const satisfies Partial<ProgressContract>;

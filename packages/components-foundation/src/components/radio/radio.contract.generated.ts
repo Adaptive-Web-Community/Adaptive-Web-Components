@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/radio/radio.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { CheckableContract } from "../../base/checkable/checkable.contract.generated.js";
+import { CheckableDefaults, type CheckableContract } from "../../base/checkable/checkable.contract.generated.js";
 
 /**
  * Part names of **Radio**.
@@ -51,3 +51,12 @@ export interface RadioContract extends CheckableContract {
      */
     groupDisabled: boolean;
 }
+
+/**
+ * Defaults of **Radio**. A binding applies one when the author omits the property (`applyContractDefaults(RadioDefaults, props)`).
+ *
+ * @public
+ */
+export const RadioDefaults = {
+    ...CheckableDefaults,
+} as const satisfies Partial<RadioContract>;

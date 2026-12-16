@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/button/button.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { ContentLabelledContract } from "../../base/content-labelled/content-labelled.contract.generated.js";
+import { ContentLabelledDefaults, type ContentLabelledContract } from "../../base/content-labelled/content-labelled.contract.generated.js";
 
 /**
  * Part names of **Button**.
@@ -70,3 +70,12 @@ export interface ButtonContract extends ContentLabelledContract {
      */
     type: ButtonType;
 }
+
+/**
+ * Defaults of **Button**. A binding applies one when the author omits the property (`applyContractDefaults(ButtonDefaults, props)`).
+ *
+ * @public
+ */
+export const ButtonDefaults = {
+    ...ContentLabelledDefaults,
+} as const satisfies Partial<ButtonContract>;

@@ -40,3 +40,10 @@ export const BadgeSlots = {
  */
 export interface BadgeContract {
 }
+
+/**
+ * Defaults of **Badge**. A binding applies one when the author omits the property (`applyContractDefaults(BadgeDefaults, props)`).
+ *
+ * @public
+ */
+export const BadgeDefaults = {} as const satisfies Partial<BadgeContract>;

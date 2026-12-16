@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/anchor/anchor.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { ContentLabelledContract } from "../../base/content-labelled/content-labelled.contract.generated.js";
+import { ContentLabelledDefaults, type ContentLabelledContract } from "../../base/content-labelled/content-labelled.contract.generated.js";
 
 /**
  * Part names of **Anchor**.
@@ -84,3 +84,12 @@ export interface AnchorContract extends ContentLabelledContract {
      */
     type: string | null;
 }
+
+/**
+ * Defaults of **Anchor**. A binding applies one when the author omits the property (`applyContractDefaults(AnchorDefaults, props)`).
+ *
+ * @public
+ */
+export const AnchorDefaults = {
+    ...ContentLabelledDefaults,
+} as const satisfies Partial<AnchorContract>;

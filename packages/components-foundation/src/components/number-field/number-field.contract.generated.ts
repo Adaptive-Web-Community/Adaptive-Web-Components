@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/number-field/number-field.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
+import { TextInputDefaults, type TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
 
 /**
  * Part names of **Number Field**.
@@ -82,3 +82,12 @@ export interface NumberFieldContract extends TextInputContract {
      */
     hideStep: boolean;
 }
+
+/**
+ * Defaults of **Number Field**. A binding applies one when the author omits the property (`applyContractDefaults(NumberFieldDefaults, props)`).
+ *
+ * @public
+ */
+export const NumberFieldDefaults = {
+    ...TextInputDefaults,
+} as const satisfies Partial<NumberFieldContract>;

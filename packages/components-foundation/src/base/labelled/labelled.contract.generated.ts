@@ -37,3 +37,10 @@ export interface LabelledContract {
      */
     hideLabel: boolean;
 }
+
+/**
+ * Defaults of **Labelled**. A binding applies one when the author omits the property (`applyContractDefaults(LabelledDefaults, props)`).
+ *
+ * @public
+ */
+export const LabelledDefaults = {} as const satisfies Partial<LabelledContract>;

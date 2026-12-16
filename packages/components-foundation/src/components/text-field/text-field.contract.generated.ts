@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/text-field/text-field.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
+import { TextInputDefaults, type TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
 
 /**
  * Part names of **Text Field**.
@@ -82,3 +82,12 @@ export interface TextFieldContract extends TextInputContract {
      */
     pattern: string | null;
 }
+
+/**
+ * Defaults of **Text Field**. A binding applies one when the author omits the property (`applyContractDefaults(TextFieldDefaults, props)`).
+ *
+ * @public
+ */
+export const TextFieldDefaults = {
+    ...TextInputDefaults,
+} as const satisfies Partial<TextFieldContract>;

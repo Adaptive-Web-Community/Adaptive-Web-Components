@@ -75,3 +75,10 @@ export interface DialogContract {
      */
     returnValue: string;
 }
+
+/**
+ * Defaults of **Dialog**. A binding applies one when the author omits the property (`applyContractDefaults(DialogDefaults, props)`).
+ *
+ * @public
+ */
+export const DialogDefaults = {} as const satisfies Partial<DialogContract>;

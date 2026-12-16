@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/picker/picker.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
+import { LabelledDefaults, type LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
 
 /**
  * Part names of **Picker**.
@@ -130,3 +130,12 @@ export interface PickerContract extends LabelledContract {
      */
     value: string;
 }
+
+/**
+ * Defaults of **Picker**. A binding applies one when the author omits the property (`applyContractDefaults(PickerDefaults, props)`).
+ *
+ * @public
+ */
+export const PickerDefaults = {
+    ...LabelledDefaults,
+} as const satisfies Partial<PickerContract>;

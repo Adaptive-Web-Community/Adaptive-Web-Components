@@ -49,3 +49,10 @@ export interface TabContract {
      */
     disabled: boolean;
 }
+
+/**
+ * Defaults of **Tab**. A binding applies one when the author omits the property (`applyContractDefaults(TabDefaults, props)`).
+ *
+ * @public
+ */
+export const TabDefaults = {} as const satisfies Partial<TabContract>;

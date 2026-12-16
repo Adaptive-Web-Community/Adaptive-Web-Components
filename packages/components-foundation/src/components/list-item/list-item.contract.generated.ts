@@ -21,3 +21,10 @@ export const ListItemSlots = {
  */
 export interface ListItemContract {
 }
+
+/**
+ * Defaults of **List Item**. A binding applies one when the author omits the property (`applyContractDefaults(ListItemDefaults, props)`).
+ *
+ * @public
+ */
+export const ListItemDefaults = {} as const satisfies Partial<ListItemContract>;
