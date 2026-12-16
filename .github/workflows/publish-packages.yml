@@ -32,7 +32,7 @@ jobs:
         id: changesets
         uses: changesets/action@e0145edc7d9d8679003495b11f87bd8ef63c0cba
         with:
-          version: npm run version
+          version: npm run version-packages
           publish: npm run publish:ci
           commit: "[AWC] Release"
           title: "[AWC] Release"
