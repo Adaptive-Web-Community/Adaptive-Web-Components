@@ -54,24 +54,45 @@ function generateCommand(
         .description(description)
         .option("--check", "Write nothing, and fail when a generated file is missing, stale or has no documentation.")
         .action(async (srcDir: string, args: { check?: boolean }) => {
-            const { documented, problems } = await generate({ srcDir, check: args.check });
-            if (problems.length > 0) {
-                for (const { kind, file } of problems) {
-                    console.error(failColor, `${kind}: ${file}`);
-                }
-                console.error(failColor, `Run \`aui ${name} ${srcDir}\` and commit.`);
-                process.exitCode = 1;
-            } else {
-                console.log(successColor, args.check ? `${documented} documentation modules, generated files are up to date.` : `${documented} documentation modules generated.`);
-            }
+            await reportGenerated(name, srcDir, args.check, await generate({ srcDir, check: args.check }));
         });
 }
 
-generateCommand(
-    "generate-contract-typescript",
-    "Generate the TypeScript contract of each documentation module under <srcDir> (<name>.contract.generated.ts)",
-    generateContractTypeScript,
-);
+function reportGenerated(name: string, srcDir: string, check: boolean | undefined, { documented, problems }: GenerateResult) {
+    if (problems.length > 0) {
+        for (const { kind, file } of problems) {
+            console.error(failColor, `${kind}: ${file}`);
+        }
+        console.error(failColor, `Run \`aui ${name} ${srcDir}\` and commit.`);
+        process.exitCode = 1;
+    } else {
+        console.log(successColor, check ? `${documented} documentation modules, generated files are up to date.` : `${documented} documentation modules generated.`);
+    }
+}
+
+program.command("generate-contract-typescript <srcDir>")
+    .description("Generate the TypeScript contract of each documentation module under <srcDir> (<name>.contract.generated.ts)")
+    .option("--check", "Write nothing, and fail when a generated file is missing, stale or has no documentation.")
+    .option("--slot-properties", "Give the contract an optional property for each slot, typed by its `TSlot` parameter: `slot` and the slot id in PascalCase (`slotStart`).")
+    .option("--slot-property-prefix <prefix>", "The prefix of the property of a slot, with --slot-properties.")
+    .option("--default-slot-property <name>", "The property of the default slot (`children`), with --slot-properties. The prefix and `Default` when omitted.")
+    .action(async (srcDir: string, args: { check?: boolean; slotProperties?: boolean; slotPropertyPrefix?: string; defaultSlotProperty?: string }) => {
+        if ((args.slotPropertyPrefix !== undefined || args.defaultSlotProperty !== undefined) && args.slotProperties !== true) {
+            console.error(failColor, "--slot-property-prefix and --default-slot-property need --slot-properties.");
+            process.exit(1);
+        }
+        await reportGenerated(
+            "generate-contract-typescript",
+            srcDir,
+            args.check,
+            await generateContractTypeScript({
+                srcDir,
+                check: args.check,
+                slotProperties:
+                    args.slotProperties === true ? { prefix: args.slotPropertyPrefix, defaultProperty: args.defaultSlotProperty } : undefined,
+            }),
+        );
+    });
 generateCommand(
     "generate-markdown",
     "Generate the Markdown of each documentation module under <srcDir> (<name>.documentation.generated.md)",

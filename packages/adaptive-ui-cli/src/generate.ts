@@ -4,6 +4,7 @@ import { pathToFileURL } from "url";
 import { glob } from "glob";
 import {
     generateMarkdownSource,
+    type GenerateSlotProperties,
     generateTypeScriptContractSource,
     markdownConvention,
     typeScriptContractConvention,
@@ -28,6 +29,12 @@ export interface GenerateOptions {
      * Compare the generated files with those on disk, and write nothing.
      */
     readonly check?: boolean;
+
+    /**
+     * Give the generated contract a property for each slot (see `GenerateTypeScriptContractOptions.slotProperties`). Only the contract
+     * uses it.
+     */
+    readonly slotProperties?: GenerateSlotProperties;
 }
 
 /**
@@ -94,6 +101,7 @@ interface RenderContext {
     readonly sourceModule: string;
     readonly outputFile: string;
     readonly outputs: ReadonlyMap<string, string>;
+    readonly slotProperties?: GenerateSlotProperties;
 }
 
 /**
@@ -108,7 +116,7 @@ const contracts: Generator = {
     convention: typeScriptContractConvention,
     pattern: "**/*.contract.generated.ts",
     applies: (documentation) => documentation.contract !== undefined,
-    render: (documentation, { sourceModule, outputFile, outputs }) => {
+    render: (documentation, { sourceModule, outputFile, outputs, slotProperties }) => {
         const { contract } = documentation;
         if (contract === undefined) {
             throw new Error(`The documentation "${documentation.id}" has no contract section.`);
@@ -117,6 +125,7 @@ const contracts: Generator = {
             { ...documentation, contract },
             {
                 sourceModule,
+                slotProperties,
                 includeModules: Object.fromEntries(
                     (contract.include ?? []).flatMap((included) => {
                         const output = outputs.get(included.id);
@@ -175,7 +184,7 @@ async function generate(generator: Generator, options: GenerateOptions): Promise
 
     const problems: GenerateProblem[] = [];
     for (const { modulePath, outputFile, documentation } of documented) {
-        const source = generator.render(documentation, { sourceModule: fromCwd(modulePath), outputFile, outputs });
+        const source = generator.render(documentation, { sourceModule: fromCwd(modulePath), outputFile, outputs, slotProperties: options.slotProperties });
         const current = await fs.readFile(outputFile, "utf8").catch(() => undefined);
         if (current === source) {
             continue;

@@ -791,8 +791,15 @@ export interface GenerateMarkdownOptions {
 export function generateMarkdownSource(documentation: Documentation, options?: GenerateMarkdownOptions): string;
 
 // @public
+export interface GenerateSlotProperties {
+    readonly defaultProperty?: string;
+    readonly prefix?: string;
+}
+
+// @public
 export interface GenerateTypeScriptContractOptions {
     readonly includeModules?: Readonly<Record<string, string>>;
+    readonly slotProperties?: GenerateSlotProperties;
     readonly sourceModule?: string;
     readonly symbolPrefix?: string;
 }
