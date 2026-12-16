@@ -16,7 +16,10 @@ import postcssMergeBorderRadius from "postcss-merge-border-radius";
 import {
     compileStyleRules,
     type CompileStyleSheet,
+    type Contract,
+    type CssSelectors,
     jsonToStyleSheet,
+    resolveCssSelectors,
     type SerializableAnatomy,
     type SerializableAnatomyWithImports,
     type SerializableTokenOnFill,
@@ -257,6 +260,19 @@ function componentBaseName(filePath: string): string {
     return base.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
 }
 
+// The selectors of every component documentation, by documentation id, for the conditions a contract includes.
+function selectorsById(components: Record<string, unknown>): Record<string, CssSelectors> {
+    const byId: Record<string, CssSelectors> = {};
+    for (const [name, value] of Object.entries(components)) {
+        const base = name.endsWith("Documentation") ? name.slice(0, -"Documentation".length) : undefined;
+        const selectors = base === undefined ? undefined : components[`${base}Selectors`];
+        if (selectors !== undefined) {
+            byId[(value as { id: string }).id] = selectors as CssSelectors;
+        }
+    }
+    return byId;
+}
+
 async function loadComponents(specifier: string): Promise<Record<string, unknown>> {
     const fromCaller = createRequire(path.join(process.cwd(), "package.json"));
     const resolved = fromCaller.resolve(specifier);
@@ -308,8 +324,10 @@ async function compileFile(
             };
         } else {
             const base = componentBaseName(inFilePath);
-            const documentation = components[`${base}Documentation`] as { structure?: unknown } | undefined;
-            const selectors = components[`${base}Selectors`];
+            const documentation = components[`${base}Documentation`] as
+                | { id: string; structure?: unknown; contract?: Contract }
+                | undefined;
+            const selectors = components[`${base}Selectors`] as CssSelectors | undefined;
             if (documentation?.structure === undefined || selectors === undefined) {
                 console.error(failColor, `No ${base}Documentation.structure or ${base}Selectors for ${inFilePath}.`);
                 process.exit(1);
@@ -317,7 +335,14 @@ async function compileFile(
             styles = {
                 rules,
                 structure: documentation.structure as CompileStyleSheet["structure"],
-                selectors: selectors as CompileStyleSheet["selectors"],
+                selectors:
+                    documentation.contract === undefined
+                        ? selectors
+                        : resolveCssSelectors(
+                              { id: documentation.id, contract: documentation.contract },
+                              selectors,
+                              selectorsById(components),
+                          ),
             };
         }
         resolvedAnatomyName = stylesheetName(inFilePath);
