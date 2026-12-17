@@ -865,7 +865,6 @@ export const buttonSelectors: {
             submit: string;
             reset: string;
         };
-        hideLabel: string;
     };
     partSelectors: {
         content: string;
@@ -1156,7 +1155,6 @@ export const cardSelectors: {
 
 // @public
 export const checkableConditionSelectors: {
-    hideLabel: string;
     checked: string;
     disabled: string;
 };
@@ -1395,7 +1393,6 @@ export const checkboxSelectors: {
         indeterminate: string;
         readOnly: string;
         required: string;
-        hideLabel: string;
         checked: string;
         disabled: string;
     };
@@ -2199,7 +2196,6 @@ export const ListboxParts: {
 // @public
 export const listboxSelectors: {
     conditionSelectors: {
-        hideLabel: string;
         multiple: string;
         readOnly: string;
         disabled: string;
@@ -2762,7 +2758,6 @@ export const NumberFieldParts: {
 export const numberFieldSelectors: {
     conditionSelectors: {
         hideStep: string;
-        hideLabel: string;
         disabled: string;
         readOnly: string;
         required: string;
@@ -3554,7 +3549,6 @@ export const RadioGroupParts: {
 // @public
 export const radioGroupSelectors: {
     conditionSelectors: {
-        hideLabel: string;
         orientation: {
             horizontal: string;
             vertical: string;
@@ -3588,7 +3582,6 @@ export const radioSelectors: {
     conditionSelectors: {
         groupReadOnly: string;
         groupDisabled: string;
-        hideLabel: string;
         checked: string;
         disabled: string;
     };
@@ -3813,7 +3806,6 @@ export const SearchParts: {
 // @public
 export const searchSelectors: {
     conditionSelectors: {
-        hideLabel: string;
         disabled: string;
         readOnly: string;
         required: string;
@@ -4552,7 +4544,6 @@ export const switchSelectors: {
     conditionSelectors: {
         readOnly: string;
         required: string;
-        hideLabel: string;
         checked: string;
         disabled: string;
     };
@@ -4974,7 +4965,6 @@ export const textAreaSelectors: {
             horizontal: string;
             vertical: string;
         };
-        hideLabel: string;
         disabled: string;
         readOnly: string;
         required: string;
@@ -5247,7 +5237,6 @@ export const textFieldSelectors: {
             tel: string;
             url: string;
         };
-        hideLabel: string;
         disabled: string;
         readOnly: string;
         required: string;
@@ -5290,7 +5279,6 @@ export type TextFieldType = (typeof TextFieldType)[keyof typeof TextFieldType];
 
 // @public
 export const textInputConditionSelectors: {
-    hideLabel: string;
     disabled: string;
     readOnly: string;
     required: string;

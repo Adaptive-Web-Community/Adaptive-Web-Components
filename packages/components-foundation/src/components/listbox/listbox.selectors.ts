@@ -8,7 +8,6 @@ import { listboxDocumentation } from "./listbox.documentation.js";
  */
 export const listboxSelectors = {
     conditionSelectors: {
-        hideLabel: "[hide-label]",
         multiple: "[multiple]",
         readOnly: "[readonly]",
         disabled: ":disabled",

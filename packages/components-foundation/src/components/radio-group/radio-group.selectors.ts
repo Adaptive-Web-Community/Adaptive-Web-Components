@@ -8,7 +8,6 @@ import { radioGroupDocumentation } from "./radio-group.documentation.js";
  */
 export const radioGroupSelectors = {
     conditionSelectors: {
-        hideLabel: "[hide-label]",
         orientation: {
             horizontal: ":is(:not([orientation]), [orientation='horizontal'])",
             vertical: "[orientation='vertical']",
