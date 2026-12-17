@@ -49,3 +49,10 @@ export interface DataGridRowContract {
      */
     selected: boolean;
 }
+
+/**
+ * Defaults of **Data Grid Row**. A binding applies one when the author omits the property (`applyContractDefaults(DataGridRowDefaults, props)`).
+ *
+ * @public
+ */
+export const DataGridRowDefaults = {} as const satisfies Partial<DataGridRowContract>;

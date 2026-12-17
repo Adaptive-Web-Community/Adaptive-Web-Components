@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/text-area/text-area.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
+import { TextInputDefaults, type TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
 
 /**
  * Part names of **Text Area**.
@@ -75,3 +75,12 @@ export interface TextAreaContract extends TextInputContract {
      */
     resize: TextAreaResize;
 }
+
+/**
+ * Defaults of **Text Area**. A binding applies one when the author omits the property (`applyContractDefaults(TextAreaDefaults, props)`).
+ *
+ * @public
+ */
+export const TextAreaDefaults = {
+    ...TextInputDefaults,
+} as const satisfies Partial<TextAreaContract>;

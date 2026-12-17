@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/calendar/calendar.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
+import { LabelledDefaults, type LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
 
 /**
  * Part names of **Calendar**.
@@ -131,3 +131,12 @@ export interface CalendarContract extends LabelledContract {
      */
     readOnly: boolean;
 }
+
+/**
+ * Defaults of **Calendar**. A binding applies one when the author omits the property (`applyContractDefaults(CalendarDefaults, props)`).
+ *
+ * @public
+ */
+export const CalendarDefaults = {
+    ...LabelledDefaults,
+} as const satisfies Partial<CalendarContract>;

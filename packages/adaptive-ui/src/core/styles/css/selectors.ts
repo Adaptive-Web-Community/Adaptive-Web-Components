@@ -23,7 +23,9 @@ export type CssConditionSelectorFor<TProperty> = TProperty extends {
     readonly enumValues: readonly (infer TValue extends { readonly id: string })[];
 }
     ? { readonly [K in TValue["id"]]: string }
-    : string;
+    : TProperty extends { readonly kind: "enum" }
+      ? CssConditionSelector
+      : string;
 
 /**
  * CSS selectors for the conditions of a contract, one entry per condition (see {@link ContractProperty.asCondition}).

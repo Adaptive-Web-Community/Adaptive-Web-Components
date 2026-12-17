@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/radio-group/radio-group.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
+import { LabelledDefaults, type LabelledContract } from "../../base/labelled/labelled.contract.generated.js";
 
 /**
  * Part names of **Radio Group**.
@@ -84,3 +84,12 @@ export interface RadioGroupContract extends LabelledContract {
      */
     value: string | null;
 }
+
+/**
+ * Defaults of **Radio Group**. A binding applies one when the author omits the property (`applyContractDefaults(RadioGroupDefaults, props)`).
+ *
+ * @public
+ */
+export const RadioGroupDefaults = {
+    ...LabelledDefaults,
+} as const satisfies Partial<RadioGroupContract>;

@@ -41,3 +41,10 @@ export interface DividerContract {
      */
     orientation: DividerOrientation;
 }
+
+/**
+ * Defaults of **Divider**. A binding applies one when the author omits the property (`applyContractDefaults(DividerDefaults, props)`).
+ *
+ * @public
+ */
+export const DividerDefaults = {} as const satisfies Partial<DividerContract>;

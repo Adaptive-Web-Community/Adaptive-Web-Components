@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/breadcrumb-item/breadcrumb-item.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { AnchorContract } from "../anchor/anchor.contract.generated.js";
+import { AnchorDefaults, type AnchorContract } from "../anchor/anchor.contract.generated.js";
 
 /**
  * Part names of **Breadcrumb Item**.
@@ -55,3 +55,12 @@ export interface BreadcrumbItemContract extends AnchorContract {
      */
     current: boolean;
 }
+
+/**
+ * Defaults of **Breadcrumb Item**. A binding applies one when the author omits the property (`applyContractDefaults(BreadcrumbItemDefaults, props)`).
+ *
+ * @public
+ */
+export const BreadcrumbItemDefaults = {
+    ...AnchorDefaults,
+} as const satisfies Partial<BreadcrumbItemContract>;

@@ -41,3 +41,10 @@ export interface TablistContract {
      */
     orientation: TablistOrientation;
 }
+
+/**
+ * Defaults of **Tablist**. A binding applies one when the author omits the property (`applyContractDefaults(TablistDefaults, props)`).
+ *
+ * @public
+ */
+export const TablistDefaults = {} as const satisfies Partial<TablistContract>;

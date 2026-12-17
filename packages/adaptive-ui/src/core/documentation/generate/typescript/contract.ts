@@ -1,4 +1,4 @@
-import { type Contract, type ContractProperty, ContractPropertyKind, resolveContract } from "../../contract.js";
+import { type Contract, contractDefaultText, type ContractProperty, ContractPropertyKind, isNullableProperty, resolveContract } from "../../contract.js";
 import { labelOf } from "../../doc-common.js";
 import type { IdentitySection } from "../../identity.js";
 import { type Structure, structureParts } from "../../structure.js";
@@ -97,7 +97,18 @@ function objectPropertySymbol(prefix: string, property: ContractProperty): strin
 }
 
 function propertyTypeName(prefix: string, property: ContractProperty): string {
-    return `${propertyBaseTypeName(prefix, property)}${property.nullable ? " | null" : ""}`;
+    return `${propertyBaseTypeName(prefix, property)}${isNullableProperty(property) ? " | null" : ""}`;
+}
+
+function emitDefaultExpression(prefix: string, property: ContractProperty): string {
+    if (property.kind === ContractPropertyKind.enum && typeof property.default === "string") {
+        return `${valuedPropertySymbol(prefix, property)}.${property.default}`;
+    }
+    const text = contractDefaultText(property);
+    if (text === undefined) {
+        throw new Error(`Contract property "${property.id}" has no default.`);
+    }
+    return text;
 }
 
 function propertyBaseTypeName(prefix: string, property: ContractProperty): string {
@@ -111,7 +122,7 @@ function propertyBaseTypeName(prefix: string, property: ContractProperty): strin
         case ContractPropertyKind.number:
             return property.kind;
         default: {
-            const exhaustive: never = property.kind;
+            const exhaustive: never = property;
             return exhaustive;
         }
     }
@@ -123,14 +134,16 @@ type DocumentationForContractGeneration = IdentitySection & {
 };
 
 /**
- * Generates TypeScript source for the contract artifacts of a component: part ids, enumerated properties, and a contract interface.
+ * Generates TypeScript source for the contract artifacts of a component: part ids, enumerated properties, a contract interface, and its defaults.
  *
  * @remarks
  * A documentation record without a structure, like an abstract component or an interface that other components include, has no part ids.
  *
  * Generated sources have no imports, so they can live in any consumer package layout, except for a contract that includes others: its
- * interface extends theirs, imported from the modules in {@link GenerateTypeScriptContractOptions.includeModules}. The slots of the
- * generated `Slots` are those of the whole contract, the included ones too.
+ * interface extends theirs, and its `Defaults` spread theirs, imported from the modules in
+ * {@link GenerateTypeScriptContractOptions.includeModules}. The slots of the generated `Slots` are those of the whole contract, the included
+ * ones too. `Defaults` is every property's {@link ContractProperty.default}. A binding applies it with `applyContractDefaults` and does not
+ * write the value again. A property that has one is documented with `@defaultValue`.
  *
  * Run after documentation changes with `aui generate-contract-typescript` (from `@adaptive-web/adaptive-ui-cli`) or by calling this function directly.
  *
@@ -163,7 +176,8 @@ export function generateTypeScriptContractSource(
                 `Contract of "${documentation.id}" includes "${included.id}", which has no module in the includeModules option.`,
             );
         }
-        lines.push(`import type { ${idToSymbolPrefix(included.id)}Contract } from ${JSON.stringify(module)};`);
+        const includedPrefix = idToSymbolPrefix(included.id);
+        lines.push(`import { ${includedPrefix}Defaults, type ${includedPrefix}Contract } from ${JSON.stringify(module)};`);
     }
     if (includes.length > 0) {
         lines.push("");
@@ -194,7 +208,9 @@ export function generateTypeScriptContractSource(
         lines.push("} as const;", "");
     }
 
-    const { slots } = resolveContract(contract);
+    const resolved = resolveContract(contract);
+    const resolvedProperties = new Map(resolved.properties.map(property => [property.id, property]));
+    const { slots } = resolved;
     if (slots.length > 0) {
         lines.push(
             "/**",
@@ -278,11 +294,40 @@ export function generateTypeScriptContractSource(
             lines.push("");
         }
         const typeName = propertyTypeName(prefix, property);
+        const documented = resolvedProperties.get(property.id) ?? property;
         const propDoc = escapeTsDoc(property.description ?? property.label ?? property.id);
-        lines.push("    /**", `     * ${propDoc}`, "     */");
+        const defaultText = contractDefaultText(documented);
+        lines.push("    /**", `     * ${propDoc}`);
+        if (defaultText !== undefined) {
+            lines.push("     *", `     * @defaultValue ${escapeTsDoc(defaultText)}`);
+        }
+        lines.push("     */");
         lines.push(`    ${property.id}: ${typeName};`);
     }
     lines.push("}", "");
+
+    const defaultsName = `${prefix}Defaults`;
+    const defaultEntries: string[] = [];
+    for (const included of includes) {
+        defaultEntries.push(`    ...${idToSymbolPrefix(included.id)}Defaults,`);
+    }
+    for (const property of contract.properties) {
+        if (property.default !== undefined) {
+            defaultEntries.push(`    ${property.id}: ${emitDefaultExpression(prefix, property)},`);
+        }
+    }
+    lines.push(
+        "/**",
+        ` * Defaults of **${subject}**. A binding applies one when the author omits the property (\`applyContractDefaults(${defaultsName}, props)\`).`,
+        " *",
+        " * @public",
+        " */",
+    );
+    if (defaultEntries.length === 0) {
+        lines.push(`export const ${defaultsName} = {} as const satisfies Partial<${contractName}>;`, "");
+    } else {
+        lines.push(`export const ${defaultsName} = {`, ...defaultEntries, `} as const satisfies Partial<${contractName}>;`, "");
+    }
 
     return lines.join("\n");
 }

@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/base/text-input/text-input.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { LabelledContract } from "../labelled/labelled.contract.generated.js";
+import { LabelledDefaults, type LabelledContract } from "../labelled/labelled.contract.generated.js";
 
 /**
  * Slot names of **Text Input**.
@@ -72,3 +72,12 @@ export interface TextInputContract extends LabelledContract {
      */
     autocomplete: string | null;
 }
+
+/**
+ * Defaults of **Text Input**. A binding applies one when the author omits the property (`applyContractDefaults(TextInputDefaults, props)`).
+ *
+ * @public
+ */
+export const TextInputDefaults = {
+    ...LabelledDefaults,
+} as const satisfies Partial<TextInputContract>;

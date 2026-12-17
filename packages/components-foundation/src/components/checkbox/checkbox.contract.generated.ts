@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/checkbox/checkbox.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { CheckableContract } from "../../base/checkable/checkable.contract.generated.js";
+import { CheckableDefaults, type CheckableContract } from "../../base/checkable/checkable.contract.generated.js";
 
 /**
  * Part names of **Checkbox**.
@@ -59,3 +59,12 @@ export interface CheckboxContract extends CheckableContract {
      */
     readOnly: boolean;
 }
+
+/**
+ * Defaults of **Checkbox**. A binding applies one when the author omits the property (`applyContractDefaults(CheckboxDefaults, props)`).
+ *
+ * @public
+ */
+export const CheckboxDefaults = {
+    ...CheckableDefaults,
+} as const satisfies Partial<CheckboxContract>;

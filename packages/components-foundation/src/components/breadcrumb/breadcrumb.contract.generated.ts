@@ -40,3 +40,10 @@ export const BreadcrumbSlots = {
  */
 export interface BreadcrumbContract {
 }
+
+/**
+ * Defaults of **Breadcrumb**. A binding applies one when the author omits the property (`applyContractDefaults(BreadcrumbDefaults, props)`).
+ *
+ * @public
+ */
+export const BreadcrumbDefaults = {} as const satisfies Partial<BreadcrumbContract>;

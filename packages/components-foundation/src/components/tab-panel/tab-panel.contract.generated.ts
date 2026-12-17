@@ -21,3 +21,10 @@ export const TabPanelSlots = {
  */
 export interface TabPanelContract {
 }
+
+/**
+ * Defaults of **Tab Panel**. A binding applies one when the author omits the property (`applyContractDefaults(TabPanelDefaults, props)`).
+ *
+ * @public
+ */
+export const TabPanelDefaults = {} as const satisfies Partial<TabPanelContract>;

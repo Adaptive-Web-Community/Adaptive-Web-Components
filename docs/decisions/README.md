@@ -50,3 +50,4 @@ reason with the code.
 | [0029](0029-a-structure-places-slots-and-a-component-part-is-its-own.md) | A structure places slots, and a part that is a component is its own | Accepted |
 | [0030](0030-a-fill-is-the-context-of-its-content.md) | A fill is the color context of what is on it, found as the styles are rendered | Accepted, its child state selectors superseded by 0031 |
 | [0031](0031-a-part-presents-as-interactive-when-it-says-so.md) | A part presents as interactive when it says so | Accepted |
+| [0032](0032-a-propertys-default-is-part-of-its-contract.md) | A property's default is part of its contract, and a binding applies that default | Accepted |

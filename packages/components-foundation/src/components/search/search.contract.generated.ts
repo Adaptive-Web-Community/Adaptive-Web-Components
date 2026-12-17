@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/search/search.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
+import { TextInputDefaults, type TextInputContract } from "../../base/text-input/text-input.contract.generated.js";
 
 /**
  * Part names of **Search**.
@@ -61,3 +61,12 @@ export interface SearchContract extends TextInputContract {
      */
     pattern: string | null;
 }
+
+/**
+ * Defaults of **Search**. A binding applies one when the author omits the property (`applyContractDefaults(SearchDefaults, props)`).
+ *
+ * @public
+ */
+export const SearchDefaults = {
+    ...TextInputDefaults,
+} as const satisfies Partial<SearchContract>;

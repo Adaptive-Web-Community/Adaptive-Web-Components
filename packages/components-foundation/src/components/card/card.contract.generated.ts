@@ -21,3 +21,10 @@ export const CardSlots = {
  */
 export interface CardContract {
 }
+
+/**
+ * Defaults of **Card**. A binding applies one when the author omits the property (`applyContractDefaults(CardDefaults, props)`).
+ *
+ * @public
+ */
+export const CardDefaults = {} as const satisfies Partial<CardContract>;

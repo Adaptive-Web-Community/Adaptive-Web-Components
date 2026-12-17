@@ -49,7 +49,10 @@ describe("generating from documentation", () => {
             expect(result).to.deep.equal({ documented: 2, problems: [] });
             expect(await read("src/base/base.contract.generated.ts")).to.include("export interface BaseContract");
             const generated = await read("src/child/child.contract.generated.ts");
-            expect(generated).to.include('import type { BaseContract } from "../base/base.contract.generated.js";');
+            expect(generated).to.include(
+                'import { BaseDefaults, type BaseContract } from "../base/base.contract.generated.js";',
+            );
+            expect(generated).to.include("...BaseDefaults,");
             expect(generated).to.include("export interface ChildContract extends BaseContract");
             expect(generated).to.include("generated from src/child/child.documentation.ts");
         });

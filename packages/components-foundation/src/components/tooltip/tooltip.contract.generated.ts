@@ -81,3 +81,10 @@ export interface TooltipContract {
      */
     delay: number;
 }
+
+/**
+ * Defaults of **Tooltip**. A binding applies one when the author omits the property (`applyContractDefaults(TooltipDefaults, props)`).
+ *
+ * @public
+ */
+export const TooltipDefaults = {} as const satisfies Partial<TooltipContract>;

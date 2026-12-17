@@ -41,3 +41,10 @@ export interface AccordionContract {
      */
     expandMode: AccordionExpandMode;
 }
+
+/**
+ * Defaults of **Accordion**. A binding applies one when the author omits the property (`applyContractDefaults(AccordionDefaults, props)`).
+ *
+ * @public
+ */
+export const AccordionDefaults = {} as const satisfies Partial<AccordionContract>;

@@ -1,7 +1,7 @@
 /* eslint-disable */
 // This file is generated from src/components/switch/switch.documentation.ts by @adaptive-web/adaptive-ui. Do not edit directly.
 
-import type { CheckableContract } from "../../base/checkable/checkable.contract.generated.js";
+import { CheckableDefaults, type CheckableContract } from "../../base/checkable/checkable.contract.generated.js";
 
 /**
  * Part names of **Switch**.
@@ -54,3 +54,12 @@ export interface SwitchContract extends CheckableContract {
      */
     readOnly: boolean;
 }
+
+/**
+ * Defaults of **Switch**. A binding applies one when the author omits the property (`applyContractDefaults(SwitchDefaults, props)`).
+ *
+ * @public
+ */
+export const SwitchDefaults = {
+    ...CheckableDefaults,
+} as const satisfies Partial<SwitchContract>;

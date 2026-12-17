@@ -1,8 +1,11 @@
 import type { ChangelogEntry } from "../../changelog.js";
 import {
     type Contract,
+    contractDefaultText,
     type ContractProperty,
+    ContractPropertyKind,
     type ContractSlot,
+    isNullableProperty,
     resolveContract,
 } from "../../contract.js";
 import type { DisambiguationEntry } from "../../disambiguation.js";
@@ -49,8 +52,12 @@ function renderProperty(property: ContractProperty): string {
     if (property.description) {
         out += `${property.description}\n\n`;
     }
-    out += `Type: \`${property.kind}\`${property.nullable ? " or `null`" : ""}\n\n`;
-    if (property.objectProperties?.length) {
+    out += `Type: \`${property.kind}\`${isNullableProperty(property) ? " or `null`" : ""}\n\n`;
+    const defaultText = contractDefaultText(property);
+    if (defaultText !== undefined) {
+        out += `Default: \`${defaultText}\`\n\n`;
+    }
+    if (property.kind === ContractPropertyKind.object && property.objectProperties?.length) {
         out += "| Field | Type | Description |\n| --- | --- | --- |\n";
         for (const field of property.objectProperties) {
             const label = labelOf(field);
@@ -58,7 +65,7 @@ function renderProperty(property: ContractProperty): string {
         }
         out += "\n";
     }
-    if (property.enumValues?.length) {
+    if (property.kind === ContractPropertyKind.enum && property.enumValues?.length) {
         out += "| Value | Description |\n| --- | --- |\n";
         for (const value of property.enumValues) {
             const label = labelOf(value);

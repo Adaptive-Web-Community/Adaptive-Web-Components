@@ -59,3 +59,10 @@ export interface ListboxOptionContract {
      */
     active: boolean;
 }
+
+/**
+ * Defaults of **Listbox Option**. A binding applies one when the author omits the property (`applyContractDefaults(ListboxOptionDefaults, props)`).
+ *
+ * @public
+ */
+export const ListboxOptionDefaults = {} as const satisfies Partial<ListboxOptionContract>;

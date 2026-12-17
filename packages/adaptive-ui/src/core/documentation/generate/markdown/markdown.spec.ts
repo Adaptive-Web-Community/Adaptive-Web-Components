@@ -168,4 +168,26 @@ describe("renderMarkdown", () => {
         expect(md).to.include("### Pattern");
         expect(md).to.include("### Label");
     });
+
+    it("should render a property's default, including one kept from an included contract", () => {
+        const md = renderMarkdown({
+            id: "search",
+            contract: {
+                include: [
+                    {
+                        id: "textInput",
+                        contract: {
+                            properties: [{ id: "disabled", kind: ContractPropertyKind.boolean, default: false }],
+                            slots: [],
+                        },
+                    },
+                ],
+                properties: [{ id: "disabled", kind: ContractPropertyKind.boolean, description: "Disabled in a search." }],
+                slots: [],
+            },
+        });
+
+        expect(md).to.include("Default: `false`");
+        expect(md).to.include("Disabled in a search.");
+    });
 });

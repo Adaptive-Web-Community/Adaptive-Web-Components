@@ -25,3 +25,10 @@ export interface MenuContract {
      */
     submenu: boolean;
 }
+
+/**
+ * Defaults of **Menu**. A binding applies one when the author omits the property (`applyContractDefaults(MenuDefaults, props)`).
+ *
+ * @public
+ */
+export const MenuDefaults = {} as const satisfies Partial<MenuContract>;
