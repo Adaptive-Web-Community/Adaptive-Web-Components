@@ -462,6 +462,7 @@ into a structure, selectors, and rules by `jsonToStyleSheet`, and that is what t
 | a property that can have no value (an attribute that isn't set) | `nullable: true` on a `ContractProperty`, generated as `T \| null` |
 | the value a property has when the author omits it, copied onto the component | `default` on the `ContractProperty`. The generated interface writes `@defaultValue`, and `ButtonDefaults` is the value a binding applies with `applyContractDefaults` (see decision 0032). `defaultChecked` and `defaultValue` stay off the contract (decision 0022) |
 | a condition for each contract property | A condition for each boolean and enumerated property, and no other (see decision 0022): `asCondition: false` on a `ContractProperty` leaves one out, `isConditionProperty(property)` tells, and `CssConditionSelectorsFor` types the selectors of the conditions only. `BindingConditionSelectorsFor` is the old name |
+| a selector or generated part name for a part that is another component | No key in `partSelectors` or in the generated `Parts`. That component defines its own (see decision 0033). A slot is not a part id, so it has no key in either |
 
 Recommended layout for a reference component (for example in components-foundation): `{component}.documentation.ts` exporting
 `buttonDocumentation`, `{component}.selectors.ts` exporting `buttonSelectors`, and generated `{component}.contract.generated.ts` beside them. Adaptive UI

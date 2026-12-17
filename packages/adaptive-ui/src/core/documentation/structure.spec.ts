@@ -2,6 +2,7 @@ import { expect } from "chai";
 import { ContractPropertyKind } from "./contract.js";
 import { defineDocumentation } from "./documentation.js";
 import {
+    type ComponentPartId,
     type Structure,
     type StructurePartId,
     type StructureSlotId,
@@ -205,11 +206,14 @@ describe("structure nodes", () => {
     it("should type part ids without slot ids, and slot ids without part ids", () => {
         const partIds: StructurePartId<typeof structure>[] = ["label", "root", "control", "action", "fallback"];
         const slotIds: StructureSlotId<typeof structure>[] = ["label", "start", "end"];
+        const componentPartIds: ComponentPartId<typeof structure>[] = ["action"];
         // @ts-expect-error a slot is not a part
         const notPart: StructurePartId<typeof structure> = "start";
         // @ts-expect-error a part is not a slot
         const notSlot: StructureSlotId<typeof structure> = "root";
-        expect([partIds, slotIds, notPart, notSlot]).to.have.length(4);
+        // @ts-expect-error an element is not a component part
+        const notComponent: ComponentPartId<typeof structure> = "control";
+        expect([partIds, slotIds, componentPartIds, notPart, notSlot, notComponent]).to.have.length(6);
     });
 
     it("should not allow a component part to say that it is interactive, indicates focus, or has parts", () => {

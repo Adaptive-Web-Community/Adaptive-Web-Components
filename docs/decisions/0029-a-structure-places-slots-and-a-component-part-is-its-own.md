@@ -1,6 +1,6 @@
 # 0029. A structure places slots, and a part that is a component is its own
 
-- Status: Accepted
+- Status: Accepted, its selector for a component part superseded by [0033](0033-a-component-part-has-no-selector.md)
 - Date: 2026-12-04
 - Package: adaptive-ui, components-foundation
 

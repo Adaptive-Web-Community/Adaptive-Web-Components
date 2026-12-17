@@ -170,7 +170,9 @@ type DocumentationForContractGeneration = IdentitySection & {
  * Generates TypeScript source for the contract artifacts of a component: part ids, enumerated properties, a contract interface, and its defaults.
  *
  * @remarks
- * A documentation record without a structure, like an abstract component or an interface that other components include, has no part ids.
+ * A documentation record without a structure, like an abstract component or an interface that other components include, has no part ids. The
+ * generated part names are the parts of the structure except a part that is an instance of another component, which has the part names of
+ * that component. A slot is not a part, so it is not named either. A part shown when a slot is empty is still named.
  *
  * Generated sources have no imports, so they can live in any consumer package layout, except for a contract that includes others: its
  * interface extends theirs, and its `Defaults` spread theirs, imported from the modules in
@@ -217,7 +219,10 @@ export function generateTypeScriptContractSource(
         lines.push("");
     }
 
-    const allParts = documentation.structure === undefined ? [] : structureParts(documentation.structure);
+    const allParts =
+        documentation.structure === undefined
+            ? []
+            : structureParts(documentation.structure).filter(({ part }) => part.component === undefined);
     if (allParts.length > 0) {
         lines.push(
             "/**",

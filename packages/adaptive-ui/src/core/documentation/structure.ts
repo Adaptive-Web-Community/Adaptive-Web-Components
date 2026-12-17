@@ -316,6 +316,23 @@ export type StructurePartId<TStructure> = TStructure extends { readonly parts: i
     : never;
 
 /**
+ * Part ids of a {@link Structure} that are an instance of another component, at every level of its tree.
+ *
+ * @remarks
+ * These are part ids ({@link StructurePartId} includes them, and a slot id is not one). The component they name defines their selectors and
+ * their part names, so a selector map and the generated part names leave them out. See docs/decisions/0033-a-component-part-has-no-selector.md.
+ *
+ * @public
+ */
+export type ComponentPartId<TStructure> = TStructure extends { readonly parts: infer TParts }
+    ? {
+          [K in keyof TParts & string]:
+              | (TParts[K] extends { readonly component: { readonly id: string } } ? K : never)
+              | ComponentPartId<TParts[K]>;
+      }[keyof TParts & string]
+    : never;
+
+/**
  * Slot ids of a {@link Structure}, at every level of its tree: the slots that it places.
  *
  * @public
