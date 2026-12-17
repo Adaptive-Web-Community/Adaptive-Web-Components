@@ -214,6 +214,26 @@ describe("generateTypeScriptContractSource", () => {
         expect(source).to.include('root: "root",');
     });
 
+    it("should omit a part that is a component, and keep a part shown when a slot is empty", () => {
+        const source = generateTypeScriptContractSource({
+            id: "carousel",
+            structure: {
+                parts: {
+                    root: {
+                        description: "The root.",
+                        parts: { action: { component: { id: "button" }, description: "The action." } },
+                    },
+                    label: { slot: true, parts: { fallback: { description: "The fallback." } } },
+                },
+            },
+            contract: { properties: [], slots: [{ id: "label" }] },
+        });
+
+        expect(source).to.include('root: "root",');
+        expect(source).to.include('fallback: "fallback",');
+        expect(source).to.not.include('action: "action"');
+    });
+
     it("should not have remarks without them", () => {
         const source = generateTypeScriptContractSource({
             id: "field",

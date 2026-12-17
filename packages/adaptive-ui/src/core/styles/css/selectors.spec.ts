@@ -47,6 +47,51 @@ describe("CssSelectorsFor", () => {
 
         expect(selectors).to.not.equal(undefined);
     });
+
+    it("should require a selector for each part, and not for a slot or a part that is a component", () => {
+        const composed = defineDocumentation({
+            id: "composed",
+            structure: {
+                parts: {
+                    content: { description: "The label." },
+                    root: { parts: { action: { component: { id: "button" }, description: "The action." } } },
+                    label: { slot: true, parts: { fallback: { description: "Shown when the slot is empty." } } },
+                },
+            },
+            contract: {
+                properties: [],
+                slots: [{ id: "label", description: "The label." }],
+            },
+        });
+        const selectors = {
+            conditionSelectors: {},
+            partSelectors: { content: ".content", root: ".root", fallback: ".fallback" },
+        } satisfies CssSelectorsFor<typeof composed>;
+        const componentPart = {
+            conditionSelectors: {},
+            partSelectors: {
+                content: ".content",
+                root: ".root",
+                fallback: ".fallback",
+                // @ts-expect-error a part that is a component has its own selectors
+                action: ".action",
+            },
+        } satisfies CssSelectorsFor<typeof composed>;
+        const slot = {
+            conditionSelectors: {},
+            partSelectors: {
+                content: ".content",
+                root: ".root",
+                fallback: ".fallback",
+                // @ts-expect-error a slot is not a part
+                label: ".label",
+            },
+        } satisfies CssSelectorsFor<typeof composed>;
+
+        expect(selectors.partSelectors).to.deep.equal({ content: ".content", root: ".root", fallback: ".fallback" });
+        expect(componentPart.partSelectors.root).to.equal(".root");
+        expect(slot.partSelectors.fallback).to.equal(".fallback");
+    });
 });
 
 describe("resolveCssSelectors", () => {

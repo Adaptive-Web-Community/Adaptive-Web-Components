@@ -1,6 +1,6 @@
 import { type Contract, type ContractOwnConditionProperties, isConditionProperty, resolveContract } from "../../documentation/contract.js";
 import type { IdentitySection } from "../../documentation/identity.js";
-import type { Structure, StructurePartId } from "../../documentation/structure.js";
+import type { ComponentPartId, Structure, StructurePartId } from "../../documentation/structure.js";
 import { InteractiveState } from "../../interactive.js";
 
 /**
@@ -43,10 +43,14 @@ export type CssConditionSelectorsFor<TContract extends Contract> = {
 /**
  * CSS selectors for the parts of a structure, one selector per part id.
  *
+ * @remarks
+ * A slot has none: it is not a part id, and its content is the consumer's. A part that is an instance of another component has none either:
+ * that component defines the selectors of its own parts. See docs/decisions/0033-a-component-part-has-no-selector.md.
+ *
  * @public
  */
 export type CssPartSelectorsFor<TStructure extends Structure> = {
-    readonly [K in StructurePartId<TStructure>]: string;
+    readonly [K in Exclude<StructurePartId<TStructure>, ComponentPartId<TStructure>>]: string;
 };
 
 /**
@@ -315,8 +319,9 @@ export interface CssSelectors<
 }
 
 /**
- * {@link CssSelectors} for one documentation record. `partSelectors` has one entry per part id of the structure, and `conditionSelectors` one
- * entry per condition of the contract. An extra key, or a missing one, is an error, and an enumerated condition has one selector per value id.
+ * {@link CssSelectors} for one documentation record. `partSelectors` has one entry per part id of the structure, except a part that is an
+ * instance of another component, and `conditionSelectors` one entry per condition of the contract. An extra key, or a missing one, is an
+ * error, and an enumerated condition has one selector per value id.
  *
  * @public
  */

@@ -273,6 +273,17 @@ export interface ComponentPartDefinition {
     readonly when?: PartWhen | readonly PartWhen[];
 }
 
+// @public
+export type ComponentPartId<TStructure> = TStructure extends {
+    readonly parts: infer TParts;
+} ? {
+    [K in keyof TParts & string]: (TParts[K] extends {
+        readonly component: {
+            readonly id: string;
+        };
+    } ? K : never) | ComponentPartId<TParts[K]>;
+}[keyof TParts & string] : never;
+
 // @public @deprecated
 export type ComponentParts = CssPartSelectors;
 
@@ -504,7 +515,7 @@ export type CssPartSelectors = Record<string, string>;
 
 // @public
 export type CssPartSelectorsFor<TStructure extends Structure> = {
-    readonly [K in StructurePartId<TStructure>]: string;
+    readonly [K in Exclude<StructurePartId<TStructure>, ComponentPartId<TStructure>>]: string;
 };
 
 // @public

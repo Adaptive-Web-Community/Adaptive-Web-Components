@@ -47,7 +47,8 @@ reason with the code.
 | [0024](0024-the-designer-overrides-the-given-tokens.md) | The designer overrides the given tokens, as strings parsed by their type | Accepted |
 | [0027](0027-a-shared-contract-lives-in-base.md) | A shared contract lives in `base`, and a component lives with the others | Accepted |
 | [0028](0028-a-part-is-present-when-a-contract-property-says-so.md) | A part is present when a contract property says so | Accepted |
-| [0029](0029-a-structure-places-slots-and-a-component-part-is-its-own.md) | A structure places slots, and a part that is a component is its own | Accepted |
+| [0029](0029-a-structure-places-slots-and-a-component-part-is-its-own.md) | A structure places slots, and a part that is a component is its own | Accepted, its selector for a component part superseded by 0033 |
 | [0030](0030-a-fill-is-the-context-of-its-content.md) | A fill is the color context of what is on it, found as the styles are rendered | Accepted, its child state selectors superseded by 0031 |
 | [0031](0031-a-part-presents-as-interactive-when-it-says-so.md) | A part presents as interactive when it says so | Accepted |
 | [0032](0032-a-propertys-default-is-part-of-its-contract.md) | A property's default is part of its contract, and a binding applies that default | Accepted |
+| [0033](0033-a-component-part-has-no-selector.md) | A part that is a component has no selector of its own | Accepted |
