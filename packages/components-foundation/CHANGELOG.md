@@ -1,5 +1,16 @@
 # @adaptive-web/components-foundation
 
+## 1.0.0-beta.2
+
+### Minor Changes
+
+-   [#389](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/389) [`8835ce0`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/8835ce009f09c0a28da0dceba15094808f16fd98) Thanks [@bheston](https://github.com/bheston)! - A contract property's `default` is written on the generated interface and emitted as `Defaults` for a binding to apply.
+
+### Patch Changes
+
+-   Updated dependencies [[`8835ce0`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/8835ce009f09c0a28da0dceba15094808f16fd98), [`799f8df`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/799f8df0793b6fd9769dafa4fc9820c40a4ee1b0), [`767a3eb`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/767a3eb58b6a5f00c0e3aa2df0558daf8d71fb43), [`799f8df`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/799f8df0793b6fd9769dafa4fc9820c40a4ee1b0)]:
+    -   @adaptive-web/adaptive-ui@1.0.0-beta.6
+
 ## 1.0.0-beta.1
 
 ### Minor Changes

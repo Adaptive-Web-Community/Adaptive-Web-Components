@@ -1,5 +1,17 @@
 # Change Log - @adaptive-web/adaptive-ui
 
+## 1.0.0-beta.6
+
+### Minor Changes
+
+-   [#389](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/389) [`8835ce0`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/8835ce009f09c0a28da0dceba15094808f16fd98) Thanks [@bheston](https://github.com/bheston)! - A contract property's `default` is written on the generated interface and emitted as `Defaults` for a binding to apply.
+
+-   [#392](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/392) [`799f8df`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/799f8df0793b6fd9769dafa4fc9820c40a4ee1b0) Thanks [@bheston](https://github.com/bheston)! - The generated TypeScript contract can have an optional property for each slot, for a platform where the content of a slot is a property (React) and not a place in a template (a web component). It is opt in: `slotProperties` on `generateTypeScriptContractSource`, and `--slot-properties` on `aui generate-contract-typescript`. The property is `slot` and the slot id in PascalCase (`slotStart`); `prefix` changes the prefix and `defaultProperty` names the default slot (`children`), which is `slotDefault` otherwise (`--slot-property-prefix`, `--default-slot-property`). The interface takes the type of a slot's content as `TSlot` (`<TSlot = unknown>`), and a contract that includes one with slots passes it on. Without the option the contract is as before.
+
+-   [#393](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/393) [`767a3eb`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/767a3eb58b6a5f00c0e3aa2df0558daf8d71fb43) Thanks [@bheston](https://github.com/bheston)! - `partSelectors` and the generated part names have no entry for a part that is an instance of another component. That component defines its own selectors and part names. A slot stays out, as before.
+
+-   [#392](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/pull/392) [`799f8df`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/799f8df0793b6fd9769dafa4fc9820c40a4ee1b0) Thanks [@bheston](https://github.com/bheston)! - `CssConditionSelectorsFor` requires only the conditions a contract adds, not those of the contracts it includes. `resolveCssSelectors` adds the conditions of the included documentation, found by the id the contract's `include` names, so a condition is defined once, with the included documentation, and a component that defines it again is an error. Only conditions are inherited, not parts.
+
 ## 1.0.0-beta.5
 
 ### Major Changes
