@@ -1,5 +1,13 @@
 # Change Log - @adaptive-web/adaptive-web-components
 
+## 1.0.0-beta.4
+
+### Patch Changes
+
+-   Updated dependencies [[`8835ce0`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/8835ce009f09c0a28da0dceba15094808f16fd98), [`799f8df`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/799f8df0793b6fd9769dafa4fc9820c40a4ee1b0), [`767a3eb`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/767a3eb58b6a5f00c0e3aa2df0558daf8d71fb43), [`799f8df`](https://github.com/Adaptive-Web-Community/Adaptive-Web-Components/commit/799f8df0793b6fd9769dafa4fc9820c40a4ee1b0)]:
+    -   @adaptive-web/adaptive-ui@1.0.0-beta.6
+    -   @adaptive-web/components-foundation@1.0.0-beta.2
+
 ## 1.0.0-beta.3
 
 ### Patch Changes
