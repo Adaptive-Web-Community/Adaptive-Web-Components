@@ -1,6 +1,6 @@
 # 0022. Component documentation is layered: structure, binding, rules, and usage
 
-- Status: Accepted. The adapter until the renderer is layer-aware is superseded by [0025](0025-style-rules-address-parts.md)
+- Status: Accepted. The adapter until the renderer is layer-aware is superseded by [0025](0025-style-rules-address-parts.md). A property that may have no value is `optional`, written per platform, superseded by [0034](0034-an-optional-property-is-written-for-its-platform.md)
 - Date: 2026-11-10
 - Package: adaptive-ui, components-foundation
 

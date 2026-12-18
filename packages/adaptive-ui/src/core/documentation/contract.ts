@@ -125,14 +125,14 @@ export function isConditionProperty(property: ContractProperty): boolean {
 }
 
 /**
- * Whether a property can be `null` (see {@link StringContractProperty.nullable}). A boolean is never nullable.
+ * Whether a property may have no value (see {@link StringContractProperty.optional}). A boolean never may: unset is `false`.
  *
  * @param property - The contract property
- * @returns Whether the property can be `null`
+ * @returns Whether the property may have no value
  *
  * @public
  */
-export function isNullableProperty(property: ContractProperty): boolean {
+export function isOptionalProperty(property: ContractProperty): boolean {
     switch (property.kind) {
         case ContractPropertyKind.boolean:
             return false;
@@ -140,7 +140,7 @@ export function isNullableProperty(property: ContractProperty): boolean {
         case ContractPropertyKind.number:
         case ContractPropertyKind.enum:
         case ContractPropertyKind.object:
-            return property.nullable === true;
+            return property.optional === true;
         default: {
             const exhaustive: never = property;
             return exhaustive;
@@ -160,13 +160,13 @@ export type ResolvedContract = Pick<Contract, "properties" | "slots">;
  *
  * @remarks
  * What is included comes first, in the order of `include`, then the contract's own. A property or slot of an id that was included takes its
- * place and its text (`label`, `description`), and may not change what it is: the same kind, nullability, `asCondition`, and
+ * place and its text (`label`, `description`), and may not change what it is: the same kind, whether it is optional, `asCondition`, and
  * {@link ContractProperty.default}, so the component can't diverge from the interface that it includes. An override that omits the default
  * keeps the included one.
  *
  * @param contract - The contract, with or without `include`
  * @returns The properties and slots of the whole contract
- * @throws If an own property overrides an included one with another kind, nullability, `asCondition`, or default, or a default is not a value of its property
+ * @throws If an own property overrides an included one with another kind, whether it is optional, `asCondition`, or default, or a default is not a value of its property
  *
  * @public
  */
@@ -184,12 +184,12 @@ export function resolveContract(contract: Contract): ResolvedContract {
             if (
                 base !== undefined &&
                 (base.kind !== property.kind ||
-                    isNullableProperty(base) !== isNullableProperty(property) ||
+                    isOptionalProperty(base) !== isOptionalProperty(property) ||
                     isConditionProperty(base) !== isConditionProperty(property) ||
                     (property.default !== undefined && base.default !== undefined && !sameDefault(property.default, base.default)))
             ) {
                 throw new Error(
-                    `Contract property "${property.id}" overrides the included one with another kind, nullability, asCondition, or default; it may change only its text.`,
+                    `Contract property "${property.id}" overrides the included one with another kind, whether it is optional, asCondition, or default; it may change only its text.`,
                 );
             }
             properties.set(property.id, propertyWithIncludedDefault(property, base));
@@ -290,7 +290,7 @@ export interface ContractPropertyBase {
 }
 
 /**
- * A boolean contract property. It is `false` when it isn't set, so it has no {@link StringContractProperty.nullable}.
+ * A boolean contract property. It is `false` when it isn't set, so it has no {@link StringContractProperty.optional}.
  *
  * @public
  */
@@ -328,14 +328,17 @@ export interface StringContractProperty extends ContractPropertyBase {
     readonly kind: typeof ContractPropertyKind.string;
 
     /**
-     * Whether the property can be `null`: it has no value, like an attribute that isn't set. `null` is the one way a property says so;
-     * `undefined` isn't a state of a property of an element, which always has a value.
+     * Whether the property may have no value.
+     *
+     * @remarks
+     * A boolean is not optional: unset is `false`. The TypeScript generator writes this as `T | null` or as a property the caller may omit
+     * (`name?: string`). See {@link OptionalPropertyForm}.
      */
-    readonly nullable?: boolean;
+    readonly optional?: boolean;
 
     /**
      * The value the property has when the author omits it, as {@link BooleanContractProperty.default} is. `null` only when
-     * {@link StringContractProperty.nullable} is set.
+     * {@link StringContractProperty.optional} is set.
      */
     readonly default?: string | null;
 }
@@ -352,13 +355,13 @@ export interface NumberContractProperty extends ContractPropertyBase {
     readonly kind: typeof ContractPropertyKind.number;
 
     /**
-     * Whether the property can be `null`, as {@link StringContractProperty.nullable} is.
+     * Whether the property may have no value, as {@link StringContractProperty.optional} is.
      */
-    readonly nullable?: boolean;
+    readonly optional?: boolean;
 
     /**
      * The value the property has when the author omits it, as {@link BooleanContractProperty.default} is. `null` only when
-     * {@link NumberContractProperty.nullable} is set.
+     * {@link NumberContractProperty.optional} is set.
      */
     readonly default?: number | null;
 }
@@ -384,9 +387,9 @@ export interface EnumContractProperty extends ContractPropertyBase {
     readonly asCondition?: false;
 
     /**
-     * Whether the property can be `null`, as {@link StringContractProperty.nullable} is.
+     * Whether the property may have no value, as {@link StringContractProperty.optional} is.
      */
-    readonly nullable?: boolean;
+    readonly optional?: boolean;
 
     /**
      * Allowed values.
@@ -395,7 +398,7 @@ export interface EnumContractProperty extends ContractPropertyBase {
 
     /**
      * The value the property has when the author omits it: the id of one of {@link EnumContractProperty.enumValues}, or `null` when
-     * {@link EnumContractProperty.nullable} is set. See {@link BooleanContractProperty.default}.
+     * {@link EnumContractProperty.optional} is set. See {@link BooleanContractProperty.default}.
      */
     readonly default?: string | null;
 }
@@ -419,9 +422,9 @@ export interface ObjectContractProperty extends ContractPropertyBase {
     readonly kind: typeof ContractPropertyKind.object;
 
     /**
-     * Whether the property can be `null`, as {@link StringContractProperty.nullable} is.
+     * Whether the property may have no value, as {@link StringContractProperty.optional} is.
      */
-    readonly nullable?: boolean;
+    readonly optional?: boolean;
 
     /**
      * Field definitions.
@@ -430,7 +433,7 @@ export interface ObjectContractProperty extends ContractPropertyBase {
 
     /**
      * The value the property has when the author omits it, as {@link BooleanContractProperty.default} is. `null` only when
-     * {@link ObjectContractProperty.nullable} is set. Each field of {@link ObjectContractProperty.objectProperties} has its value.
+     * {@link ObjectContractProperty.optional} is set. Each field of {@link ObjectContractProperty.objectProperties} has its value.
      */
     readonly default?: ContractObjectDefault | null;
 }
@@ -507,7 +510,8 @@ export interface ContractSlot {
  *
  * @remarks
  * The generated `Defaults` const holds those values (`ButtonDefaults`). {@link applyContractDefaults} applies them, so the component uses the
- * value the interface documents. Omitting a property is `undefined`, which is not a value the property has. `null` is, when the property is nullable.
+ * value the interface documents. Omitting a property is `undefined`, which is not a value the property has. `null` is, when the property is
+ * optional and written as `T | null`.
  *
  * @public
  */
@@ -648,7 +652,7 @@ function defaultKindError(id: string, value: unknown, kind: string): Error {
 
 function validateScalarDefault(property: StringContractProperty | NumberContractProperty): void {
     if (property.default === null) {
-        if (property.nullable !== true) {
+        if (property.optional !== true) {
             throw new Error(`Contract property "${property.id}" defaults to null, and it always has a value.`);
         }
         return;
@@ -660,7 +664,7 @@ function validateScalarDefault(property: StringContractProperty | NumberContract
 
 function validateEnumDefault(property: EnumContractProperty): void {
     if (property.default === null) {
-        if (property.nullable !== true) {
+        if (property.optional !== true) {
             throw new Error(`Contract property "${property.id}" defaults to null, and it always has a value.`);
         }
         return;
@@ -673,7 +677,7 @@ function validateEnumDefault(property: EnumContractProperty): void {
 
 function validateObjectDefault(property: ObjectContractProperty): void {
     if (property.default === null) {
-        if (property.nullable !== true) {
+        if (property.optional !== true) {
             throw new Error(`Contract property "${property.id}" defaults to null, and it always has a value.`);
         }
         return;

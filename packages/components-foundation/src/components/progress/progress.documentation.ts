@@ -35,7 +35,7 @@ export const progressDocumentation = defineDocumentation({
             {
                 id: "value",
                 kind: ContractPropertyKind.number,
-                nullable: true,
+                optional: true,
                 description:
                     "How much is done, or no value when progress is not known (indeterminate). Not styled as a condition.",
             },

@@ -76,9 +76,14 @@ program.command("generate-contract-typescript <srcDir>")
     .option("--slot-properties", "Give the contract an optional property for each slot, typed by its `TSlot` parameter: `slot` and the slot id in PascalCase (`slotStart`).")
     .option("--slot-property-prefix <prefix>", "The prefix of the property of a slot, with --slot-properties.")
     .option("--default-slot-property <name>", "The property of the default slot (`children`), with --slot-properties. The prefix and `Default` when omitted.")
-    .action(async (srcDir: string, args: { check?: boolean; slotProperties?: boolean; slotPropertyPrefix?: string; defaultSlotProperty?: string }) => {
+    .option("--optional-properties <form>", "How an optional property is written: nullable (name: string | null, the default) or optional (name?: string).")
+    .action(async (srcDir: string, args: { check?: boolean; slotProperties?: boolean; slotPropertyPrefix?: string; defaultSlotProperty?: string; optionalProperties?: string }) => {
         if ((args.slotPropertyPrefix !== undefined || args.defaultSlotProperty !== undefined) && args.slotProperties !== true) {
             console.error(failColor, "--slot-property-prefix and --default-slot-property need --slot-properties.");
+            process.exit(1);
+        }
+        if (args.optionalProperties !== undefined && args.optionalProperties !== "nullable" && args.optionalProperties !== "optional") {
+            console.error(failColor, '--optional-properties is "nullable" or "optional".');
             process.exit(1);
         }
         await reportGenerated(
@@ -90,6 +95,7 @@ program.command("generate-contract-typescript <srcDir>")
                 check: args.check,
                 slotProperties:
                     args.slotProperties === true ? { prefix: args.slotPropertyPrefix, defaultProperty: args.defaultSlotProperty } : undefined,
+                optionalProperties: args.optionalProperties,
             }),
         );
     });

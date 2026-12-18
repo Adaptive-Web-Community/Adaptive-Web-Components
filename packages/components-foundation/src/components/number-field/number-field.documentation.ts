@@ -60,19 +60,19 @@ export const numberFieldDocumentation = defineDocumentation({
             {
                 id: "min",
                 kind: ContractPropertyKind.number,
-                nullable: true,
+                optional: true,
                 description: "The least valid value.",
             },
             {
                 id: "max",
                 kind: ContractPropertyKind.number,
-                nullable: true,
+                optional: true,
                 description: "The greatest valid value.",
             },
             {
                 id: "step",
                 kind: ContractPropertyKind.number,
-                nullable: true,
+                optional: true,
                 description: "The step between valid values, from `min`. The default is 1, as a native number input's.",
             },
             {

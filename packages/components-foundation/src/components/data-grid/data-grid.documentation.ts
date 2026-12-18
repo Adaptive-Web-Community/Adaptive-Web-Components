@@ -36,7 +36,7 @@ export const dataGridDocumentation = defineDocumentation({
             {
                 id: "gridTemplateColumns",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "Column layout as CSS `grid-template-columns`, or null for equal columns.",
             },
         ],

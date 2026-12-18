@@ -43,7 +43,7 @@ export const selectDocumentation = defineDocumentation({
             {
                 id: "name",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The name of its value in the form data.",
             },
             {

@@ -43,7 +43,7 @@ export const skeletonDocumentation = defineDocumentation({
             {
                 id: "pattern",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The URL of an image of the content's shape.",
             },
         ],

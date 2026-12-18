@@ -1,4 +1,4 @@
-import { type Contract, contractDefaultText, type ContractProperty, ContractPropertyKind, isNullableProperty, resolveContract } from "../../contract.js";
+import { type Contract, contractDefaultText, type ContractProperty, ContractPropertyKind, isOptionalProperty, resolveContract } from "../../contract.js";
 import { labelOf } from "../../doc-common.js";
 import type { IdentitySection } from "../../identity.js";
 import { type Structure, structureParts } from "../../structure.js";
@@ -30,7 +30,30 @@ export interface GenerateTypeScriptContractOptions {
      * place in a template (a web component). Omitted, the interface has none, and takes no content type.
      */
     readonly slotProperties?: GenerateSlotProperties;
+
+    /**
+     * How an {@link ContractProperty.optional} property is written. {@link OptionalPropertyForm.nullable} when omitted: `name: string | null`.
+     */
+    readonly optionalProperties?: OptionalPropertyForm;
 }
+
+/**
+ * How an optional contract property is written on the generated interface.
+ *
+ * @remarks
+ * `nullable` is a property that is always present and is `null` when it has no value, as a reflected attribute is (`name: string | null`).
+ * `optional` is a property the caller may omit (`name?: string`); a read is `T | undefined`. A required `T | undefined` is the same property
+ * with another token, so it is not a separate form.
+ *
+ * @public
+ */
+export const OptionalPropertyForm = {
+    nullable: "nullable",
+    optional: "optional",
+} as const;
+
+/** @public */
+export type OptionalPropertyForm = (typeof OptionalPropertyForm)[keyof typeof OptionalPropertyForm];
 
 /**
  * How a slot becomes a property of the generated interface. The interface takes the type of a slot's content as `TSlot`, the content type of
@@ -129,8 +152,28 @@ function objectPropertySymbol(prefix: string, property: ContractProperty): strin
     return `${prefix}${propertyIdToSymbolTail(property.id)}`;
 }
 
-function propertyTypeName(prefix: string, property: ContractProperty): string {
-    return `${propertyBaseTypeName(prefix, property)}${isNullableProperty(property) ? " | null" : ""}`;
+function optionalForm(form: OptionalPropertyForm | undefined): OptionalPropertyForm {
+    const resolved = form ?? OptionalPropertyForm.nullable;
+    if (resolved !== OptionalPropertyForm.nullable && resolved !== OptionalPropertyForm.optional) {
+        throw new Error(`optionalProperties is "${String(resolved)}". It is "nullable" or "optional".`);
+    }
+    return resolved;
+}
+
+/** The member of an optional property: `name: string | null`, or `name?: string` when the form is `optional`. A `null` default is no value, so that form omits it. */
+function propertyMember(prefix: string, property: ContractProperty, form: OptionalPropertyForm): string {
+    const typeName = propertyBaseTypeName(prefix, property);
+    if (!isOptionalProperty(property)) {
+        return `${property.id}: ${typeName};`;
+    }
+    if (form === OptionalPropertyForm.optional) {
+        return `${property.id}?: ${typeName};`;
+    }
+    return `${property.id}: ${typeName} | null;`;
+}
+
+function writesNullDefault(property: ContractProperty, form: OptionalPropertyForm): boolean {
+    return property.default === null && form === OptionalPropertyForm.optional;
 }
 
 function emitDefaultExpression(prefix: string, property: ContractProperty): string {
@@ -178,7 +221,8 @@ type DocumentationForContractGeneration = IdentitySection & {
  * interface extends theirs, and its `Defaults` spread theirs, imported from the modules in
  * {@link GenerateTypeScriptContractOptions.includeModules}. The slots of the generated `Slots` are those of the whole contract, the included
  * ones too. With {@link GenerateTypeScriptContractOptions.slotProperties} the interface has a property for each slot of its own contract, typed by its
- * `TSlot` parameter, the content type of the platform. `Defaults` is every property's {@link ContractProperty.default}. A binding applies it with `applyContractDefaults` and does not
+ * `TSlot` parameter, the content type of the platform. {@link GenerateTypeScriptContractOptions.optionalProperties} writes a property that may have no
+ * value as `T | null` or as a property the caller may omit. `Defaults` is every property's {@link ContractProperty.default}. A binding applies it with `applyContractDefaults` and does not
  * write the value again. A property that has one is documented with `@defaultValue`.
  *
  * Run after documentation changes with `aui generate-contract-typescript` (from `@adaptive-web/adaptive-ui-cli`) or by calling this function directly.
@@ -194,6 +238,7 @@ export function generateTypeScriptContractSource(
     }
 
     const prefix = options?.symbolPrefix ?? idToSymbolPrefix(documentation.id);
+    const form = optionalForm(options?.optionalProperties);
     const source = options?.sourceModule ?? "component documentation";
     const lines: string[] = [
         "/* eslint-disable */",
@@ -341,16 +386,15 @@ export function generateTypeScriptContractSource(
         if (i > 0) {
             lines.push("");
         }
-        const typeName = propertyTypeName(prefix, property);
         const documented = resolvedProperties.get(property.id) ?? property;
         const propDoc = escapeTsDoc(property.description ?? property.label ?? property.id);
-        const defaultText = contractDefaultText(documented);
+        const defaultText = writesNullDefault(documented, form) ? undefined : contractDefaultText(documented);
         lines.push("    /**", `     * ${propDoc}`);
         if (defaultText !== undefined) {
             lines.push("     *", `     * @defaultValue ${escapeTsDoc(defaultText)}`);
         }
         lines.push("     */");
-        lines.push(`    ${property.id}: ${typeName};`);
+        lines.push(`    ${propertyMember(prefix, property, form)}`);
     }
     for (let i = 0; slotProperties !== undefined && i < contract.slots.length; i++) {
         const slot = contract.slots[i];
@@ -369,7 +413,7 @@ export function generateTypeScriptContractSource(
         defaultEntries.push(`    ...${idToSymbolPrefix(included.id)}Defaults,`);
     }
     for (const property of contract.properties) {
-        if (property.default !== undefined) {
+        if (property.default !== undefined && !writesNullDefault(property, form)) {
             defaultEntries.push(`    ${property.id}: ${emitDefaultExpression(prefix, property)},`);
         }
     }

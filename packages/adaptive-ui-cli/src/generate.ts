@@ -7,6 +7,7 @@ import {
     type GenerateSlotProperties,
     generateTypeScriptContractSource,
     markdownConvention,
+    type OptionalPropertyForm,
     typeScriptContractConvention,
 } from "@adaptive-web/adaptive-ui";
 import { registerTypeScriptLoader } from "./loader.js";
@@ -35,6 +36,12 @@ export interface GenerateOptions {
      * uses it.
      */
     readonly slotProperties?: GenerateSlotProperties;
+
+    /**
+     * How an optional property is written (see `GenerateTypeScriptContractOptions.optionalProperties`). Only the contract uses it.
+     * `nullable` when omitted.
+     */
+    readonly optionalProperties?: OptionalPropertyForm;
 }
 
 /**
@@ -102,6 +109,7 @@ interface RenderContext {
     readonly outputFile: string;
     readonly outputs: ReadonlyMap<string, string>;
     readonly slotProperties?: GenerateSlotProperties;
+    readonly optionalProperties?: OptionalPropertyForm;
 }
 
 /**
@@ -116,7 +124,7 @@ const contracts: Generator = {
     convention: typeScriptContractConvention,
     pattern: "**/*.contract.generated.ts",
     applies: (documentation) => documentation.contract !== undefined,
-    render: (documentation, { sourceModule, outputFile, outputs, slotProperties }) => {
+    render: (documentation, { sourceModule, outputFile, outputs, slotProperties, optionalProperties }) => {
         const { contract } = documentation;
         if (contract === undefined) {
             throw new Error(`The documentation "${documentation.id}" has no contract section.`);
@@ -126,6 +134,7 @@ const contracts: Generator = {
             {
                 sourceModule,
                 slotProperties,
+                optionalProperties,
                 includeModules: Object.fromEntries(
                     (contract.include ?? []).flatMap((included) => {
                         const output = outputs.get(included.id);
@@ -184,7 +193,13 @@ async function generate(generator: Generator, options: GenerateOptions): Promise
 
     const problems: GenerateProblem[] = [];
     for (const { modulePath, outputFile, documentation } of documented) {
-        const source = generator.render(documentation, { sourceModule: fromCwd(modulePath), outputFile, outputs, slotProperties: options.slotProperties });
+        const source = generator.render(documentation, {
+            sourceModule: fromCwd(modulePath),
+            outputFile,
+            outputs,
+            slotProperties: options.slotProperties,
+            optionalProperties: options.optionalProperties,
+        });
         const current = await fs.readFile(outputFile, "utf8").catch(() => undefined);
         if (current === source) {
             continue;

@@ -19,7 +19,7 @@ const contract = {
     properties: [
         { id: "readOnly", kind: ContractPropertyKind.boolean },
         { id: "type", kind: ContractPropertyKind.enum, enumValues: [{ id: "text" }, { id: "password" }] },
-        { id: "value", kind: ContractPropertyKind.string, nullable: true },
+        { id: "value", kind: ContractPropertyKind.string, optional: true },
         { id: "maxLength", kind: ContractPropertyKind.number },
     ],
     slots: [],

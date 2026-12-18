@@ -1,6 +1,6 @@
 # 0032. A property's default is part of its contract, and a binding applies that default
 
-- Status: Accepted
+- Status: Accepted. The flag it calls `nullable` is `optional` ([0034](0034-an-optional-property-is-written-for-its-platform.md))
 - Date: 2026-12-15
 - Package: adaptive-ui
 

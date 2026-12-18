@@ -38,13 +38,13 @@ export const textAreaDocumentation = defineDocumentation({
             {
                 id: "rows",
                 kind: ContractPropertyKind.number,
-                nullable: true,
+                optional: true,
                 description: "The lines it shows.",
             },
             {
                 id: "cols",
                 kind: ContractPropertyKind.number,
-                nullable: true,
+                optional: true,
                 description: "The characters of a line it shows.",
             },
             {

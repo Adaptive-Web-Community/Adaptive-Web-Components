@@ -112,7 +112,7 @@ describe("renderMarkdown", () => {
             contract: {
                 properties: [
                     { id: "readOnly", kind: ContractPropertyKind.boolean },
-                    { id: "value", kind: ContractPropertyKind.string, nullable: true },
+                    { id: "value", kind: ContractPropertyKind.string, optional: true },
                 ],
                 slots: [],
             },
@@ -145,7 +145,7 @@ describe("renderMarkdown", () => {
         expect(md.indexOf("Some remarks.")).to.be.greaterThan(md.indexOf("A definition."));
     });
 
-    it("should render the properties and slots of an included contract, and a nullable type", () => {
+    it("should render the properties and slots of an included contract, and an optional type", () => {
         const md = renderMarkdown({
             id: "field",
             contract: {
@@ -153,7 +153,7 @@ describe("renderMarkdown", () => {
                     {
                         id: "textInput",
                         contract: {
-                            properties: [{ id: "name", kind: ContractPropertyKind.string, nullable: true }],
+                            properties: [{ id: "name", kind: ContractPropertyKind.string, optional: true }],
                             slots: [{ id: "label", description: "The label." }],
                         },
                     },
@@ -164,7 +164,7 @@ describe("renderMarkdown", () => {
         });
 
         expect(md).to.include("### Name");
-        expect(md).to.include("Type: `string` or `null`");
+        expect(md).to.include("Type: `string` (optional)");
         expect(md).to.include("### Pattern");
         expect(md).to.include("### Label");
     });
