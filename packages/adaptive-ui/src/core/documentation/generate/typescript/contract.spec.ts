@@ -78,12 +78,12 @@ describe("generateTypeScriptContractSource", () => {
         expect(source).to.include("Do not edit directly");
     });
 
-    it("should type a nullable property as `| null`", () => {
+    it("should type an optional property as `| null`", () => {
         const source = generateTypeScriptContractSource({
             id: "field",
             contract: {
                 properties: [
-                    { id: "name", kind: ContractPropertyKind.string, nullable: true },
+                    { id: "name", kind: ContractPropertyKind.string, optional: true },
                     { id: "disabled", kind: ContractPropertyKind.boolean },
                 ],
                 slots: [],
@@ -91,6 +91,28 @@ describe("generateTypeScriptContractSource", () => {
         });
 
         expect(source).to.include("name: string | null;");
+        expect(source).to.include("disabled: boolean;");
+    });
+
+    it("should type an optional property as a property the caller may omit", () => {
+        const source = generateTypeScriptContractSource(
+            {
+                id: "field",
+                contract: {
+                    properties: [
+                        { id: "name", kind: ContractPropertyKind.string, optional: true, default: null },
+                        { id: "disabled", kind: ContractPropertyKind.boolean },
+                    ],
+                    slots: [],
+                },
+            },
+            { optionalProperties: "optional" },
+        );
+
+        expect(source).to.include("name?: string;");
+        expect(source).to.not.include("name: string | null;");
+        expect(source).to.not.include("@defaultValue null");
+        expect(source).to.not.include("name: null,");
         expect(source).to.include("disabled: boolean;");
     });
 
@@ -305,7 +327,7 @@ describe("generateTypeScriptContractSource", () => {
                             enumValues: [{ id: "button" }, { id: "submit" }],
                             default: "button",
                         },
-                        { id: "name", kind: ContractPropertyKind.string, nullable: true, default: null },
+                        { id: "name", kind: ContractPropertyKind.string, optional: true, default: null },
                     ],
                     slots: [],
                 },

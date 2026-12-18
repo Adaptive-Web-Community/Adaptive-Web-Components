@@ -63,7 +63,7 @@ export const pickerDocumentation = defineDocumentation({
             {
                 id: "name",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The name of its values in the form data.",
             },
             {
@@ -100,7 +100,7 @@ export const pickerDocumentation = defineDocumentation({
             {
                 id: "placeholder",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The text shown in the empty input.",
             },
             {

@@ -31,7 +31,7 @@ export const radioGroupDocumentation = defineDocumentation({
             {
                 id: "name",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The name of the radios in the form data, given to each of them when it is set.",
             },
             {
@@ -62,7 +62,7 @@ export const radioGroupDocumentation = defineDocumentation({
             {
                 id: "value",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The value of the checked radio, or null when none is. Setting it checks the radio with that value.",
             },
         ],

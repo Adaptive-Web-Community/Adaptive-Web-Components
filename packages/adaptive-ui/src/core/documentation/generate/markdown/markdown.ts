@@ -5,7 +5,7 @@ import {
     type ContractProperty,
     ContractPropertyKind,
     type ContractSlot,
-    isNullableProperty,
+    isOptionalProperty,
     resolveContract,
 } from "../../contract.js";
 import type { DisambiguationEntry } from "../../disambiguation.js";
@@ -52,7 +52,7 @@ function renderProperty(property: ContractProperty): string {
     if (property.description) {
         out += `${property.description}\n\n`;
     }
-    out += `Type: \`${property.kind}\`${isNullableProperty(property) ? " or `null`" : ""}\n\n`;
+    out += `Type: \`${property.kind}\`${isOptionalProperty(property) ? " (optional)" : ""}\n\n`;
     const defaultText = contractDefaultText(property);
     if (defaultText !== undefined) {
         out += `Default: \`${defaultText}\`\n\n`;

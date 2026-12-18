@@ -35,7 +35,7 @@ export const listboxDocumentation = defineDocumentation({
             {
                 id: "name",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The name of its values in the form data.",
             },
             {

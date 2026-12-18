@@ -263,42 +263,42 @@ readonly description: "The content of the element, which is its label and names 
 readonly properties: readonly [{
 readonly id: "download";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "Whether, and with what name, to download the URL instead of navigating.";
 }, {
 readonly id: "href";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The URL. Without it, the element is a placeholder, not a link.";
 }, {
 readonly id: "hreflang";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The language of the linked resource.";
 }, {
 readonly id: "ping";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The URLs to notify when the link is followed.";
 }, {
 readonly id: "referrerPolicy";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The referrer sent with the request.";
 }, {
 readonly id: "rel";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The relationship of the linked resource.";
 }, {
 readonly id: "target";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "Where to show the linked resource.";
 }, {
 readonly id: "type";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The media type of the linked resource.";
 }];
 readonly slots: readonly [{
@@ -376,7 +376,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The accessible name for whom the avatar represents. An author `aria-label` overrides it.";
 }];
 readonly slots: readonly [{
@@ -594,42 +594,42 @@ readonly description: "The content of the element, which is its label and names 
 readonly properties: readonly [{
 readonly id: "download";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "Whether, and with what name, to download the URL instead of navigating.";
 }, {
 readonly id: "href";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The URL. Without it, the element is a placeholder, not a link.";
 }, {
 readonly id: "hreflang";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The language of the linked resource.";
 }, {
 readonly id: "ping";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The URLs to notify when the link is followed.";
 }, {
 readonly id: "referrerPolicy";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The referrer sent with the request.";
 }, {
 readonly id: "rel";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The relationship of the linked resource.";
 }, {
 readonly id: "target";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "Where to show the linked resource.";
 }, {
 readonly id: "type";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The media type of the linked resource.";
 }];
 readonly slots: readonly [{
@@ -974,7 +974,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -990,7 +990,7 @@ readonly description: "Replaces the `label` attribute when the label needs more 
 readonly properties: readonly [{
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "value";
@@ -1003,37 +1003,37 @@ readonly description: "Whether any number of dates can be selected, or one.";
 }, {
 readonly id: "min";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The earliest selectable date, or null.";
 }, {
 readonly id: "max";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The latest selectable date, or null.";
 }, {
 readonly id: "disabledDates";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "Dates that can't be selected, comma-separated.";
 }, {
 readonly id: "month";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The month shown (1–12), or null to derive from the value or today.";
 }, {
 readonly id: "year";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The year shown, or null to derive from the value or today.";
 }, {
 readonly id: "locale";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The locale for names and numbers, or null for `lang` or the browser.";
 }, {
 readonly id: "firstDay";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The first day of the week (0–6), or null for the locale's.";
 }, {
 readonly id: "disabled";
@@ -1206,7 +1206,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -1230,7 +1230,7 @@ readonly description: "Whether it is disabled. A disabled `<fieldset>` also disa
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "value";
@@ -1320,7 +1320,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -1344,7 +1344,7 @@ readonly description: "Whether it is disabled. A disabled `<fieldset>` also disa
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "value";
@@ -1581,7 +1581,7 @@ readonly description: "Any number of rows.";
 }, {
 readonly id: "gridTemplateColumns";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "Column layout as CSS `grid-template-columns`, or null for equal columns.";
 }];
 readonly slots: readonly [{
@@ -1965,7 +1965,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -2047,7 +2047,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -2063,7 +2063,7 @@ readonly description: "Replaces the `label` attribute when the label needs more 
 readonly properties: readonly [{
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its values in the form data.";
 }, {
 readonly id: "multiple";
@@ -2624,7 +2624,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -2656,27 +2656,27 @@ readonly description: "Whether it must have a value for its form to be valid.";
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "placeholder";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "A hint of what to type, shown while it is empty. It isn't a label.";
 }, {
 readonly id: "maxLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The most characters the user can type.";
 }, {
 readonly id: "minLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The fewest characters of a valid value.";
 }, {
 readonly id: "autocomplete";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "What the browser can fill it with (`email`, `current-password`, ...).";
 }];
 readonly slots: readonly [];
@@ -2685,17 +2685,17 @@ readonly slots: readonly [];
 readonly properties: readonly [{
 readonly id: "min";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The least valid value.";
 }, {
 readonly id: "max";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The greatest valid value.";
 }, {
 readonly id: "step";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The step between valid values, from `min`. The default is 1, as a native number input's.";
 }, {
 readonly id: "hideStep";
@@ -2924,7 +2924,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -2940,7 +2940,7 @@ readonly description: "Replaces the `label` attribute when the label needs more 
 readonly properties: readonly [{
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its values in the form data.";
 }, {
 readonly id: "multiple";
@@ -2969,7 +2969,7 @@ readonly description: "Whether the author is finding options; the status says so
 }, {
 readonly id: "placeholder";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text shown in the empty input.";
 }, {
 readonly id: "open";
@@ -3126,7 +3126,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "value";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "How much is done, or no value when progress is not known (indeterminate). Not styled as a condition.";
 }, {
 readonly id: "min";
@@ -3200,7 +3200,7 @@ readonly contract: Omit<{
 readonly properties: readonly [{
 readonly id: "value";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "How much is done, or no value when progress is not known (indeterminate). Not styled as a condition.";
 }, {
 readonly id: "min";
@@ -3222,7 +3222,7 @@ readonly description: "Replaces the default indicator when progress is indetermi
 readonly properties: readonly [{
 readonly id: "value";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "How much is done, or no value when progress is not known (indeterminate). Not styled as a condition.";
 } & {
 readonly label: string;
@@ -3365,7 +3365,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -3389,7 +3389,7 @@ readonly description: "Whether it is disabled. A disabled `<fieldset>` also disa
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "value";
@@ -3473,7 +3473,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -3489,7 +3489,7 @@ readonly description: "Replaces the `label` attribute when the label needs more 
 readonly properties: readonly [{
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of the radios in the form data, given to each of them when it is set.";
 }, {
 readonly id: "orientation";
@@ -3517,7 +3517,7 @@ readonly description: "Whether one of its radios must be checked for its form to
 }, {
 readonly id: "value";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The value of the checked radio, or null when none is. Setting it checks the radio with that value.";
 }];
 readonly slots: readonly [];
@@ -3695,7 +3695,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -3727,27 +3727,27 @@ readonly description: "Whether it must have a value for its form to be valid.";
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "placeholder";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "A hint of what to type, shown while it is empty. It isn't a label.";
 }, {
 readonly id: "maxLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The most characters the user can type.";
 }, {
 readonly id: "minLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The fewest characters of a valid value.";
 }, {
 readonly id: "autocomplete";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "What the browser can fill it with (`email`, `current-password`, ...).";
 }];
 readonly slots: readonly [];
@@ -3756,7 +3756,7 @@ readonly slots: readonly [];
 readonly properties: readonly [{
 readonly id: "pattern";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "A regular expression that a valid value matches.";
 }];
 readonly slots: readonly [{
@@ -3905,7 +3905,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -3921,7 +3921,7 @@ readonly description: "Replaces the `label` attribute when the label needs more 
 readonly properties: readonly [{
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "disabled";
@@ -4062,7 +4062,7 @@ readonly description: "Whether a highlight moves across the skeleton.";
 }, {
 readonly id: "pattern";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The URL of an image of the content's shape.";
 }];
 readonly slots: readonly [{
@@ -4183,7 +4183,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -4199,7 +4199,7 @@ readonly description: "Replaces the `label` attribute when the label needs more 
 readonly properties: readonly [{
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "value";
@@ -4478,7 +4478,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -4502,7 +4502,7 @@ readonly description: "Whether it is disabled. A disabled `<fieldset>` also disa
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "value";
@@ -4828,7 +4828,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -4860,27 +4860,27 @@ readonly description: "Whether it must have a value for its form to be valid.";
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "placeholder";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "A hint of what to type, shown while it is empty. It isn't a label.";
 }, {
 readonly id: "maxLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The most characters the user can type.";
 }, {
 readonly id: "minLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The fewest characters of a valid value.";
 }, {
 readonly id: "autocomplete";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "What the browser can fill it with (`email`, `current-password`, ...).";
 }];
 readonly slots: readonly [];
@@ -4889,12 +4889,12 @@ readonly slots: readonly [];
 readonly properties: readonly [{
 readonly id: "rows";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The lines it shows.";
 }, {
 readonly id: "cols";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The characters of a line it shows.";
 }, {
 readonly id: "resize";
@@ -5070,7 +5070,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -5102,27 +5102,27 @@ readonly description: "Whether it must have a value for its form to be valid.";
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "placeholder";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "A hint of what to type, shown while it is empty. It isn't a label.";
 }, {
 readonly id: "maxLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The most characters the user can type.";
 }, {
 readonly id: "minLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The fewest characters of a valid value.";
 }, {
 readonly id: "autocomplete";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "What the browser can fill it with (`email`, `current-password`, ...).";
 }];
 readonly slots: readonly [];
@@ -5153,7 +5153,7 @@ readonly description: "URL with built-in format validation.";
 }, {
 readonly id: "pattern";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "A regular expression that a valid value matches.";
 }];
 readonly slots: readonly [{
@@ -5337,7 +5337,7 @@ readonly contract: {
 readonly properties: readonly [{
 readonly id: "label";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The text of its label, which names it. The `label` slot replaces it.";
 }, {
 readonly id: "hideLabel";
@@ -5369,27 +5369,27 @@ readonly description: "Whether it must have a value for its form to be valid.";
 }, {
 readonly id: "name";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The name of its value in the form data.";
 }, {
 readonly id: "placeholder";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "A hint of what to type, shown while it is empty. It isn't a label.";
 }, {
 readonly id: "maxLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The most characters the user can type.";
 }, {
 readonly id: "minLength";
 readonly kind: "number";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "The fewest characters of a valid value.";
 }, {
 readonly id: "autocomplete";
 readonly kind: "string";
-readonly nullable: true;
+readonly optional: true;
 readonly description: "What the browser can fill it with (`email`, `current-password`, ...).";
 }];
 readonly slots: readonly [];

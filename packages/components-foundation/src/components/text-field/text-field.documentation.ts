@@ -74,7 +74,7 @@ export const textFieldDocumentation = defineDocumentation({
             {
                 id: "pattern",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "A regular expression that a valid value matches.",
             },
         ],

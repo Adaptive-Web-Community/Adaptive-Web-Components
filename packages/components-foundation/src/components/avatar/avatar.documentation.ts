@@ -26,7 +26,7 @@ export const avatarDocumentation = defineDocumentation({
             {
                 id: "name",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The accessible name for whom the avatar represents. An author `aria-label` overrides it.",
             },
         ],

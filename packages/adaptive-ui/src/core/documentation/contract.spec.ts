@@ -15,7 +15,7 @@ const textInput = {
     contract: {
         properties: [
             { id: "disabled", kind: ContractPropertyKind.boolean, description: "Whether it is disabled." },
-            { id: "name", kind: ContractPropertyKind.string, nullable: true, description: "The name in the form data." },
+            { id: "name", kind: ContractPropertyKind.string, optional: true, description: "The name in the form data." },
         ],
         slots: [{ id: "label", description: "The label." }],
     },
@@ -71,7 +71,7 @@ describe("resolveContract", () => {
         ).to.throw('Contract property "disabled" overrides the included one');
     });
 
-    it("should throw when an own property changes the nullability of an included one", () => {
+    it("should throw when an own property changes whether an included one is optional", () => {
         expect(() =>
             resolveContract({
                 include: [textInput],

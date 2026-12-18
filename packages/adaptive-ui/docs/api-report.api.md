@@ -714,7 +714,7 @@ export interface EnumContractProperty extends ContractPropertyBase {
     readonly default?: string | null;
     readonly enumValues?: readonly ContractEnumValue[];
     readonly kind: typeof ContractPropertyKind.enum;
-    readonly nullable?: boolean;
+    readonly optional?: boolean;
 }
 
 // @public
@@ -810,6 +810,7 @@ export interface GenerateSlotProperties {
 // @public
 export interface GenerateTypeScriptContractOptions {
     readonly includeModules?: Readonly<Record<string, string>>;
+    readonly optionalProperties?: OptionalPropertyForm;
     readonly slotProperties?: GenerateSlotProperties;
     readonly sourceModule?: string;
     readonly symbolPrefix?: string;
@@ -992,7 +993,7 @@ export function isGradient(paint: Paint): paint is Gradient | DtcgGradient;
 export function isInteractiveSet<T>(value: unknown): value is InteractiveSet<T>;
 
 // @public
-export function isNullableProperty(property: ContractProperty): boolean;
+export function isOptionalProperty(property: ContractProperty): boolean;
 
 // @public
 export function isPaint(value: unknown): value is Paint;
@@ -1113,15 +1114,15 @@ export const multiply: (...args: ConfiguredOperand[]) => ConfiguredExpression;
 export interface NumberContractProperty extends ContractPropertyBase {
     readonly default?: number | null;
     readonly kind: typeof ContractPropertyKind.number;
-    readonly nullable?: boolean;
+    readonly optional?: boolean;
 }
 
 // @public
 export interface ObjectContractProperty extends ContractPropertyBase {
     readonly default?: ContractObjectDefault | null;
     readonly kind: typeof ContractPropertyKind.object;
-    readonly nullable?: boolean;
     readonly objectProperties?: readonly ContractObjectField[];
+    readonly optional?: boolean;
 }
 
 // @public
@@ -1135,6 +1136,15 @@ export function onFillCSS(library: Library.Library<any>, values: Iterable<TokenO
 
 // @public
 export type Operand = number | Dimension | Expression;
+
+// @public
+export const OptionalPropertyForm: {
+    readonly nullable: "nullable";
+    readonly optional: "optional";
+};
+
+// @public (undocumented)
+export type OptionalPropertyForm = (typeof OptionalPropertyForm)[keyof typeof OptionalPropertyForm];
 
 // @public
 export interface OverlayColor extends Color_2 {
@@ -1443,7 +1453,7 @@ export type StringCondition = Record<string, string>;
 export interface StringContractProperty extends ContractPropertyBase {
     readonly default?: string | null;
     readonly kind: typeof ContractPropertyKind.string;
-    readonly nullable?: boolean;
+    readonly optional?: boolean;
 }
 
 // @public

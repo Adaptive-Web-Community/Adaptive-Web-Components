@@ -21,7 +21,7 @@ export const labelledDocumentation = defineDocumentation({
             {
                 id: "label",
                 kind: ContractPropertyKind.string,
-                nullable: true,
+                optional: true,
                 description: "The text of its label, which names it. The `label` slot replaces it.",
             },
             {

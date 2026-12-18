@@ -40,7 +40,7 @@ reason with the code.
 | [0017](0017-a-design-system-renders-the-styles-with-its-library.md) | A design system renders the styles of its components with its token library, in FAST | Accepted |
 | [0018](0018-a-scope-writes-the-tokens-it-changes.md) | A scope writes the tokens it sets and the tokens that depend on them | Accepted |
 | [0021](0021-the-aui-cli-is-its-own-package.md) | The `aui` CLI is `@adaptive-web/adaptive-ui-cli`; the library has the compile API | Accepted |
-| [0022](0022-component-documentation-layers.md) | Component documentation is layered: structure, binding, rules, and usage | Accepted, its renderer adapter superseded by 0025 |
+| [0022](0022-component-documentation-layers.md) | Component documentation is layered: structure, binding, rules, and usage | Accepted, its renderer adapter superseded by 0025, its optional properties by 0034 |
 | [0025](0025-style-rules-address-parts.md) | Style rules address parts, and a selector map is a CSS output | Accepted, its structure-to-anatomy adapters superseded by 0026 |
 | [0026](0026-legacy-anatomy-is-read-into-structure.md) | Legacy anatomy is read into structure, and the compiler has one path | Accepted |
 | [0023](0023-a-token-is-offered-for-what-it-is-intended-for.md) | A token is offered for what it is intended for, or else for what its type can be | Accepted |
@@ -50,5 +50,6 @@ reason with the code.
 | [0029](0029-a-structure-places-slots-and-a-component-part-is-its-own.md) | A structure places slots, and a part that is a component is its own | Accepted, its selector for a component part superseded by 0033 |
 | [0030](0030-a-fill-is-the-context-of-its-content.md) | A fill is the color context of what is on it, found as the styles are rendered | Accepted, its child state selectors superseded by 0031 |
 | [0031](0031-a-part-presents-as-interactive-when-it-says-so.md) | A part presents as interactive when it says so | Accepted |
-| [0032](0032-a-propertys-default-is-part-of-its-contract.md) | A property's default is part of its contract, and a binding applies that default | Accepted |
+| [0032](0032-a-propertys-default-is-part-of-its-contract.md) | A property's default is part of its contract, and a binding applies that default | Accepted, its `nullable` name superseded by 0034 |
 | [0033](0033-a-component-part-has-no-selector.md) | A part that is a component has no selector of its own | Accepted |
+| [0034](0034-an-optional-property-is-written-for-its-platform.md) | An optional property is written for its platform | Accepted |
