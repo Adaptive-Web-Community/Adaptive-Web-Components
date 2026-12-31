@@ -33,7 +33,7 @@
     "change-case": "^5.4.4",
     "commander": "^15.1.0",
     "deepmerge-ts": "^8.0.2",
-    "glob": "^15.0.0",
+    "glob": "^15.0.14",
     "matcher": "^7.0.0",
     "postcss": "^8.4.39",
     "postcss-merge-border-radius": "^1.0.1",
